@@ -1,0 +1,78 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Link from '../../components/Link.astro';
+
+import ProjectFigure from '../../components/ProjectFigure.astro';
+import studentExport from '../../assets/projects/student-export.html?raw';
+import preview from '../../assets/projects/insight-preview.html?raw';
+
+import resultsAnalysis from '../../assets/projects/results-analysis.html?raw';
+
+import chartRedesign from '../../assets/projects/chart-redesign.html?raw';
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { draft: 'projects' } }] : [];
+}
+---
+<Layout title="Projects — Can Aslan" description="Projects by Can Aslan." noindex>
+  <div class="projects-page editorial-page" id="projects-top" tabindex="-1">
+    <header>
+      <Breadcrumb items={[
+        { label: 'Can Aslan', href: '/' },
+        { label: 'Work', href: '/work' },
+        { label: 'Projects', current: true },
+      ]} />
+      <h1>Projects</h1>
+    </header>
+
+    <ProjectFigure caption="Cambridge Insight's redesigned platform">
+      <iframe srcdoc={preview} title="Cambridge Insight navigation preview"></iframe>
+    </ProjectFigure>
+
+    <ProjectFigure caption="Student data export options for making bulk updates">
+      <iframe srcdoc={studentExport} title="Student data export drawer preview"></iframe>
+    </ProjectFigure>
+
+    <ProjectFigure caption="Cambridge OCR Results Analysis">
+      <iframe srcdoc={resultsAnalysis} title="Cambridge OCR Results Analysis navigation preview"></iframe>
+    </ProjectFigure>
+
+    <ProjectFigure caption="Assessment charts before and after the redesign">
+      <iframe srcdoc={chartRedesign} title="Interactive comparison of the original and redesigned assessment charts"></iframe>
+    </ProjectFigure>
+
+    <footer class="projects-back">
+      <Link href="#projects-top" type="anchor" direction="up">Back to top</Link>
+    </footer>
+  </div>
+</Layout>
+
+<style>
+  .projects-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    min-height: 100svh;
+    padding-bottom: var(--spacing-10);
+  }
+
+  h1 {
+    margin: var(--spacing-4) 0 0;
+    font-size: var(--fluid-h1);
+    letter-spacing: var(--letter-spacing-page-headline);
+  }
+
+  .projects-back {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    margin-top: auto;
+  }
+
+  .projects-back::before {
+    content: '';
+    flex: 1;
+    border-top: 1px solid var(--border-default);
+  }
+</style>

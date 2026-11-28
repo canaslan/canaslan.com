@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cambridge Insight · Student data export</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#faf9f7;color:#222;font:15px/1.35 "Source Sans 3","Segoe UI",system-ui,sans-serif}
+.stage{position:relative;isolation:isolate;overflow:hidden;width:min(96vw,730px);height:390px;background:#efeeec;border:1px solid #e5e3df;border-radius:6px}
+.window{position:absolute;inset:24px 0 0 24px;border-radius:9px 0 0;overflow:hidden;background:#f6f6f6;box-shadow:0 3px 24px #0002}
+header,.toolbar{display:flex;align-items:center;justify-content:space-between;background:white;border-bottom:1px solid #ddd;padding:14px 18px}
+header{height:55px;justify-content:flex-end;gap:9px}.avatar{width:26px;height:26px;border-radius:50%;background:#e4e4e4}.bar{display:inline-block;width:64px;height:6px;border-radius:4px;background:#dedede}
+.toolbar strong{font-size:20px}.actions{display:flex;gap:8px}.button{padding:8px 12px;border:1px solid #0075b7;border-radius:4px;color:#0075b7;font-weight:600;white-space:nowrap}.primary{background:#0075b7;color:white}
+.table{margin:22px 18px;width:calc(100% - 54px);border:1px solid #dedede;border-radius:5px;background:white;overflow:hidden}.row{display:flex;justify-content:space-between;padding:17px;border-bottom:1px solid #eee}.row:last-child{border:0}.row .bar:last-child{width:36px}
+.shade,.drawer{position:absolute;pointer-events:none}.shade{inset:0;background:#000;opacity:0;transition:opacity .3s}.drawer{inset:0 0 0 auto;width:min(320px,94%);background:white;transform:translateX(102%);transition:transform .38s cubic-bezier(.2,.7,.25,1);box-shadow:-3px 0 15px #0001}.drawer h1{font-size:17px;margin:0}.drawer header{justify-content:space-between}.drawer .options{padding-top:12px}.drawer .option{margin-bottom:12px}.close{font-size:24px;line-height:1}.options{padding:14px 16px}.options p{margin:0 0 15px;color:#606060;font-size:14px}.option{display:grid;grid-template-columns:22px 1fr;column-gap:9px;margin-bottom:15px}.radio{width:21px;height:21px;border-radius:50%;border:1px solid #999}.selected{border:7px solid #0075b7}.option strong{font-size:14px}.option p{grid-column:2;margin:3px 0 0}.next{border-top:1px solid #eee;padding-top:10px}.filter{margin-top:7px;border:1px solid #aaa;border-radius:4px;padding:10px}
+.cursor{position:absolute;z-index:3;width:22px;left:var(--x,45%);top:var(--y,55%);opacity:0;pointer-events:none;transition:left .44s ease,top .44s ease,opacity .18s;filter:drop-shadow(0 1px 2px #0005)}.visible .cursor{opacity:1}.pressed .cursor{scale:.82}.open .drawer{transform:none}.open .shade{opacity:.32}
+@media(max-width:520px){.window{left:14px}.secondary{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.cursor{display:none}}
+
+body{display:block;background:transparent;min-height:0}
+.stage{width:100%;height:100svh;border:0;border-radius:0}
+@media(max-height:389px){.drawer{zoom:.76}.window{top:14px}}
+</style>
+<main class="stage" aria-label="Student export demo. Export opens a drawer offering Student list, Student subject choices, and Average GCSE/IGCSE scores.">
+<div class="window" aria-hidden="true">
+<header><span class="avatar"></span><span class="bar"></span></header>
+<div class="toolbar"><strong>Students</strong><div class="actions"><span class="button secondary">＋ Add students</span><span class="button primary" id="export">↓ Export</span></div></div>
+<div class="table"><div class="row"><span class="bar"></span><span class="bar"></span></div><div class="row"><span class="bar"></span><span class="bar"></span></div><div class="row"><span class="bar"></span><span class="bar"></span></div><div class="row"><span class="bar"></span><span class="bar"></span></div></div>
+<div class="shade"></div>
+<div class="drawer" aria-hidden="true">
+<header><h1>Export student data</h1><span class="close" id="close">×</span></header>
+<div class="options">
+<p>Please select the data to include in the export file (.CSV)</p>
+<div class="option"><span class="radio selected"></span><strong>Student list</strong><p>Used for updating student personal information</p></div>
+<div class="option"><span class="radio"></span><strong>Student subject choices</strong><p>Includes required student personal information and the subject options</p></div>
+<div class="option"><span class="radio"></span><strong>Average GCSE/IGCSE scores</strong><p>Includes required student personal information and the average GCSE/IGCSE scores</p></div>
+<div class="next"><strong>Academic year</strong><div class="filter"><span class="bar"></span></div></div>
+</div></div>
+</div>
+<svg class="cursor" aria-hidden="true" viewBox="0 0 24 30"><path d="M2 2L21 17L12 18L8 26Z" fill="#27282a" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>
+</main>
+<script>
+const stage = document.querySelector('.stage');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+let timers = [];
+function aim(id) {
+  const stageRect = stage.getBoundingClientRect();
+  const target = document.getElementById(id).getBoundingClientRect();
+  stage.style.setProperty('--x', (target.left + target.width / 2 - stageRect.left - 2) + 'px');
+  stage.style.setProperty('--y', (target.top + target.height / 2 - stageRect.top - 2) + 'px');
+  stage.classList.add('visible');
+}
+function play() {
+  timers.forEach(clearTimeout);
+  timers = [];
+  stage.className = motion.matches ? 'stage open' : 'stage';
+  if (motion.matches) return;
+  const at = (time, action) => timers.push(setTimeout(action, time));
+  const click = (time, id, open) => {
+    at(time, () => aim(id));
+    at(time + 460, () => stage.classList.add('pressed'));
+    at(time + 550, () => {
+      stage.classList.remove('pressed');
+      stage.classList.toggle('open', open);
+    });
+    at(time + 700, () => stage.classList.remove('visible'));
+  };
+  click(850, 'export', true);
+  click(5250, 'close', false);
+  at(6500, play);
+}
+motion.addEventListener('change', play);
+play();
+</script>
+</html>

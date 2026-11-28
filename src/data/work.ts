@@ -21,8 +21,31 @@ export const academicRows = [
   { label: 'UNIVERSITY', value: 'University of Southern Denmark' },
   { label: 'LOCATION', value: 'Sønderborg, Denmark' },
 ];
+export const workSamples = [
+  { caption: "Cambridge Insight's redesigned platform", preview: 'insight-preview' },
+  { caption: 'MVP release of Cambridge OCR’s insight platform to help school leaders make sense of exam results.', preview: 'results-analysis' },
+  { caption: 'System design for Cambridge OCR’s insight platform', preview: 'chart-redesign' },
+  { caption: 'Simplified data export for Cambridge Insight', preview: 'student-export' },
+  { caption: '0-to-1 product design for compensation review and updates', preview: 'compensation-review' },
+  { caption: '0-to-1 product design for compensation review and updates' },
+  { caption: 'Design overhaul for workforce scheduling product' },
+  { caption: 'Open shift feature for workforce scheduling product' },
+].map((sample, index) => ({
+  ...sample,
+  organization: index < 4 ? 'Cambridge University Press & Assessment' : 'Kolay IK',
+  role: index < 4 ? 'User/Customer Experience Designer' : 'Product Manager',
+}));
+
+export const workBooking = {
+  invitation: 'Interested in learning more about my work or how we can collaborate?',
+  label: 'Book a call',
+  href: 'https://cal.com/canaslan/15min',
+};
+
 export const workMarkdown = [
   '# Work — Can Aslan', workIntro, workSummary,
+  '## Work samples', ...workSamples.map(sample => `- ${sample.caption} — ${sample.organization}, ${sample.role}`),
+  workBooking.invitation, `[${workBooking.label}](${workBooking.href})`,
   '## 12 years in design and product development',
   'In four countries, combining theory and practice, across all parts of product development.',
   ...experience.map(item => [`### ${item.role}`, item.organization, `${item.dates} · ${item.location}`, ...(item.details ?? [])].join('\n\n')),
