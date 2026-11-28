@@ -2,33 +2,50 @@
 
 These instructions apply throughout this repository.
 
+## Working with the owner
+
+- Can is a designer, not a developer. Explain progress, decisions and questions in plain language: what changes on the site and what Can needs to do. Keep tooling detail out of the way unless asked.
+- Never merge pull requests. Can reviews and merges everything, in this repo and in the brand repo.
+- Preserve the owner's uncommitted work. If the main checkout has local changes, work in a separate git worktree and branch; do not check out, stash, reset or commit in the main checkout.
+- Ask before deleting anything outside the working branch or worktree.
+
 ## Workflow
 
 1. Use the release milestone in Linear’s canaslan.com project as the source of scope. Before implementing an assigned issue, check its acceptance criteria. If any are missing or unclear, ask the user and record the agreed criteria on the issue.
 2. Inspect the relevant existing code before editing. Keep changes focused and preserve unrelated user work.
-3. When the milestone implementation is ready, run `npm run build` and then `npm run preview -- --port 4322`. Review the built site at [the local review URL](http://localhost:4322). Confirm the server reports that address before sharing it and keep it available for the user’s review.
+3. When the milestone implementation is ready, run `npm run build` and then `npm run preview -- --port 4322`. Review the built site at [the local review URL](http://localhost:4322). Confirm the server reports that address before sharing it and keep it available for the user’s review. If the port is already in use (for example by a preview from the main checkout), Astro picks the next free port: share the address the server actually reports, never one that belongs to another checkout.
 4. Test each issue against its acceptance criteria and the Verification section below. Record results, verification gaps, and relevant local page links on the issue. Fix known failures and retest before moving the issue to **In Review** for user testing.
 5. If the user flags a defect, record it on the issue, fix it, rebuild the local preview, and repeat the affected checks. Return it to **In Review** with the results. Only the user sets an issue to **Approved**.
 6. Once the user has approved every issue in the milestone, assemble a local release commit containing only the scoped changes. Include the new version in `siteVersion` in `src/data/navigation.ts`. Build and review that commit locally, including the navigation pill. Draft the GitHub release notes and give the user the draft, candidate commit SHA, and local URL for final review.
 7. Wait for the user to approve both the candidate commit and release draft. If the candidate changes, repeat the affected checks and obtain approval for the revised commit. Before pushing, record the current production version and commit as described in [the deployment guide](docs/deployment.md).
-8. Push the approved commit to `main`, which triggers the Cloudflare production build. Verify the remote commit SHA and successful deployment of that SHA. Run the deployment guide’s production checks and confirm that the live navigation pill shows the candidate version.
+8. Ship through a pull request: push the branch and open a PR (a draft until Can approves). Every pushed branch gets a public Cloudflare preview build (not indexed, but reachable by anyone with the link). Can merges the PR into `main`, which triggers the Cloudflare production build; never push or merge to `main` yourself. Then verify the merged commit SHA and successful deployment of that SHA. Run the deployment guide’s production checks and confirm that the live navigation pill shows the candidate version.
 9. Publish the approved GitHub release against the verified production commit and confirm the release tag resolves to that SHA. Record the release link and production verification results in Linear. Leave issues **Approved** as the final issue status. If deployment or verification fails, record the failure and keep the release draft open until resolved.
 
 ## Changelog and version naming
 
 - GitHub Releases is the site’s version log. Summarise the milestone’s user-visible changes and fixes in the release notes.
 - Increment from the latest published site release. Use a patch increment for fixes only (v1.1 to v1.1.1), a minor increment for a new feature or section (v1.1.1 to v1.2), and a major increment for a major redesign (v1.2 to v2.0). For mixed releases, use the highest applicable increment.
+- A major redesign means a new visual identity (new colours, typography or overall look). Refining or systematising the existing look, even when every page changes in detail, is a minor increment: moving the site onto the Can Aslan design system shipped as v1.1 (Can, November 2026).
 
 ## Preserve the design system
 
-- Preserve the Figma-defined visual language: typography, color roles, spacing, layout, icons, and interaction states. Do not introduce a new visual style unless requested.
-- Reuse the Figma-exported design tokens in `src/tokens/`. Prefer semantic color aliases such as `--text-primary` and `--surface-default` over raw colors or base palette values.
+- Preserve the visual language defined by the Can Aslan design system (the source of design; Figma is retired): typography, color roles, spacing, layout, icons, and interaction states. Follow its component guidelines for states, sizes and accessibility. Do not introduce a new visual style unless requested.
+- The brand repo ([canaslan/brand](https://github.com/canaslan/brand)) is the single source of truth for tokens in code. The website defines no tokens of its own. Reuse the tokens vendored in `src/tokens/brand/` and prefer semantic aliases such as `--text-primary` and `--surface-default` over raw colors or base palette values.
+- Token changes go to the brand repo first, through a pull request (run its `python3 identity/color/validate.py`; expect 0 failures). After Can merges it, wait for the brand repo's repository-diagram workflow to push its follow-up commit, then run `npm run tokens:sync -- <brand clone>` on brand `main` and `npm run tokens`, so `SOURCE.json` records a commit on `main`. Never edit vendored token files by hand.
+- If a migration temporarily needs an old website token name, add it to the `compat` list in `scripts/generate-tokens.mjs` and remove it once nothing uses it.
 - Use existing spacing, typography, icon, and viewport variables instead of adding arbitrary values when a suitable token exists. Explain any necessary new token or exception.
-- `src/styles/tokens.css` and `src/styles/breakpoints.css` are generated by `scripts/generate-tokens.mjs`. Update the source tokens or generator as appropriate, then run `npm run tokens`; do not hand-edit generated files. Review generated changes for unintended differences.
+- `src/styles/tokens.css` and `src/styles/breakpoints.css` are generated by `scripts/generate-tokens.mjs`. Change tokens in the brand repo, sync them, or update the generator as appropriate, then run `npm run tokens`; do not hand-edit generated files. Review generated changes for unintended differences.
 - Reuse components in `src/components/`, including `Link.astro`, `InfoTable.astro`, `Breadcrumb.astro`, and the navigation components. Extend existing patterns before creating duplicates.
-- Use `src/layouts/Layout.astro` for the shared page shell and global typography. Preserve the existing font families, size scale, weights, line heights, and letter spacing; inspect component styles for contextual typography before adding overrides.
-- Follow `src/styles/layout.css` for the implemented responsive layout. Exported grid tokens alone do not define the active page grid. Keep media-query literals aligned with the viewport tokens and generated breakpoint reference.
+- Use `src/layouts/Layout.astro` for the shared page shell and global typography. Preserve the existing font families, weights, line heights, and letter spacing; inspect component styles for contextual typography before adding overrides.
+- Use the fluid type tokens: interface text (navigation, buttons, links, breadcrumbs, the mode toggle, tables) on `--fluid-ui-s`, `-m` and `-l`; headings on `--fluid-h1` to `--fluid-h3`; display text on `--fluid-home-hero`, `--fluid-headline`, `--fluid-page-headline` and `--fluid-principle`; body copy on `--fluid-body`. Size icons in em so they scale with the text; keep padding and gaps in px.
+- Set every corner with a radius token, following the brand book's website radius map.
+- Follow `src/styles/layout.css` and the [layout contract](docs/layout/README.md). Below 1024px: the mobile shell (one column, 16px margins, overlay navigation). From 1024px: a 12-column full-page grid with main content in columns 4–9 (`--content-main-columns`, `--content-main-width`), capped at 1280px. Running text keeps to `--content-reading-measure`. Do not add per-page widths or offsets.
+- The mobile shell switches at `64em` (1024px at the default text size), so enlarged browser text keeps the mobile shell. Use `64em` for shell-related media queries, and keep `src/scripts/nav.ts` on the same value. Keep other media-query literals aligned with the viewport tokens and the generated breakpoint reference.
 - Preserve both light and dark themes, including system preference and explicit theme selection. Check affected interactive states in both themes.
+- Settled design decisions (Can, November 2026). Keep them unless Can changes them:
+  - The primary button's pressed label stays dark (grey-900), although it is 3.6:1 on orange-700 while held. `--button-foreground-pressed` is the accessible alternative if this changes.
+  - Navigation pills have no pressed state; they work as toggles. The selected pill uses the standard (secondary) button's colours.
+  - A table row holding exactly one link is a clickable block-link row: the real link stays in place and its `::after` stretches over the row.
 
 ## Accessibility
 

@@ -6,7 +6,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import InfoTable from '../components/InfoTable.astro';
 import { workIntro, experience, academicRows } from '../data/work';
 ---
-<Layout title="Work — Can Aslan" description="Explore Can Aslan’s work in product design, design strategy, and product management, including digital assessment at Cambridge." viewportGrid>
+<Layout title="Work — Can Aslan" description="Explore Can Aslan’s work in product design, design strategy, and product management, including digital assessment at Cambridge.">
   <div class="work-page" id="top">
     <header class="work-intro">
       <div class="work-intro__content">
@@ -14,7 +14,7 @@ import { workIntro, experience, academicRows } from '../data/work';
         <h1>{workIntro}</h1>
         <p class="work-summary">Over the past decade, I’ve brought together design, product management, and strategic thinking to turn complex challenges into useful products. I’m currently working on digital assessment solutions at <a class="inline-link" href="https://www.cambridge.org/" target="_blank" rel="noopener noreferrer">Cambridge University Press &amp; Assessment.</a></p>
       </div>
-      <Link href="#experience" icon="down" class="work-jump">View work</Link>
+      <Link href="#experience" type="anchor" direction="down" class="work-jump">View work</Link>
     </header>
     <div class="work-details">
       <section id="experience" aria-labelledby="experience-heading">
@@ -38,7 +38,7 @@ import { workIntro, experience, academicRows } from '../data/work';
       </section>
       <div class="work-academic"><InfoTable heading="/ACADEMIC GROUNDING" rows={academicRows} /></div>
       <div class="cv-download">
-        <Button icon="arrow-forward" href="/can-aslan-cv.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV (PDF, opens in a new tab)" data-umami-event="cv-open" data-umami-event-location="work">View CV</Button>
+        <Button variant="secondary" icon="arrow-forward" href="/can-aslan-cv.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV (PDF, opens in a new tab)" data-umami-event="cv-open" data-umami-event-location="work">View CV</Button>
       </div>
       <footer class="work-footer">
         <div class="work-actions">
@@ -46,7 +46,7 @@ import { workIntro, experience, academicRows } from '../data/work';
           <Button variant="utility" icon="copy" id="copy-work" hidden>Copy page for LLM</Button>
         </div>
         <p id="copy-status" role="status"></p>
-        <div class="work-back"><Link href="#top" icon="up">Back to top</Link></div>
+        <div class="work-back"><Link href="#top" type="anchor" direction="up">Back to top</Link></div>
       </footer>
     </div>
   </div>
@@ -70,29 +70,30 @@ import { workIntro, experience, academicRows } from '../data/work';
   }
 </script>
 <style>
-  .work-page { --work-width: calc(100% - var(--spacing-3) * 2); padding-block: var(--page-top) var(--spacing-10); }
-  .work-intro, .work-details { margin-left: var(--page-start); width: min(var(--work-width), calc(100% - var(--page-start) - var(--spacing-3))); min-width: 0; }
+  .work-page { padding-bottom: var(--spacing-10); }
+  .work-intro, .work-details { min-width: 0; }
   .work-intro { min-height: calc(100svh - var(--spacing-3)); display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--spacing-6); padding-bottom: var(--spacing-4); }
   .work-intro__content { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; min-width: 0; gap: var(--page-heading-gap); }
-  h1 { margin: 0; font-optical-sizing: none; font-size: var(--size-page-headline); line-height: var(--line-height-display); letter-spacing: var(--letter-spacing-page-headline); overflow-wrap: anywhere; }
-  .work-summary { max-width: 37.5rem; margin: 0; line-height: var(--line-height-mono-regular); }
-  .work-details { max-width: 45rem; display: flex; flex-direction: column; gap: var(--spacing-5); padding-top: var(--spacing-6); }
+  h1 { margin: 0; font-optical-sizing: none; font-size: var(--fluid-page-headline); line-height: var(--line-height-display); letter-spacing: var(--letter-spacing-page-headline); overflow-wrap: anywhere; }
+  .work-summary { max-width: var(--content-reading-measure); margin: 0; line-height: var(--line-height-mono-regular); }
+  .work-details { display: flex; flex-direction: column; gap: var(--spacing-5); padding-top: var(--spacing-6); }
   #experience { scroll-margin-top: var(--spacing-3); }
-  h2 { margin: 0; font-size: var(--size-h2); line-height: calc(7 / 6); letter-spacing: -0.06em; }
+  h2 { margin: 0; font-size: var(--fluid-h2); line-height: calc(7 / 6); letter-spacing: -0.06em; }
   .experience-description { margin: var(--spacing-2) 0 var(--spacing-4); line-height: var(--line-height-mono-regular); }
   .experience-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--spacing-3); width: min(100%, 32rem); }
   .experience-item { display: grid; grid-template-columns: var(--spacing-2) minmax(0, 1fr); gap: var(--spacing-5); }
   .experience-item--connected { margin-top: calc(-1 * var(--spacing-3)); }
   .experience-item::before { content: ''; background: var(--border-strong); }
-  .experience-item--active::before { background: var(--nav-pill-selected); }
+  .experience-item--active::before { background: var(--icon-accent); }
   .experience-content { align-self: stretch; display: grid; align-content: center; gap: var(--spacing-4); min-width: 0; padding-block: var(--entry-padding); }
   .experience-role { display: grid; gap: var(--spacing-1); }
   .experience-role h3, .experience-role p, .experience-details p { margin: 0; }
   .experience-role h3 { font-family: var(--font-family-sans); font-size: var(--size-mono-xl); font-weight: var(--font-weight-bold); line-height: var(--line-height-mono-regular); letter-spacing: -0.04em; }
   .experience-meta { color: var(--text-tertiary); font-family: var(--font-family-mono); font-size: var(--size-mono-m); font-weight: var(--font-weight-regular); line-height: var(--line-height-mono-m); letter-spacing: var(--letter-spacing-mono-small); }
-  .experience-details { display: grid; gap: var(--detail-gap); max-width: 27.4375rem; font-family: var(--font-family-sans); font-size: var(--size-body-m); font-weight: var(--font-weight-regular); line-height: var(--line-height-mono-regular); letter-spacing: var(--letter-spacing-body); }
-  .work-academic :global(.info-table) { max-width: none; border-radius: var(--spacing-1); }
-  .work-academic :global(.info-table__row) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .experience-details { display: grid; gap: var(--detail-gap); max-width: 27.4375rem; font-family: var(--font-family-sans); font-size: var(--fluid-body); font-weight: var(--font-weight-regular); line-height: var(--line-height-mono-regular); letter-spacing: var(--letter-spacing-body); }
+  /* Column info-tables keep 4px corners (website radius map) and two equal columns. */
+  .work-academic :global(.info-table) { border-radius: var(--radius-small); }
+  @media (min-width: 480px) { .work-academic :global(.info-table .info-table__cell--label) { width: 50%; } }
   .cv-download, .work-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-3); }
   .availability { color: var(--text-secondary); font: var(--size-mono-s)/1.5 var(--font-family-mono); }
   .work-footer { border-top: 1px solid var(--border-default); padding-top: var(--spacing-5); }
@@ -100,14 +101,12 @@ import { workIntro, experience, academicRows } from '../data/work';
   #copy-status:not(:empty) { margin-top: var(--spacing-3); }
   .work-back { display: flex; align-items: center; gap: var(--spacing-3); margin-top: var(--spacing-3); }
   .work-back::before { content: ''; flex: 1; border-top: 1px solid var(--border-default); }
-  @media (width < 768px) {
-    .work-intro :global(.work-jump) { margin-left: calc(var(--icon-mobile-menu-button) + var(--spacing-3)); }
+  @media (width < 64em) {
+    .work-intro :global(.work-jump) { margin-left: calc(var(--icon-size-mobile-menu-button) + var(--spacing-3)); }
     .experience-item { gap: var(--spacing-3); }
     .work-footer { padding-bottom: var(--spacing-8); }
   }
-  @media (min-width: 768px) { .work-page { --work-width: calc(100% * 7 / 12); } }
-  @media (min-width: 1024px) {
-    .work-page { --work-width: min(var(--viewport-content-max), calc(75% - var(--spacing-5))); }
+  @media (min-width: 64em) {
     .work-intro :global(.work-jump) { margin-left: calc(-1 * var(--spacing-1)); }
   }
 </style>

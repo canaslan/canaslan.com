@@ -1,11 +1,14 @@
-import viewport from '../tokens/viewport/value.tokens.json';
+import layout from '../tokens/brand/layout.tokens.json';
 import { isNavActive } from '../data/navigation';
 import { initThemeToggle } from './theme';
 
-const mobileMax = viewport.viewport['mobile-max'].$value;
+// Must match the CSS mobile shell, or the overlay could be hidden by CSS while the
+// page behind it stays inert. Like the CSS, it uses ems (64em = 1024px at the default
+// text size) so enlarged text keeps the mobile shell.
+const mobileMaxEm = layout.viewport['mobile-max'].$value / 16;
 
 function isMobileViewport() {
-  return window.matchMedia(`(width < ${mobileMax}px)`).matches;
+  return window.matchMedia(`(width < ${mobileMaxEm}em)`).matches;
 }
 
 function isInternalNavHref(href: string) {
@@ -162,7 +165,7 @@ function initMobileNav() {
     }
   });
 
-  window.matchMedia(`(min-width: ${mobileMax}px)`).addEventListener('change', (event) => {
+  window.matchMedia(`(min-width: ${mobileMaxEm}em)`).addEventListener('change', (event) => {
     if (event.matches) {
       setMenuOpen(false);
     }

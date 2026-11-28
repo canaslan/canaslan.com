@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "deploy": "npm run build && wrangler deploy",
     "deploy:preview": "npm run build && wrangler preview",
-    "deploy:check": "npm run build && wrangler deploy --dry-run"
+    "deploy:check": "npm run build && wrangler deploy --dry-run",
+    "tokens:sync": "node scripts/sync-brand-tokens.mjs"
   },
   "dependencies": {
     "astro": "^7.4.0",

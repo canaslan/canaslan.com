@@ -11,9 +11,6 @@ interface Props {
   description?: string;
   noindex?: boolean;
   centered?: boolean;
-  wide?: boolean;
-  flush?: boolean;
-  viewportGrid?: boolean;
 }
 
 const {
@@ -21,9 +18,6 @@ const {
   description = 'Personal website of Can Aslan.',
   noindex = false,
   centered = false,
-  wide = false,
-  flush = false,
-  viewportGrid = false,
 } = Astro.props;
 const pathname = Astro.url.pathname;
 const siteOrigin = Astro.site ?? new URL('https://canaslan.com');
@@ -120,13 +114,13 @@ const structuredData = {
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class:list={['app-shell', { 'app-shell--home': centered, 'app-shell--viewport-grid': viewportGrid }]}>
+    <div class:list={['app-shell', { 'app-shell--home': centered }]}>
       <aside class="sidebar" aria-label="Site navigation">
         <Sidebar pathname={pathname} />
       </aside>
 
-      <div class:list={['content-area', { 'content-area--flush': flush }]}>
-        <main id="main-content" class:list={['content-main', { 'content-main--centered': centered, 'content-main--wide': wide }]}>
+      <div class="content-area">
+        <main id="main-content" class:list={['content-main', { 'content-main--centered': centered }]}>
           <slot />
         </main>
       </div>
@@ -185,6 +179,7 @@ const structuredData = {
   body {
     margin: 0;
     min-height: 100vh;
+    font-size: var(--fluid-body);
   }
 
   .skip-link {
@@ -203,7 +198,7 @@ const structuredData = {
   }
 
   a {
-    color: var(--link-default);
+    color: var(--link-active);
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
   }
@@ -222,9 +217,9 @@ const structuredData = {
     color: var(--text-primary);
   }
 
-  h1, .h1 { font-size: var(--text-size-700); }
-  h2, .h2 { font-size: var(--text-size-600); }
-  h3, .h3 { font-size: var(--text-size-500); }
+  h1, .h1 { font-size: var(--fluid-h1); }
+  h2, .h2 { font-size: var(--fluid-h2); }
+  h3, .h3 { font-size: var(--fluid-h3); }
   h4, .h4 { font-size: var(--text-size-400); }
   h5, .h5 { font-size: var(--text-size-300); }
   h6, .h6 { font-size: var(--text-size-200); }
@@ -243,7 +238,7 @@ const structuredData = {
   .text-size-700 { font-size: var(--text-size-700); }
 
   .headline {
-    font-size: clamp(var(--size-h1), 8vw, var(--size-headline));
+    font-size: var(--fluid-headline);
     line-height: var(--line-height-tight);
     letter-spacing: var(--letter-spacing-headline);
     font-weight: var(--font-weight-semibold);
@@ -260,20 +255,20 @@ const structuredData = {
   .card {
     background: var(--surface-subtle);
     border: 1px solid var(--border-subtle);
-    border-radius: var(--spacing-3);
+    border-radius: var(--radius-large);
     padding: var(--spacing-4);
   }
 
   .card h3 {
     margin: 0 0 var(--spacing-1);
-    font-size: var(--size-body-m);
+    font-size: var(--fluid-body);
     font-weight: var(--font-weight-medium);
   }
 
   .card p {
     margin: 0;
     color: var(--text-secondary);
-    font-size: var(--size-body-m);
+    font-size: var(--fluid-body);
   }
 
   .card a.title-link {
@@ -301,28 +296,7 @@ const structuredData = {
     margin-top: var(--spacing-4);
   }
 
-  .button {
-    display: inline-block;
-    padding: var(--spacing-2) var(--spacing-3);
-    border-radius: var(--spacing-2);
-    background: var(--button-active);
-    color: var(--text-on-accent);
-    text-decoration: none;
-    font-weight: var(--font-weight-medium);
-    font-size: var(--size-body-m);
-  }
-
-  .button:hover {
-    background: var(--button-hovered);
-    text-decoration: none;
-  }
-
-  .button:active {
-    background: var(--button-pressed);
-  }
-
   a:focus-visible,
-  .button:focus-visible,
   button:focus-visible {
     outline: 2px solid var(--border-focus);
     outline-offset: 2px;

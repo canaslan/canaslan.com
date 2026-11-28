@@ -2,190 +2,132 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// Generates src/styles/tokens.css and src/styles/breakpoints.css from the brand repo's
+// tokens, vendored in src/tokens/brand/ by `npm run tokens:sync`. Never edit the output.
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, '..');
-const tokensDir = path.join(root, 'src/tokens');
+const brandDir = path.join(root, 'src/tokens/brand');
 const outputPath = path.join(root, 'src/styles/tokens.css');
+const breakpointsPath = path.join(root, 'src/styles/breakpoints.css');
 
-const FONT_WEIGHT_MAP = {
-  Regular: 400,
-  Medium: 500,
-  SemiBold: 600,
-  Bold: 700,
-};
-
-function fontFallback(name) {
-  if (name.includes('mono')) {
-    return 'ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace';
-  }
-
-  return 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-}
+const read = (file) => JSON.parse(fs.readFileSync(path.join(brandDir, file), 'utf8'));
+const colors = read('colors.tokens.json');
+const typography = read('typography.tokens.json');
+const layout = read('layout.tokens.json');
+const source = fs.existsSync(path.join(brandDir, 'SOURCE.json')) ? read('SOURCE.json') : {};
 
 const ROOT_FONT_SIZE = 16;
+const WEIGHTS = { Regular: 400, Medium: 500, SemiBold: 600, 'Semi Bold': 600, Bold: 700 };
+const rem = (px) => `${parseFloat((px / ROOT_FONT_SIZE).toFixed(4))}rem`;
+const isToken = (v) => v && typeof v === 'object' && '$value' in v;
 
-function toRem(px) {
-  const rem = px / ROOT_FONT_SIZE;
-  const formatted = parseFloat(rem.toFixed(4));
-  return `${formatted}rem`;
-}
-
-function formatNumber(name, value) {
-  if (name.startsWith('line-height-')) {
-    return `${value}%`;
-  }
-
-  if (name.startsWith('size-') || name.startsWith('letter-spacing-')) {
-    return toRem(value);
-  }
-
-  if (name.startsWith('columns-')) {
-    return String(value);
-  }
-
-  return `${value}px`;
-}
-
-function flattenTokens(obj, prefix = '') {
-  const result = {};
-
+// Walk a token group, yielding [pathSegments, token].
+function* walk(obj, trail = []) {
   for (const [key, value] of Object.entries(obj)) {
     if (key.startsWith('$')) continue;
-
-    const name = prefix ? `${prefix}-${key}` : key;
-
-    if (value?.$type === 'color' && value?.$value?.hex) {
-      result[name] = value.$value.hex;
-      continue;
-    }
-
-    if (value?.$type === 'number' && typeof value?.$value === 'number') {
-      result[name] = formatNumber(name, value.$value);
-      continue;
-    }
-
-    if (value?.$type === 'string' && typeof value?.$value === 'string') {
-      if (name.startsWith('font-weight-')) {
-        result[name] = String(FONT_WEIGHT_MAP[value.$value] ?? value.$value);
-        continue;
-      }
-
-      if (name.startsWith('font-family-')) {
-        result[name] = `"${value.$value}", ${fontFallback(name)}`;
-        continue;
-      }
-
-      result[name] = value.$value;
-      continue;
-    }
-
-    if (value && typeof value === 'object') {
-      Object.assign(result, flattenTokens(value, name));
-    }
+    if (isToken(value)) yield [[...trail, key], value];
+    else if (value && typeof value === 'object') yield* walk(value, [...trail, key]);
   }
-
-  return result;
 }
 
-function loadTokens(relativePath) {
-  const filePath = path.join(tokensDir, relativePath);
-  return flattenTokens(JSON.parse(fs.readFileSync(filePath, 'utf8')));
+// --- Colour: brand paths like color.text.primary become --text-primary; aliases become var().
+const colorName = (segments) => (segments[0] === 'color' ? segments.slice(1) : segments).join('-');
+const colorValue = (v) => (/^\{.+\}$/.test(v) ? `var(--${colorName(v.slice(1, -1).split('.'))})` : v.toLowerCase());
+function colorSet(set) {
+  const out = {};
+  for (const [segments, token] of walk(colors[set])) out[colorName(segments)] = colorValue(token.$value);
+  return out;
+}
+const base = colorSet('Base');
+const light = colorSet('Color/Light');
+const dark = colorSet('Color/Dark');
+
+// --- Typography
+const type = {};
+for (const [segments, token] of walk(typography)) {
+  const [group, ...rest] = segments;
+  const key = rest.join('-');
+  const v = token.$value;
+  if (group === 'font-weight-numeric') continue; // same numbers as font-weight, which is mapped below
+  if (group === 'font-family') {
+    const fallback = key === 'mono'
+      ? 'ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace'
+      : 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    type[`font-family-${key}`] = `"${v}", ${fallback}`;
+  } else if (group === 'font-weight') type[`font-weight-${key}`] = String(WEIGHTS[v] ?? v);
+  else if (group === 'font-weight-role') type[`font-weight-${key}`] = String(v);
+  else if (group === 'fluid-type') type[`fluid-${key}`] = v;
+  else if (typeof v === 'number') {
+    if (group === 'line-height') type[`line-height-${key}`] = `${v}%`;
+    else type[`${group}-${key}`] = rem(v); // size, letter-spacing
+  } else type[`${group}-${key}`] = v;
 }
 
-function toCssBlock(tokens) {
-  return Object.entries(tokens)
-    .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
-    .map(([name, value]) => `  --${name}: ${value};`)
-    .join('\n');
+// --- Layout
+const lay = {};
+for (const [segments, token] of walk(layout)) {
+  const [group, ...rest] = segments;
+  const key = rest.join('-');
+  const v = token.$value;
+  const name = key.startsWith(`${group}-`) || key.startsWith('space-') || group === 'grid' ? key
+    : `${group}-${key}`;
+  const unitless = group === 'opacity' || key.startsWith('columns-');
+  lay[name] = typeof v === 'number' ? (unitless ? String(v) : `${v}px`) : v;
 }
 
-const aliasLight = loadTokens('color-alias/light.tokens.json');
-const aliasDark = loadTokens('color-alias/dark.tokens.json');
-const baseLight = loadTokens('color-base/light.tokens.json');
-const spacing = loadTokens('spacing/mode-1.tokens.json');
-const typography = loadTokens('typography/value.tokens.json');
-const numerics = loadTokens('numerics/value.tokens.json');
-const icon = loadTokens('icon/value.tokens.json');
-const viewport = loadTokens('viewport/value.tokens.json');
-const grid = loadTokens('grid/value.tokens.json');
+// --- Compatibility: website names retired by the brand repo. Add one here only while a
+// migration still needs it, and remove it once nothing uses it.
+const compat = {};
 
-const css = `/* Generated from Figma variable exports. Run \`npm run tokens\` to regenerate. */
+const block = (tokens, indent = '  ') => Object.entries(tokens)
+  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+  .map(([n, v]) => `${indent}--${n}: ${v};`).join('\n');
+
+const css = `/* Generated from the brand repo tokens in src/tokens/brand/${source.commit ? ` (canaslan/brand@${source.commit})` : ''}.
+   Run \`npm run tokens\` to regenerate; never edit by hand. */
 
 :root {
   color-scheme: light dark;
 
-${toCssBlock(spacing)}
+${block(lay)}
 
-${toCssBlock(typography)}
+${block(type)}
 
-${toCssBlock(numerics)}
+${block(base)}
 
-${toCssBlock(icon)}
-
-${toCssBlock(viewport)}
-
-${toCssBlock(grid)}
-
-${toCssBlock(baseLight)}
-
-${toCssBlock(aliasLight)}
-}
+${block(light)}
+${Object.keys(compat).length ? `\n  /* Deprecated website names, kept until nothing uses them. */\n${block(compat)}\n` : ''}}
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-${toCssBlock(aliasDark)}
+${block(dark, '    ')}
   }
 }
 
 [data-theme="dark"] {
-${toCssBlock(aliasDark)}
+${block(dark)}
 }
 `;
 
-const breakpointsPath = path.join(root, 'src/styles/breakpoints.css');
-const mobileMax = Number(viewport['viewport-mobile-max'].replace('px', ''));
-const desktopMin = mobileMax;
-
-const viewportSizes = {
-  xxs: Number(viewport['viewport-xxs'].replace('px', '')),
-  xs: Number(viewport['viewport-xs'].replace('px', '')),
-  s: Number(viewport['viewport-s'].replace('px', '')),
-  m: Number(viewport['viewport-m'].replace('px', '')),
-  l: Number(viewport['viewport-l'].replace('px', '')),
-  xl: Number(viewport['viewport-xl'].replace('px', '')),
-};
-
-const columnCounts = {
-  xxs: Number(grid['columns-xxs'].replace('px', '')),
-  xs: Number(grid['columns-xs'].replace('px', '')),
-  s: Number(grid['columns-s'].replace('px', '')),
-  m: Number(grid['columns-m'].replace('px', '')),
-  l: Number(grid['columns-l'].replace('px', '')),
-  xl: Number(grid['columns-xl'].replace('px', '')),
-};
-
-const breakpointsCss = `/* Generated from src/tokens/viewport/ and src/tokens/grid/. Do not edit. */
-/* CSS variables cannot be used in @media — use the literal values below. */
+const px = (name) => Number(String(lay[name]).replace('px', ''));
+const breakpointsCss = `/* Generated from src/tokens/brand/layout.tokens.json. Do not edit. */
+/* CSS variables cannot be used in @media: use the literal values below. */
 
 /*
- * Viewport breakpoints (px):
- *   xxs ${viewportSizes.xxs} | xs ${viewportSizes.xs} | s ${viewportSizes.s}
- *   m ${viewportSizes.m} | l ${viewportSizes.l} | xl ${viewportSizes.xl}
+ * Viewports (px):
+ *   xxs ${px('viewport-xxs')} | xs ${px('viewport-xs')} | s ${px('viewport-s')} | m ${px('viewport-m')}
+ *   l ${px('viewport-l')} | l-wide ${px('viewport-l-wide')} | xl ${px('viewport-xl')}
  *
- * Large navigation: min-width: ${viewport['viewport-xxl']}
- *
- * Column counts:
- *   xxs ${columnCounts.xxs} | xs ${columnCounts.xs} | s ${columnCounts.s}
- *   m ${columnCounts.m} | l ${columnCounts.l} | xl ${columnCounts.xl}
- *
- * Mobile overlay nav:  width < ${mobileMax}px  (below s)
- * Desktop sidebar:   min-width: ${desktopMin}px      (s and above)
+ * Mobile shell (one column, overlay navigation): width < ${px('viewport-mobile-max') / 16}em (${px('viewport-mobile-max')}px at 16px text)
+ * Desktop (12-column page grid, main in columns 4-9): min-width: ${px('viewport-m') / 16}em
+ *   The shell uses em so enlarged browser text keeps the mobile shell.
+ * Body and interface text start growing: min-width: ${px('viewport-l-wide')}px
+ * XL tier (L navigation, main column cap): min-width: ${px('viewport-xl')}px
  */
 `;
 
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 fs.writeFileSync(outputPath, css);
 fs.writeFileSync(breakpointsPath, breakpointsCss);
-
-console.log(`Wrote ${outputPath}`);
-console.log(`Wrote ${breakpointsPath}`);
+console.log(`Wrote ${path.relative(root, outputPath)} and ${path.relative(root, breakpointsPath)}`);
