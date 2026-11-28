@@ -28,6 +28,22 @@ const { pathname } = Astro.props;
 </div>
 </div>
 
+<script>
+  // Pages with an intro scroll link (Readme) fade the bottom edge behind the menu button
+  // only once that link has scrolled clear of it.
+  const scrollLink = document.querySelector('[data-intro-scroll]');
+  if (scrollLink) {
+    const updateFade = () => {
+      const linkBottom = scrollLink.getBoundingClientRect().bottom;
+      document.body.toggleAttribute('data-intro-clears-menu', linkBottom <= window.innerHeight - 96);
+    };
+    updateFade();
+    window.addEventListener('scroll', updateFade, { passive: true });
+    window.addEventListener('resize', updateFade);
+    window.addEventListener('pageshow', updateFade);
+  }
+</script>
+
 <style>
   .mobile-menu-toggle {
     display: none;
@@ -40,10 +56,10 @@ const { pathname } = Astro.props;
     width: var(--icon-size-mobile-menu-button);
     height: var(--icon-size-mobile-menu-button);
     padding: 0;
-    border: 0;
+    border: 1px solid var(--border-control);
     border-radius: var(--radius-medium);
-    background: var(--nav-pill-resting);
-    color: var(--text-primary);
+    background: var(--surface-subtle);
+    color: var(--icon-grey);
     cursor: pointer;
     filter: none;
     transition: background-color 120ms ease;
@@ -57,10 +73,9 @@ const { pathname } = Astro.props;
   .mobile-menu-toggle__icon::before,
   .mobile-menu-toggle__icon::after {
     display: block;
-    width: var(--spacing-4);
+    width: var(--icon-size-s);
     height: 2px;
     background: currentColor;
-    border-radius: var(--radius-full);
     transition:
       transform 180ms ease,
       opacity 180ms ease,
@@ -79,11 +94,11 @@ const { pathname } = Astro.props;
   }
 
   .mobile-menu-toggle__icon::before {
-    top: calc(var(--spacing-2) * -0.75);
+    top: calc(-1 * var(--spacing-2));
   }
 
   .mobile-menu-toggle__icon::after {
-    top: calc(var(--spacing-2) * 0.75);
+    top: var(--spacing-2);
   }
 
   .mobile-overlay[hidden] {
@@ -176,6 +191,27 @@ const { pathname } = Astro.props;
 
   /* Mobile shell: overlay navigation below viewport-m (1024px). */
   @media (width < 64em) {
+    /* Fade the page's bottom edge behind the menu button. */
+    :global(body:has([data-intro-scroll]):not([data-intro-clears-menu])) [data-menu-modal]::before {
+      opacity: 0;
+    }
+
+    [data-menu-modal]::before {
+      content: '';
+      position: fixed;
+      inset: auto 0 0;
+      height: calc(var(--icon-size-mobile-menu-button) + var(--spacing-3) + var(--spacing-5));
+      z-index: 99;
+      pointer-events: none;
+      background: linear-gradient(to bottom, transparent, var(--surface-default) 90%);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      [data-menu-modal]::before {
+        transition: opacity 160ms ease-out;
+      }
+    }
+
     :global(body[data-menu-open]) .mobile-menu-toggle__icon {
       background: transparent;
     }

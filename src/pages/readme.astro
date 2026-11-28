@@ -6,6 +6,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import { readmeSourceUrl } from '../data/readme';
 import { Picture } from 'astro:assets';
 import gearPhoto from '../assets/readme/gear-on-the-go.jpg';
+import carInterface from '../assets/readme/car-interface.png';
 
 const tools = [
   { label: 'Design & Ideation', value: 'Figma, Affinity, Midjourney' },
@@ -53,7 +54,7 @@ const interests = ['The Moon', 'Any shade of orange', 'The 80s and 90s'];
           <span>a sprinter, and someone struggling with having too many projects and ideas.</span>
         </h1>
       </header>
-      <Link href="#readme-content" type="anchor" direction="down" class="readme-intro__trigger">Learn more</Link>
+      <Link href="#readme-content" type="anchor" direction="down" class="readme-intro__trigger" data-intro-scroll>Learn more</Link>
     </section>
 
     <article class="readme-details" id="readme-content" aria-label="About Can Aslan">
@@ -66,7 +67,18 @@ const interests = ['The Moon', 'Any shade of orange', 'The 80s and 90s'];
           <div class="readme-gallery">
             <img class="readme-gallery__portrait" src="/images/readme/childhood.jpg" width="460" height="460" alt="Can Aslan as a child" loading="lazy" />
             <img src="/images/readme/maglev.jpg" width="700" height="495" alt="Childhood sketch of a maglev train concept" loading="lazy" />
-            <img src="/images/readme/car-interface.png" width="992" height="686" alt="Childhood sketch of an autonomous car interface" loading="lazy" />
+            <Picture
+              src={carInterface}
+              formats={['avif']}
+              fallbackFormat="webp"
+              width={992}
+              widths={[240, 360, 540, 720, 992]}
+              sizes="(min-width: 64em) calc(min(50vw, 1280px) / 2 - 4px), calc(50vw - 20px)"
+              quality={75}
+              alt="Childhood sketch of an autonomous car interface"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <figcaption>Maglev trains and autonomous car interfaces, done by this kid on the left.</figcaption>
         </figure>
@@ -109,7 +121,7 @@ const interests = ['The Moon', 'Any shade of orange', 'The 80s and 90s'];
           fallbackFormat="webp"
           width={720}
           widths={[360, 540, 720, 1080, 1440]}
-          sizes="(min-width: 1236px) 720px, (min-width: 768px) 58.333vw, calc(100vw - 32px)"
+          sizes="(min-width: 64em) min(50vw, 1280px), calc(100vw - 32px)"
           quality={75}
           alt="Camera backpack, laptop, Sony camera, and everyday essentials arranged on a wooden floor"
           loading="lazy"
@@ -182,7 +194,8 @@ const interests = ['The Moon', 'Any shade of orange', 'The 80s and 90s'];
     gap: var(--spacing-2);
     aspect-ratio: 720 / 418;
   }
-  .readme-gallery img {
+  .readme-gallery :global(picture) { display: block; min-width: 0; min-height: 0; }
+  .readme-gallery :global(img) {
     width: 100%; height: 100%; min-height: 0; object-fit: cover;
     border: 1px solid var(--border-default);
     border-radius: var(--radius-xlarge);
