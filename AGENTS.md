@@ -25,6 +25,7 @@ These instructions apply throughout this repository.
 
 - GitHub Releases is the site’s version log. Summarise the milestone’s user-visible changes and fixes in the release notes.
 - Increment from the latest published site release. Use a patch increment for fixes only (v1.1 to v1.1.1), a minor increment for a new feature or section (v1.1.1 to v1.2), and a major increment for a major redesign (v1.2 to v2.0). For mixed releases, use the highest applicable increment.
+- A major redesign means a new visual identity (new colours, typography or overall look). Refining or systematising the existing look, even when every page changes in detail, is a minor increment: moving the site onto the Can Aslan design system shipped as v1.1 (Can, November 2026).
 
 ## Preserve the design system
 
