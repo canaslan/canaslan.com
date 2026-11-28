@@ -185,6 +185,7 @@ const structuredData = {
   body {
     margin: 0;
     min-height: 100vh;
+    font-size: var(--fluid-body);
   }
 
   .skip-link {
@@ -203,7 +204,7 @@ const structuredData = {
   }
 
   a {
-    color: var(--link-default);
+    color: var(--link-active);
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
   }
@@ -222,9 +223,9 @@ const structuredData = {
     color: var(--text-primary);
   }
 
-  h1, .h1 { font-size: var(--text-size-700); }
-  h2, .h2 { font-size: var(--text-size-600); }
-  h3, .h3 { font-size: var(--text-size-500); }
+  h1, .h1 { font-size: var(--fluid-h1); }
+  h2, .h2 { font-size: var(--fluid-h2); }
+  h3, .h3 { font-size: var(--fluid-h3); }
   h4, .h4 { font-size: var(--text-size-400); }
   h5, .h5 { font-size: var(--text-size-300); }
   h6, .h6 { font-size: var(--text-size-200); }
@@ -243,7 +244,7 @@ const structuredData = {
   .text-size-700 { font-size: var(--text-size-700); }
 
   .headline {
-    font-size: clamp(var(--size-h1), 8vw, var(--size-headline));
+    font-size: var(--fluid-headline);
     line-height: var(--line-height-tight);
     letter-spacing: var(--letter-spacing-headline);
     font-weight: var(--font-weight-semibold);
@@ -260,7 +261,7 @@ const structuredData = {
   .card {
     background: var(--surface-subtle);
     border: 1px solid var(--border-subtle);
-    border-radius: var(--spacing-3);
+    border-radius: var(--radius-large);
     padding: var(--spacing-4);
   }
 

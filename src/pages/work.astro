@@ -74,11 +74,11 @@ import { workIntro, experience, academicRows } from '../data/work';
   .work-intro, .work-details { margin-left: var(--page-start); width: min(var(--work-width), calc(100% - var(--page-start) - var(--spacing-3))); min-width: 0; }
   .work-intro { min-height: calc(100svh - var(--spacing-3)); display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--spacing-6); padding-bottom: var(--spacing-4); }
   .work-intro__content { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; min-width: 0; gap: var(--page-heading-gap); }
-  h1 { margin: 0; font-optical-sizing: none; font-size: var(--size-page-headline); line-height: var(--line-height-display); letter-spacing: var(--letter-spacing-page-headline); overflow-wrap: anywhere; }
+  h1 { margin: 0; font-optical-sizing: none; font-size: var(--fluid-page-headline); line-height: var(--line-height-display); letter-spacing: var(--letter-spacing-page-headline); overflow-wrap: anywhere; }
   .work-summary { max-width: 37.5rem; margin: 0; line-height: var(--line-height-mono-regular); }
   .work-details { max-width: 45rem; display: flex; flex-direction: column; gap: var(--spacing-5); padding-top: var(--spacing-6); }
   #experience { scroll-margin-top: var(--spacing-3); }
-  h2 { margin: 0; font-size: var(--size-h2); line-height: calc(7 / 6); letter-spacing: -0.06em; }
+  h2 { margin: 0; font-size: var(--fluid-h2); line-height: calc(7 / 6); letter-spacing: -0.06em; }
   .experience-description { margin: var(--spacing-2) 0 var(--spacing-4); line-height: var(--line-height-mono-regular); }
   .experience-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--spacing-3); width: min(100%, 32rem); }
   .experience-item { display: grid; grid-template-columns: var(--spacing-2) minmax(0, 1fr); gap: var(--spacing-5); }
@@ -90,7 +90,7 @@ import { workIntro, experience, academicRows } from '../data/work';
   .experience-role h3, .experience-role p, .experience-details p { margin: 0; }
   .experience-role h3 { font-family: var(--font-family-sans); font-size: var(--size-mono-xl); font-weight: var(--font-weight-bold); line-height: var(--line-height-mono-regular); letter-spacing: -0.04em; }
   .experience-meta { color: var(--text-tertiary); font-family: var(--font-family-mono); font-size: var(--size-mono-m); font-weight: var(--font-weight-regular); line-height: var(--line-height-mono-m); letter-spacing: var(--letter-spacing-mono-small); }
-  .experience-details { display: grid; gap: var(--detail-gap); max-width: 27.4375rem; font-family: var(--font-family-sans); font-size: var(--size-body-m); font-weight: var(--font-weight-regular); line-height: var(--line-height-mono-regular); letter-spacing: var(--letter-spacing-body); }
+  .experience-details { display: grid; gap: var(--detail-gap); max-width: 27.4375rem; font-family: var(--font-family-sans); font-size: var(--fluid-body); font-weight: var(--font-weight-regular); line-height: var(--line-height-mono-regular); letter-spacing: var(--letter-spacing-body); }
   /* Column info-tables keep 4px corners (website radius map) and two equal columns. */
   .work-academic :global(.info-table) { border-radius: var(--radius-small); }
   @media (min-width: 480px) { .work-academic :global(.info-table .info-table__cell--label) { width: 50%; } }
@@ -102,7 +102,7 @@ import { workIntro, experience, academicRows } from '../data/work';
   .work-back { display: flex; align-items: center; gap: var(--spacing-3); margin-top: var(--spacing-3); }
   .work-back::before { content: ''; flex: 1; border-top: 1px solid var(--border-default); }
   @media (width < 768px) {
-    .work-intro :global(.work-jump) { margin-left: calc(var(--icon-mobile-menu-button) + var(--spacing-3)); }
+    .work-intro :global(.work-jump) { margin-left: calc(var(--icon-size-mobile-menu-button) + var(--spacing-3)); }
     .experience-item { gap: var(--spacing-3); }
     .work-footer { padding-bottom: var(--spacing-8); }
   }

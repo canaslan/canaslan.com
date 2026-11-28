@@ -16,7 +16,7 @@ const split = breakBefore ? title.indexOf(breakBefore) : -1;
     margin: 0;
     color: var(--text-primary);
     font-family: var(--font-family-sans);
-    font-size: var(--size-page-headline);
+    font-size: var(--fluid-page-headline);
     font-optical-sizing: none;
     font-weight: var(--font-weight-bold);
     line-height: var(--line-height-display);
@@ -36,8 +36,8 @@ const split = breakBefore ? title.indexOf(breakBefore) : -1;
   summary:hover .principle-title, summary:focus-visible .principle-title { color: var(--text-accent); }
   .principle-arrow {
     display: inline-block;
-    width: var(--icon-m);
-    height: var(--icon-m);
+    width: var(--icon-size-m);
+    height: var(--icon-size-m);
     margin-left: var(--spacing-2);
     background: currentColor;
     mask: url('/icons/arrow-upward.svg') center / contain no-repeat;
@@ -51,14 +51,14 @@ const split = breakBefore ? title.indexOf(breakBefore) : -1;
     padding: 0 var(--spacing-3) var(--spacing-3);
     color: var(--text-primary);
     font-family: var(--font-family-sans);
-    font-size: var(--size-body-m);
+    font-size: var(--fluid-body);
     font-weight: var(--font-weight-regular);
     line-height: var(--line-height-mono-regular);
     letter-spacing: 0;
   }
   .service-description { max-width: 37.5rem; padding-left: var(--spacing-3); padding-bottom: var(--spacing-3); margin-block: var(--spacing-3) 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-2); }
-  .service-description p { margin: 0; font-size: var(--size-body-m); line-height: var(--line-height-mono-regular); }
-  .principle--service .principle-title { font-size: clamp(2rem, 5vw, var(--size-principle)); letter-spacing: var(--letter-spacing-display); }
+  .service-description p { margin: 0; font-size: var(--fluid-body); line-height: var(--line-height-mono-regular); }
+  .principle--service .principle-title { font-size: var(--fluid-principle); letter-spacing: var(--letter-spacing-display); }
   @media (min-width: 1024px) { .principle--service .principle-title { letter-spacing: var(--letter-spacing-principle); } }
 </style>
 

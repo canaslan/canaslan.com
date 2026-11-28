@@ -258,19 +258,6 @@
   --text-tertiary: var(--grey-600);
 
   /* Deprecated website names, kept until components move to the brand names. */
-  --button-focus: var(--border-focus);
-  --button-utility-border: var(--border-control);
-  --icon-l: var(--icon-size-l);
-  --icon-m: var(--icon-size-m);
-  --icon-mobile-menu-button: var(--icon-size-mobile-menu-button);
-  --icon-mode-toggle: var(--icon-size-mode-toggle);
-  --icon-s: var(--icon-size-s);
-  --icon-status-dot: var(--icon-size-status-dot);
-  --icon-xs: var(--icon-size-xs);
-  --link-default: var(--link-active);
-  --link-focus: var(--border-focus);
-  --nav-pill-selected-hovered: var(--button-standard-background-hover);
-  --size-page-headline: var(--fluid-page-headline);
   --viewport-content-max: 960px;
 }
 

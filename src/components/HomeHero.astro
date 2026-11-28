@@ -20,7 +20,7 @@
        Use em so the adjustment follows the responsive display size. */
     margin-inline-start: -0.04em;
     font-family: var(--font-family-sans);
-    font-size: clamp(var(--size-display-mobile), calc(0.125rem + 16.25vw), var(--size-display-small));
+    font-size: var(--fluid-home-hero);
     font-weight: var(--font-weight-bold);
     line-height: var(--line-height-display);
     letter-spacing: var(--letter-spacing-display);
@@ -42,17 +42,4 @@
     overflow-wrap: anywhere;
   }
 
-  /* 80px at 768px → 100px at 1024px. */
-  @media (min-width: 768px) {
-    .home-hero__title {
-      font-size: clamp(var(--size-display-small), calc(1.25rem + 7.8125vw), var(--size-display-medium));
-    }
-  }
-
-  /* 100px at 1024px → 128px at 1440px, then capped. */
-  @media (min-width: 1024px) {
-    .home-hero__title {
-      font-size: clamp(var(--size-display-medium), calc(1.9423077rem + 6.7307692vw), var(--size-display));
-    }
-  }
 </style>

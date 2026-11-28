@@ -78,19 +78,6 @@ for (const [segments, token] of walk(layout)) {
 
 // --- Compatibility: website names retired by the brand repo. Remove each once nothing uses it.
 const compat = {
-  'link-default': 'var(--link-active)',
-  'link-focus': 'var(--border-focus)',
-  'button-focus': 'var(--border-focus)',
-  'button-utility-border': 'var(--border-control)',
-  'nav-pill-selected-hovered': 'var(--button-standard-background-hover)',
-  'size-page-headline': 'var(--fluid-page-headline)',
-  'icon-xs': 'var(--icon-size-xs)',
-  'icon-s': 'var(--icon-size-s)',
-  'icon-m': 'var(--icon-size-m)',
-  'icon-l': 'var(--icon-size-l)',
-  'icon-status-dot': 'var(--icon-size-status-dot)',
-  'icon-mode-toggle': 'var(--icon-size-mode-toggle)',
-  'icon-mobile-menu-button': 'var(--icon-size-mobile-menu-button)',
   'viewport-content-max': '960px', // legacy content cap; replaced by --content-main-width in the layout migration
 };
 

@@ -153,7 +153,7 @@ const interests = ['The Moon', 'Any shade of orange', 'The 80s and 90s'];
     /* Match Figma Inter metrics rather than automatic display optical sizing. */
     font-optical-sizing: none;
     margin: 0;
-    font-size: var(--size-page-headline);
+    font-size: var(--fluid-page-headline);
     font-weight: var(--font-weight-bold);
     line-height: var(--line-height-display);
     letter-spacing: var(--letter-spacing-page-headline);
@@ -170,7 +170,7 @@ const interests = ['The Moon', 'Any shade of orange', 'The 80s and 90s'];
   }
   .readme-details h2 {
     margin: 0 0 var(--spacing-3);
-    font-size: var(--size-h2);
+    font-size: var(--fluid-h2);
     font-weight: var(--font-weight-bold);
     line-height: calc(7 / 6);
     /* Retain the Figma section-heading tracking independently of hero text. */
@@ -191,8 +191,7 @@ const interests = ['The Moon', 'Any shade of orange', 'The 80s and 90s'];
   .readme-gallery img {
     width: 100%; height: 100%; min-height: 0; object-fit: cover;
     border: 1px solid var(--border-default);
-    /* Figma gallery corner radius; no corresponding radius token exists. */
-    border-radius: 13px;
+    border-radius: var(--radius-xlarge);
   }
   .readme-gallery__portrait { grid-row: span 2; }
   .readme-details :global(.readme-gear-photo) {
@@ -203,8 +202,7 @@ const interests = ['The Moon', 'Any shade of orange', 'The 80s and 90s'];
     object-fit: cover;
     margin-bottom: var(--spacing-3);
     border: 1px solid var(--border-default);
-    /* Figma small radius; only radius-medium is currently exported. */
-    border-radius: 4px;
+    border-radius: var(--radius-small);
   }
   figcaption {
     margin-top: var(--spacing-2);
@@ -217,7 +215,7 @@ const interests = ['The Moon', 'Any shade of orange', 'The 80s and 90s'];
   .readme-back::before { content: ''; flex: 1; border-top: 1px solid var(--border-default); }
   @media (width < 768px) {
     /* Keep the jump link clear of the fixed mobile menu button. */
-    .readme-intro :global(.readme-intro__trigger) { margin-left: calc(var(--icon-mobile-menu-button) + var(--spacing-3)); }
+    .readme-intro :global(.readme-intro__trigger) { margin-left: calc(var(--icon-size-mobile-menu-button) + var(--spacing-3)); }
   }
   @media (min-width: 768px) {
     .readme-page { --readme-hero-width: calc(100% * 7 / 12); }
