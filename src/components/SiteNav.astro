@@ -209,13 +209,16 @@ const hash = Astro.url.hash;
     background: var(--nav-pill-hovered);
   }
 
+  /* Selected: the standard button's colours, with its 1px border drawn inside. */
   .site-nav__pill--link.is-active {
     background: var(--nav-pill-selected);
-    color: var(--text-on-accent);
+    color: var(--nav-pill-selected-foreground);
+    box-shadow: inset 0 0 0 var(--border-width-1) var(--nav-pill-selected-border);
   }
 
   .site-nav__pill--link.is-active:hover {
-    background: var(--nav-pill-selected-hovered);
+    background: var(--button-standard-background-hover);
+    box-shadow: inset 0 0 0 var(--border-width-1) var(--button-standard-border-hover);
   }
 
   .site-nav__pill--meta {

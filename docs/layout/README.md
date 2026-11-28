@@ -84,9 +84,7 @@ This update verifies saved Figma guide counts, alignment, offsets and bindings, 
 - [Navigation](../../src/components/SiteNav.astro)
 - [Mobile navigation](../../src/components/MobileNav.astro)
 - [Component widths](../../src/styles/info-table.css)
-- [Viewport tokens](../../src/tokens/viewport/value.tokens.json)
-- [Grid metadata](../../src/tokens/grid/value.tokens.json)
-- [Spacing tokens](../../src/tokens/spacing/mode-1.tokens.json)
+- [Layout tokens: viewports, grid, spacing](../../src/tokens/brand/layout.tokens.json)
 - [Token generator](../../scripts/generate-tokens.mjs)
 
 **Historical asset:** layout-contract.svg depicts the previous sidebar-offset implementation and is retained only as a labeled historical reference. It must not be used as the new design specification.

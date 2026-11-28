@@ -1,8 +1,11 @@
-import viewport from '../tokens/viewport/value.tokens.json';
+import layout from '../tokens/brand/layout.tokens.json';
 import { isNavActive } from '../data/navigation';
 import { initThemeToggle } from './theme';
 
-const mobileMax = viewport.viewport['mobile-max'].$value;
+// The CSS mobile shell still switches at viewport-s (768px). Move this to
+// viewport['mobile-max'] (1024px) together with the layout migration, or the
+// overlay can close by CSS while the page behind it stays inert.
+const mobileMax = layout.viewport.s.$value;
 
 function isMobileViewport() {
   return window.matchMedia(`(width < ${mobileMax}px)`).matches;
