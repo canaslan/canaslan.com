@@ -24,21 +24,23 @@ See [Cloudflare deployment](docs/deployment.md) for build settings, previews, re
 
 ## Design tokens
 
-Color, spacing, typography, icon, and viewport tokens are exported from Figma into `src/tokens/` and compiled to CSS variables in `src/styles/tokens.css`.
+All tokens come from the [brand repo](https://github.com/canaslan/brand), the single source of truth for tokens in code; the website defines none of its own. Design, including components and their guidelines, lives in the Can Aslan design system on Claude.
 
-After updating token JSON files:
+The brand token files are vendored in `src/tokens/brand/`, with the commit they came from in `src/tokens/brand/SOURCE.json`. To update them:
 
 ```bash
-npm run tokens
+npm run tokens:sync -- ../brand   # copy the brand repo's token files (path defaults to $BRAND_DIR, then ../brand)
+npm run tokens                    # regenerate src/styles/tokens.css and breakpoints.css
 ```
 
-- **Color aliases** (e.g. `--text-primary`, `--nav-pill-resting`, `--nav-pill-hovered`) switch between light and dark via `data-theme` and `prefers-color-scheme`
-- **Color base** primitives (e.g. `--orange-500`, `--grey-900`) are shared across modes
-- **Spacing** (e.g. `--spacing-3`, `--spacing-6`) from `src/tokens/spacing/`
-- **Typography** (e.g. `--size-display`, `--letter-spacing-display`) from `src/tokens/typography/` — compiled as `rem` (16px root)
-- **Icon sizes** (e.g. `--icon-m`, `--icon-mode-toggle`) from `src/tokens/icon/`
-- **Viewport** (e.g. `--viewport-l`, `--viewport-content-max`) from `src/tokens/viewport/`
-- **Breakpoints** — viewport (`xxs`–`xl`) and column counts from `src/tokens/viewport/` and `src/tokens/grid/`; see `src/styles/breakpoints.css` for literal `@media` values (mobile overlay nav below `m` / 1024px)
+`npm run tokens` also runs before `dev` and `build`. Never edit the generated CSS.
+
+- **Colour** (e.g. `--text-primary`, `--link-active`, `--button-standard-background-resting`): semantic tokens switch between light and dark via `data-theme` and `prefers-color-scheme`; primitives (e.g. `--orange-500`, `--grey-900`) are shared.
+- **Typography** (e.g. `--font-weight-ui`, `--line-height-mono-regular`): fixed sizes compile to `rem` (16px root).
+- **Fluid type** (e.g. `--fluid-h1`, `--fluid-body`, `--fluid-ui-l`): `clamp()` sizes that grow with the viewport. Every maximum is at most 2.5× its minimum, so text stays resizable to 200%.
+- **Layout** (e.g. `--spacing-3`, `--radius-medium`, `--icon-size-m`, `--viewport-m`, `--content-main-width`).
+- **Breakpoints:** see `src/styles/breakpoints.css` for the literal `@media` values.
+- **Deprecated names** such as `--link-default`, `--icon-m` and `--viewport-content-max` are generated as aliases at the end of the `:root` block. They're removed as components move to the brand names.
 
 ## Layout contract
 
@@ -57,5 +59,5 @@ The approved Figma layout uses one grid on the whole page frame:
 - **Projects** — edit the `projects` array in `src/pages/projects.astro`
 - **Contact** — update links in `src/pages/contact.astro`
 - **Layout & styles** — `src/layouts/Layout.astro`
-- **Color tokens** — `src/tokens/` (source) and `src/styles/tokens.css` (generated)
+- **Design tokens** — the brand repo, vendored in `src/tokens/brand/`; `src/styles/tokens.css` is generated
 - **Site URL** — `astro.config.mjs` (`site` field)

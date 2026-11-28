@@ -1,17 +1,13 @@
-/* Generated from src/tokens/viewport/ and src/tokens/grid/. Do not edit. */
-/* CSS variables cannot be used in @media — use the literal values below. */
+/* Generated from src/tokens/brand/layout.tokens.json. Do not edit. */
+/* CSS variables cannot be used in @media: use the literal values below. */
 
 /*
- * Viewport breakpoints (px):
- *   xxs 320 | xs 480 | s 768
- *   m 1024 | l 1440 | xl 1768
+ * Viewports (px):
+ *   xxs 320 | xs 480 | s 768 | m 1024
+ *   l 1440 | l-wide 1768 | xl 2560
  *
- * Large navigation: min-width: 2560px
- *
- * Column counts:
- *   xxs 2 | xs 6 | s 6
- *   m 12 | l 12 | xl 12
- *
- * Mobile overlay nav:  width < 768px  (below s)
- * Desktop sidebar:   min-width: 768px      (s and above)
+ * Mobile shell (one column, overlay navigation): width < 1024px
+ * Desktop (12-column page grid, main in columns 4-9): min-width: 1024px
+ * Body and interface text start growing: min-width: 1768px
+ * XL tier (L navigation, main column cap): min-width: 2560px
  */

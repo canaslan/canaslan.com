@@ -1,0 +1,8 @@
+{
+  "repo": "canaslan/brand",
+  "commit": "e0c070d",
+  "branch": "design-system-sync",
+  "dirty": false,
+  "syncedAt": "2026-11-28T18:40:00Z",
+  "note": "Vendored before the brand PR merged; re-run npm run tokens:sync after merging to record the commit on main."
+}

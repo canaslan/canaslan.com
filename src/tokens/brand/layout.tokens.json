@@ -1,0 +1,275 @@
+{
+  "spacing": {
+    "spacing-0": {
+      "$type": "number",
+      "$value": 0
+    },
+    "spacing-1": {
+      "$type": "number",
+      "$value": 4
+    },
+    "spacing-2": {
+      "$type": "number",
+      "$value": 8
+    },
+    "spacing-3": {
+      "$type": "number",
+      "$value": 16
+    },
+    "spacing-4": {
+      "$type": "number",
+      "$value": 24
+    },
+    "spacing-5": {
+      "$type": "number",
+      "$value": 32
+    },
+    "spacing-6": {
+      "$type": "number",
+      "$value": 48
+    },
+    "spacing-7": {
+      "$type": "number",
+      "$value": 56
+    },
+    "spacing-8": {
+      "$type": "number",
+      "$value": 64
+    },
+    "spacing-9": {
+      "$type": "number",
+      "$value": 72
+    },
+    "spacing-10": {
+      "$type": "number",
+      "$value": 80
+    },
+    "space-12": {
+      "$type": "number",
+      "$value": 12,
+      "$description": "Intermediate 12px step."
+    }
+  },
+  "radius": {
+    "radius-0": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Square corners; outside the radius guideline."
+    },
+    "xsmall": {
+      "$type": "number",
+      "$value": 2,
+      "$description": "Small details: badges, checkboxes, avatar labels, keyboard shortcuts, text links."
+    },
+    "small": {
+      "$type": "number",
+      "$value": 4,
+      "$description": "Supporting elements: labels, lozenges, timestamps, tags, dates, tooltips, imagery in a table, compact buttons."
+    },
+    "medium": {
+      "$type": "number",
+      "$value": 6,
+      "$description": "Interactive elements: buttons, inputs, text areas, selects, navigation items, smart links."
+    },
+    "large": {
+      "$type": "number",
+      "$value": 8,
+      "$description": "Containment: cards, in-page containers, floating UI, dropdown menus."
+    },
+    "xlarge": {
+      "$type": "number",
+      "$value": 12,
+      "$description": "Large page elements: full-page and large containers, modals, Kanban columns, tables."
+    },
+    "xxlarge": {
+      "$type": "number",
+      "$value": 16,
+      "$description": "Video player containers."
+    },
+    "full": {
+      "$type": "number",
+      "$value": 999,
+      "$description": "Circular, people-related elements: avatars, names, emoji reactions."
+    },
+    "tile": {
+      "$type": "string",
+      "$value": "25%",
+      "$description": "Tile component system only; a 56px tile gets 14px."
+    }
+  },
+  "border-width": {
+    "1": {
+      "$type": "number",
+      "$value": 1
+    },
+    "2": {
+      "$type": "number",
+      "$value": 2
+    },
+    "4": {
+      "$type": "number",
+      "$value": 4
+    }
+  },
+  "opacity": {
+    "disabled": {
+      "$type": "number",
+      "$value": 0.4,
+      "$description": "Inactive controls only; prefer explicit disabled colours."
+    },
+    "border": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Borders stay opaque; their colours encode contrast."
+    }
+  },
+  "icon-size": {
+    "xs": {
+      "$type": "number",
+      "$value": 16,
+      "$description": "External link and clock icons."
+    },
+    "s": {
+      "$type": "number",
+      "$value": 18,
+      "$description": "Medium external links."
+    },
+    "m": {
+      "$type": "number",
+      "$value": 20,
+      "$description": "Navigation leading icons, large link arrows."
+    },
+    "l": {
+      "$type": "number",
+      "$value": 24,
+      "$description": "Theme toggle, button icons."
+    },
+    "xl": {
+      "$type": "number",
+      "$value": 32
+    },
+    "status-dot": {
+      "$type": "number",
+      "$value": 10,
+      "$description": "Available-for-hire dot."
+    },
+    "principle-dot": {
+      "$type": "number",
+      "$value": 12
+    },
+    "mobile-logo": {
+      "$type": "number",
+      "$value": 36
+    },
+    "mode-toggle": {
+      "$type": "number",
+      "$value": 40,
+      "$description": "Mode toggle M at 16px text."
+    },
+    "mobile-menu-button": {
+      "$type": "number",
+      "$value": 48
+    }
+  },
+  "viewport": {
+    "xxs": {
+      "$type": "number",
+      "$value": 320
+    },
+    "xs": {
+      "$type": "number",
+      "$value": 480,
+      "$description": "Label-and-value tables stack below this."
+    },
+    "s": {
+      "$type": "number",
+      "$value": 768,
+      "$description": "Tablet reference; still the mobile shell."
+    },
+    "m": {
+      "$type": "number",
+      "$value": 1024,
+      "$description": "Desktop layout starts here."
+    },
+    "l": {
+      "$type": "number",
+      "$value": 1440,
+      "$description": "Desktop frame."
+    },
+    "l-wide": {
+      "$type": "number",
+      "$value": 1768,
+      "$description": "Wide desktop; body and interface text start growing. Was \"xl\" on the website."
+    },
+    "xl": {
+      "$type": "number",
+      "$value": 2560,
+      "$description": "XL tier: L navigation, main column reaches its cap. Was \"xxl\" on the website."
+    },
+    "mobile-max": {
+      "$type": "number",
+      "$value": 1024,
+      "$description": "Below this: mobile shell, overlay navigation."
+    },
+    "mobile-drawer-max": {
+      "$type": "number",
+      "$value": 320
+    },
+    "mobile-drawer-width": {
+      "$type": "number",
+      "$value": 249
+    }
+  },
+  "grid": {
+    "columns-mobile": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Page grid below viewport-m."
+    },
+    "columns-desktop": {
+      "$type": "number",
+      "$value": 12,
+      "$description": "Page grid from viewport-m, spanning the whole page."
+    },
+    "page-margin-mobile": {
+      "$type": "number",
+      "$value": 16,
+      "$description": "Outer margin below viewport-m."
+    },
+    "page-margin-desktop": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "No outer margin from viewport-m; navigation keeps its own 16px inset."
+    },
+    "gutter": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "No gutters between page-grid columns."
+    },
+    "content-main-columns": {
+      "$type": "string",
+      "$value": "4 / 10",
+      "$description": "Main content: columns 4–9 of the 12-column grid (CSS grid lines)."
+    },
+    "content-main-width": {
+      "$type": "string",
+      "$value": "min(50vw, 1280px)",
+      "$description": "Half the viewport, capped at content-max-width."
+    },
+    "content-max-width": {
+      "$type": "number",
+      "$value": 1280,
+      "$description": "Cap for the main column, reached at viewport-xl."
+    },
+    "content-reading-width": {
+      "$type": "number",
+      "$value": 640,
+      "$description": "Reading column at 16px."
+    },
+    "content-reading-measure": {
+      "$type": "string",
+      "$value": "40em",
+      "$description": "Reading column in em; keeps 50–75 characters per line as fluid body text grows."
+    }
+  }
+}

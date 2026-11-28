@@ -1,0 +1,388 @@
+{
+  "font-family": {
+    "sans": {
+      "$type": "string",
+      "$value": "Inter",
+      "$description": "Inter variable font used by the Figma designs."
+    },
+    "mono": {
+      "$type": "string",
+      "$value": "JetBrains Mono",
+      "$description": "Monospaced typeface for code, captions, metadata, technical labels."
+    }
+  },
+  "font-weight": {
+    "regular": {
+      "$type": "string",
+      "$value": "Regular"
+    },
+    "medium": {
+      "$type": "string",
+      "$value": "Medium"
+    },
+    "semibold": {
+      "$type": "string",
+      "$value": "SemiBold"
+    },
+    "bold": {
+      "$type": "string",
+      "$value": "Bold"
+    }
+  },
+  "size": {
+    "h1": {
+      "$type": "number",
+      "$value": 54
+    },
+    "h2": {
+      "$type": "number",
+      "$value": 24
+    },
+    "body-m": {
+      "$type": "number",
+      "$value": 16
+    },
+    "link-m": {
+      "$type": "number",
+      "$value": 14,
+      "$description": "Medium link size."
+    },
+    "mono-m": {
+      "$type": "number",
+      "$value": 14,
+      "$description": "Figma Mono/M font size."
+    },
+    "mono-regular": {
+      "$type": "number",
+      "$value": 16
+    },
+    "mono-s": {
+      "$type": "number",
+      "$value": 12
+    },
+    "h3": {
+      "$type": "number",
+      "$value": 20,
+      "$description": "Minimum of fluid-type.h3."
+    },
+    "body-l": {
+      "$type": "number",
+      "$value": 16
+    },
+    "body-s": {
+      "$type": "number",
+      "$value": 12
+    },
+    "headline": {
+      "$type": "number",
+      "$value": 140,
+      "$description": "Website headline; fluid-type.headline now caps at 135px for zoom safety."
+    },
+    "display": {
+      "$type": "number",
+      "$value": 128,
+      "$description": "Home hero at 1440; maximum of fluid-type.home-hero."
+    },
+    "display-medium": {
+      "$type": "number",
+      "$value": 100,
+      "$description": "Home hero at 1024."
+    },
+    "display-small": {
+      "$type": "number",
+      "$value": 80,
+      "$description": "Home hero at 768."
+    },
+    "display-mobile": {
+      "$type": "number",
+      "$value": 54,
+      "$description": "Home hero on mobile; minimum of fluid-type.home-hero."
+    },
+    "readme-hero-large": {
+      "$type": "number",
+      "$value": 96
+    },
+    "readme-hero": {
+      "$type": "number",
+      "$value": 72
+    },
+    "readme-hero-small": {
+      "$type": "number",
+      "$value": 40,
+      "$description": "Also the minimum of fluid-type.page-headline."
+    },
+    "principle": {
+      "$type": "number",
+      "$value": 72
+    },
+    "principle-medium": {
+      "$type": "number",
+      "$value": 64
+    },
+    "principle-small": {
+      "$type": "number",
+      "$value": 48
+    },
+    "service-heading": {
+      "$type": "number",
+      "$value": 32
+    },
+    "mono-xl": {
+      "$type": "number",
+      "$value": 20
+    }
+  },
+  "line-height": {
+    "tight": {
+      "$type": "number",
+      "$value": 100,
+      "$description": "100% line height for headings."
+    },
+    "normal": {
+      "$type": "number",
+      "$value": 135,
+      "$description": "135% line height for body and monospace text."
+    },
+    "mono-m": {
+      "$type": "string",
+      "$value": "1.3125rem",
+      "$description": "Figma Mono/M line height, 21px at default root size."
+    },
+    "body": {
+      "$type": "string",
+      "$value": "1.6",
+      "$description": "Unitless multiplier for body text (body-m)."
+    },
+    "heading": {
+      "$type": "string",
+      "$value": "1.15",
+      "$description": "Unitless multiplier for headings h1–h3."
+    },
+    "display": {
+      "$type": "number",
+      "$value": 110,
+      "$description": "110% for hero and page headlines."
+    },
+    "mono-regular": {
+      "$type": "string",
+      "$value": "1.5rem",
+      "$description": "24px at the default root size: navigation and mono-regular text."
+    }
+  },
+  "letter-spacing": {
+    "link-inline": {
+      "$type": "string",
+      "$value": "-0.04em",
+      "$description": "Not used by links: links use neutral tracking. Kept for reference."
+    },
+    "h1": {
+      "$type": "number",
+      "$value": -2,
+      "$description": "Tracking for the 54px H1."
+    },
+    "h2": {
+      "$type": "number",
+      "$value": -1.5,
+      "$description": "For 24px H2."
+    },
+    "body": {
+      "$type": "string",
+      "$value": "-0.002em",
+      "$description": "Body text tracking."
+    },
+    "mono-regular": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "JetBrains Mono at 16px. Mono is fixed-width — leave neutral."
+    },
+    "mono-small": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Neutral tracking for 12px monospace text."
+    },
+    "heading": {
+      "$type": "string",
+      "$value": "-0.048em",
+      "$description": "Heading tracking in em, so it scales with fluid headings."
+    },
+    "display": {
+      "$type": "string",
+      "$value": "-0.05em",
+      "$description": "Home hero and service titles."
+    },
+    "page-headline": {
+      "$type": "string",
+      "$value": "-0.06em",
+      "$description": "Page headlines."
+    },
+    "headline": {
+      "$type": "number",
+      "$value": -2.5,
+      "$description": "The .headline display style, in px."
+    },
+    "principle": {
+      "$type": "string",
+      "$value": "-0.25rem",
+      "$description": "Principle titles from viewport-m."
+    },
+    "principle-small": {
+      "$type": "string",
+      "$value": "-0.175rem",
+      "$description": "Principle titles below viewport-m."
+    }
+  },
+  "text-size": {
+    "80": {
+      "$type": "string",
+      "$value": "0.694rem"
+    },
+    "90": {
+      "$type": "string",
+      "$value": "0.833rem"
+    },
+    "100": {
+      "$type": "string",
+      "$value": "1rem"
+    },
+    "200": {
+      "$type": "string",
+      "$value": "1.2rem"
+    },
+    "300": {
+      "$type": "string",
+      "$value": "1.44rem"
+    },
+    "400": {
+      "$type": "string",
+      "$value": "1.728rem"
+    },
+    "500": {
+      "$type": "string",
+      "$value": "2.074rem"
+    },
+    "600": {
+      "$type": "string",
+      "$value": "2.488rem"
+    },
+    "700": {
+      "$type": "string",
+      "$value": "2.986rem"
+    }
+  },
+  "type-space": {
+    "heading-before": {
+      "$type": "string",
+      "$value": "2.25rem"
+    },
+    "paragraph": {
+      "$type": "string",
+      "$value": "1rem"
+    }
+  },
+  "font-weight-numeric": {
+    "regular": {
+      "$type": "number",
+      "$value": 400,
+      "$description": "CSS weight for Regular."
+    },
+    "medium": {
+      "$type": "number",
+      "$value": 500,
+      "$description": "CSS weight for Medium."
+    },
+    "semibold": {
+      "$type": "number",
+      "$value": 600,
+      "$description": "CSS weight for SemiBold."
+    },
+    "bold": {
+      "$type": "number",
+      "$value": 700,
+      "$description": "CSS weight for Bold."
+    }
+  },
+  "font-weight-role": {
+    "heading": {
+      "$type": "number",
+      "$value": 700,
+      "$description": "Inter headings and display text (h1–h6, page headlines, home hero, principle titles)."
+    },
+    "headline": {
+      "$type": "number",
+      "$value": 600,
+      "$description": "The Inter .headline display style."
+    },
+    "body": {
+      "$type": "number",
+      "$value": 400,
+      "$description": "Inter body text."
+    },
+    "ui": {
+      "$type": "number",
+      "$value": 500,
+      "$description": "JetBrains Mono interface text: navigation, buttons, links, breadcrumbs, labels."
+    },
+    "meta": {
+      "$type": "number",
+      "$value": 400,
+      "$description": "JetBrains Mono metadata and values: dates, table values, captions."
+    }
+  },
+  "fluid-type": {
+    "page-headline": {
+      "$type": "string",
+      "$value": "clamp(2.5rem, min(calc(1.9286rem + 2.8571vw), calc(2.571429rem + 2.142857vw)), 6rem)",
+      "$description": "40px at 320, 72px at 1440, 96px at 2560. Every maximum is at most 2.5× its minimum (WCAG 1.4.4)."
+    },
+    "home-hero": {
+      "$type": "string",
+      "$value": "clamp(3.375rem, calc(2.0536rem + 6.6071vw), 8rem)",
+      "$description": "54px at 320 to 128px at 1440. Every maximum is at most 2.5× its minimum (WCAG 1.4.4)."
+    },
+    "headline": {
+      "$type": "string",
+      "$value": "clamp(3.375rem, 8vw, 8.4375rem)",
+      "$description": "8vw between 54px and 135px. Every maximum is at most 2.5× its minimum (WCAG 1.4.4)."
+    },
+    "principle": {
+      "$type": "string",
+      "$value": "clamp(2rem, 5vw, 4.5rem)",
+      "$description": "5vw between 32px and 72px. Every maximum is at most 2.5× its minimum (WCAG 1.4.4)."
+    },
+    "h1": {
+      "$type": "string",
+      "$value": "clamp(2.25rem, calc(1.9286rem + 1.6071vw), 3.375rem)",
+      "$description": "36px at 320 to 54px at 1440. Every maximum is at most 2.5× its minimum (WCAG 1.4.4)."
+    },
+    "h2": {
+      "$type": "string",
+      "$value": "clamp(1.5rem, calc(1.3571rem + 0.7143vw), 2rem)",
+      "$description": "24px at 320 to 32px at 1440. Every maximum is at most 2.5× its minimum (WCAG 1.4.4)."
+    },
+    "h3": {
+      "$type": "string",
+      "$value": "clamp(1.25rem, calc(1.1786rem + 0.3571vw), 1.5rem)",
+      "$description": "20px at 320 to 24px at 1440. Every maximum is at most 2.5× its minimum (WCAG 1.4.4)."
+    },
+    "body": {
+      "$type": "string",
+      "$value": "clamp(1rem, calc(0.721rem + 0.2525vw), 1.25rem)",
+      "$description": "16px up to 1768, 18px at 2560, 20px from 3352. 16px is the minimum. Every maximum is at most 2.5× its minimum (WCAG 1.4.4)."
+    },
+    "ui-s": {
+      "$type": "string",
+      "$value": "clamp(0.75rem, calc(0.5407rem + 0.1894vw), 0.9375rem)",
+      "$description": "Interface text S: 75% of fluid-type.body (12px to 15px). Every maximum is at most 2.5× its minimum (WCAG 1.4.4)."
+    },
+    "ui-m": {
+      "$type": "string",
+      "$value": "clamp(0.875rem, calc(0.6309rem + 0.2209vw), 1.09375rem)",
+      "$description": "Interface text M: 87.5% of fluid-type.body (14px to 17.5px). Every maximum is at most 2.5× its minimum (WCAG 1.4.4)."
+    },
+    "ui-l": {
+      "$type": "string",
+      "$value": "clamp(1rem, calc(0.721rem + 0.2525vw), 1.25rem)",
+      "$description": "Interface text L: same curve as fluid-type.body (16px to 20px). Every maximum is at most 2.5× its minimum (WCAG 1.4.4)."
+    }
+  }
+}
