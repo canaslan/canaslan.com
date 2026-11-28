@@ -46,6 +46,7 @@ These instructions apply throughout this repository.
   - The primary button's pressed label stays dark (grey-900), although it is 3.6:1 on orange-700 while held. `--button-foreground-pressed` is the accessible alternative if this changes.
   - Navigation pills have no pressed state; they work as toggles. The selected pill uses the standard (secondary) button's colours.
   - A table row holding exactly one link is a clickable block-link row: the real link stays in place and its `::after` stretches over the row.
+  - Work page job titles keep their own style (sans, `--size-mono-xl`, bold, -0.04em letter spacing) rather than the heading tokens.
 
 ## Accessibility
 
