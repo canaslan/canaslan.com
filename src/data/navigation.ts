@@ -23,7 +23,7 @@ export type SiteNavVersion = {
 
 export type SiteNavItem = SiteNavLink | SiteNavStatus | SiteNavClock | SiteNavVersion;
 
-export const siteVersion = 'v2.0';
+export const siteVersion = 'v1.1';
 
 export const siteNav: SiteNavItem[] = [
   { kind: 'link', label: 'Can Aslan', href: '/', icon: 'door' },
