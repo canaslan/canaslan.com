@@ -40,17 +40,17 @@ npm run tokens                    # regenerate src/styles/tokens.css and breakpo
 - **Fluid type** (e.g. `--fluid-h1`, `--fluid-body`, `--fluid-ui-l`): `clamp()` sizes that grow with the viewport. Every maximum is at most 2.5× its minimum, so text stays resizable to 200%.
 - **Layout** (e.g. `--spacing-3`, `--radius-medium`, `--icon-size-m`, `--viewport-m`, `--content-main-width`).
 - **Breakpoints:** see `src/styles/breakpoints.css` for the literal `@media` values.
-- **Deprecated names** such as `--link-default`, `--icon-m` and `--viewport-content-max` are generated as aliases at the end of the `:root` block. They're removed as components move to the brand names.
+- **No website-only names.** Every variable comes from the brand repo. If a migration ever needs a temporary alias, add it to the `compat` list in `scripts/generate-tokens.mjs` and remove it once nothing uses it.
 
 ## Layout contract
 
-The approved Figma layout uses one grid on the whole page frame:
+One grid on the whole page, implemented in `src/styles/layout.css`:
 
-- **Desktop, 1024 px and above:** 12 stretch columns, zero margins/gutters; main content in columns 4–9. Navigation sits independently at the top left with a 16 px inset and does not shift the grid.
+- **Desktop, 1024 px and above:** 12 stretch columns, zero margins/gutters; main content in columns 4–9 (half the viewport, capped at 1280 px). Navigation sits independently at the top left with a 16 px inset and does not shift the grid.
 - **Below 1024 px:** one stretch column, 16 px margins, zero gutter; overlay navigation.
-- Figma styles: `Layout/Desktop/Page` and `Layout/Mobile/Page`.
+- Running text keeps to a 40em reading measure.
 
-**Code migration is pending.** The website still uses a separate sidebar plus a padded content grid. See the [layout contract](docs/layout/README.md) for reference sizes, current implementation differences and migration checks.
+See the [layout contract](docs/layout/README.md) for reference sizes and implementation notes.
 
 ## Customize
 
