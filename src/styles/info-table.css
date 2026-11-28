@@ -1,99 +1,120 @@
+/* InfoTable, from the design system's Table guidelines and reference CSS.
+   Rows are 40px tall including their 1px divider, with 8px padding, and grow when text wraps. */
+
 .info-table {
-  display: flex;
-  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
   overflow: clip;
-  width: 100%;
-  max-width: 37.5rem;
-  border: 1px solid var(--border-default);
-  border-radius: var(--spacing-2);
+  border: var(--border-width-1) solid var(--border-default);
+  border-radius: var(--radius-xlarge);
 }
 
-.info-table__header {
-  display: flex;
+/* Titled-column tables (the Readme lists) keep their smaller corners, per the website radius map. */
+.info-table--columns { border-radius: var(--radius-small); }
+
+.info-table__table {
   width: 100%;
-  align-items: center;
-  min-height: calc(var(--spacing-4) + var(--spacing-3));
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--text-primary);
+  font-family: var(--font-family-mono);
+  font-size: var(--fluid-ui-l);
+  line-height: 1.5;
+  letter-spacing: var(--letter-spacing-mono-regular);
+}
+
+.info-table--columns .info-table__table { table-layout: fixed; }
+
+.info-table__head,
+.info-table__cell {
+  box-sizing: border-box;
+  height: calc(var(--spacing-4) + var(--spacing-3));
   padding: var(--spacing-2);
-  border-bottom: 1px solid var(--border-default);
+  /* The 1px divider sits inside the 40px row. */
+  padding-bottom: calc(var(--spacing-2) - var(--border-width-1));
+  border-bottom: var(--border-width-1) solid var(--border-default);
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.info-table__head {
   background: var(--surface-subtle);
+  font-weight: var(--font-weight-ui);
 }
 
-.info-table__header-cell {
-  margin: 0;
-  color: var(--text-primary);
-  font-family: var(--font-family-mono);
-  font-size: var(--size-mono-regular);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-mono-regular);
-  letter-spacing: var(--letter-spacing-mono-regular);
-}
-
-.info-table__body {
-  display: flex;
-  flex-direction: column;
-}
-
-.info-table__row {
-  display: grid;
-  grid-template-columns: minmax(9.5rem, 12rem) minmax(0, 1fr);
-}
-
-.info-table__label,
-.info-table__value {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  min-height: calc(var(--spacing-4) + var(--spacing-3));
-  padding: var(--spacing-2);
-  border-bottom: 1px solid var(--border-default);
+.info-table__cell {
   background: var(--surface-default);
-  color: var(--text-primary);
-  font-family: var(--font-family-mono);
-  font-size: var(--size-mono-regular);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-mono-regular);
-  letter-spacing: var(--letter-spacing-mono-regular);
+  font-weight: var(--font-weight-meta);
 }
 
-.info-table__row:last-child .info-table__label,
-.info-table__row:last-child .info-table__value {
+.info-table tbody tr:last-child .info-table__cell {
   border-bottom: 0;
+  padding-bottom: var(--spacing-2);
 }
 
-.info-table__label {
-  white-space: normal;
+/* Label column of label-and-value tables. */
+.info-table:not(.info-table--columns) .info-table__cell--label { width: 12rem; }
+
+.info-table__cell--number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
-.info-table__value {
-  overflow-wrap: anywhere;
+/* Link cells: the link's own 4px padding is pulled back so its text lines up with text cells. */
+.info-table .link {
+  margin: calc(-1 * var(--spacing-1));
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: var(--font-weight-meta);
+}
+.info-table .link__icon { width: 1.25em; height: 1.25em; }
+
+/* Link rows: a row with exactly one link. The link's ::after stretches over the whole row, so the row
+   is one large target while the real <a> keeps keyboard, screen-reader and open-in-new-tab behaviour.
+   The row, not the link, carries the hover and pressed fills. */
+.info-table__row--link { position: relative; cursor: pointer; }
+.info-table__row--link .link--stretch::after { content: ""; position: absolute; inset: 0; }
+.info-table .info-table__row--link .link { background: transparent; }
+
+.info-table__row--link:hover .info-table__cell { background: var(--link-hovered-background); }
+.info-table .info-table__row--link:hover .link {
+  color: var(--link-hovered);
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+}
+.info-table__row--link:hover .link--external .link__icon { transform: translate(2px, -2px); }
+
+.info-table__row--link:active .info-table__cell { background: var(--link-pressed-background); }
+.info-table .info-table__row--link:active .link {
+  color: var(--link-pressed);
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
 }
 
-.info-table--links .info-table__row {
-  grid-template-columns: minmax(0, 1fr);
+/* Focus: the ring moves from the link text to the whole row, just inside it so the frame doesn't clip it. */
+.info-table .info-table__row--link .link--stretch:focus-visible { outline: none; }
+.info-table__row--link .link--stretch:focus-visible::after {
+  outline: var(--border-width-2) solid var(--border-focus);
+  outline-offset: calc(-1 * var(--border-width-2));
+}
+.info-table tbody tr.info-table__row--link:last-child .link--stretch::after {
+  border-radius: 0 0 var(--radius-xlarge) var(--radius-xlarge);
 }
 
+/* Label-and-value tables stack below viewport-xs (480px): label above value. */
 @media (max-width: 479px) {
-  .info-table__row {
-    grid-template-columns: 1fr;
+  .info-table--stack tbody tr { display: grid; }
+  .info-table--stack .info-table__cell { display: block; height: auto; }
+  .info-table.info-table--stack .info-table__cell--label {
+    width: auto;
+    padding-bottom: 0;
+    border-bottom: 0;
+    color: var(--text-secondary);
   }
+  .info-table--stack thead th { display: block; }
 }
 
-.info-table--columns { max-width: none; border-radius: var(--spacing-1); }
-.info-table--columns .info-table__header,
-.info-table--columns .info-table__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.info-table--columns .info-table__header { padding: 0; }
-.info-table--columns .info-table__header-cell { padding: var(--spacing-2); }
-.info-table--columns .info-table__header-cell,
-.info-table--columns .info-table__label,
-.info-table--columns .info-table__value { line-height: var(--line-height-mono-regular); overflow-wrap: anywhere; align-items: center; }
-
-.info-table .info-table__value .link {
-  font-size: var(--size-mono-regular);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-mono-regular);
-}
-
-.info-table .link__label {
-  white-space: normal;
-  overflow-wrap: anywhere;
+@media (prefers-reduced-motion: reduce) {
+  .info-table__row--link:hover .link--external .link__icon { transform: none; }
 }

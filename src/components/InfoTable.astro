@@ -1,4 +1,8 @@
 ---
+// InfoTable: a semantic <table> for short structured facts, following the design system's
+// Table guidelines. Three shapes: label-and-value fields, a single column of links, and titled
+// columns. A row holding exactly one link becomes a clickable "block link" row: the real <a>
+// stays in place and its ::after stretches over the row.
 import Link from './Link.astro';
 import '../styles/info-table.css';
 
@@ -7,10 +11,11 @@ export type InfoTableRow = {
   value: string;
   href?: string;
   newTab?: boolean;
-  icon?: 'external' | false;
   analyticsEvent?: string;
   analyticsLocation?: string;
 };
+
+type ColumnRole = 'text' | 'number';
 
 interface Props {
   heading: string;
@@ -18,56 +23,59 @@ interface Props {
   label?: string;
   variant?: 'fields' | 'links';
   columns?: [string, string];
+  /** Per-column roles for titled-column tables. Number columns are right-aligned with tabular figures. */
+  columnRoles?: [ColumnRole, ColumnRole];
 }
 
-const { heading, rows, label, variant = 'fields', columns } = Astro.props;
+const { heading, rows, label, variant = 'fields', columns, columnRoles = ['text', 'text'] } = Astro.props;
+const isLinks = variant === 'links';
+const stacks = !isLinks && !columns;
+const cellClass = (index: number) => ['info-table__cell', { 'info-table__cell--number': columns && columnRoles[index] === 'number' }];
 ---
 
-<div class:list={['info-table', { 'info-table--links': variant === 'links', 'info-table--columns': Boolean(columns) }]} role="table" aria-label={label ?? heading}>
-  <div class="info-table__header" role="row">
-    {columns ? columns.map((column) => <div class="info-table__header-cell" role="columnheader">{column}</div>) : <div class="info-table__header-cell" role="columnheader" aria-colspan={variant === 'fields' ? 2 : undefined}>{heading}</div>}
-  </div>
-  <div class="info-table__body" role="rowgroup">
-    {
-      variant === 'links'
-        ? rows.map((row) => (
-            <div class="info-table__row" role="row">
-              <div class="info-table__value" role="cell">
-                <Link
-                  href={row.href}
-                  variant="external"
-                  size="large"
-                  newTab={row.newTab ?? true}
-                  data-umami-event={row.analyticsEvent}
-                  data-umami-event-location={row.analyticsLocation}
-                >
-                  {row.value}
-                </Link>
-              </div>
-            </div>
-          ))
-        : rows.map((row) => (
-            <div class="info-table__row" role="row">
-              <div class="info-table__label" role="rowheader">
-                {row.label}
-              </div>
-              <div class="info-table__value" role="cell">
-                {row.href ? (
-                  <Link
-                    href={row.href}
-                    variant="external"
-                    size="large"
-                    icon={row.icon ?? false}
-                    newTab={row.newTab ?? true}
-                  >
-                    {row.value}
-                  </Link>
-                ) : (
-                  row.value
-                )}
-              </div>
-            </div>
-          ))
-    }
-  </div>
+<div
+  class:list={[
+    'info-table',
+    { 'info-table--links': isLinks, 'info-table--columns': Boolean(columns), 'info-table--stack': stacks },
+  ]}
+>
+  <table class="info-table__table" aria-label={label ?? heading}>
+    <thead>
+      <tr>
+        {columns
+          ? columns.map((column, index) => (
+              <th scope="col" class:list={['info-table__head', { 'info-table__cell--number': columnRoles[index] === 'number' }]}>{column}</th>
+            ))
+          : <th scope="col" colspan={isLinks ? 1 : 2} class="info-table__head">{heading}</th>}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => {
+        const linkRow = Boolean(row.href);
+        const link = row.href ? (
+          <Link
+            href={row.href}
+            type="external"
+            newTab={row.newTab ?? !row.href.startsWith('mailto:')}
+            class="link--stretch"
+            data-umami-event={row.analyticsEvent}
+            data-umami-event-location={row.analyticsLocation}
+          >
+            {row.value}
+          </Link>
+        ) : row.value;
+
+        return isLinks ? (
+          <tr class:list={{ 'info-table__row--link': linkRow }}>
+            <td class="info-table__cell">{link}</td>
+          </tr>
+        ) : (
+          <tr class:list={{ 'info-table__row--link': linkRow }}>
+            <th scope="row" class:list={[cellClass(0), 'info-table__cell--label']}>{row.label}</th>
+            <td class:list={cellClass(1)}>{link}</td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
 </div>

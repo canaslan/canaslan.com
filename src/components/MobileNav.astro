@@ -23,7 +23,7 @@ const { pathname } = Astro.props;
 <div class="mobile-overlay" id="mobile-nav-overlay" hidden data-menu-drawer>
   <div class="mobile-overlay__scrim" data-menu-close aria-hidden="true"></div>
   <div class="mobile-overlay__nav">
-    <Sidebar pathname={pathname} id="mobile-site-nav" />
+    <Sidebar pathname={pathname} id="mobile-site-nav" size="S" />
   </div>
 </div>
 </div>
@@ -37,11 +37,11 @@ const { pathname } = Astro.props;
     z-index: 120;
     align-items: center;
     justify-content: center;
-    width: var(--icon-mobile-menu-button);
-    height: var(--icon-mobile-menu-button);
+    width: var(--icon-size-mobile-menu-button);
+    height: var(--icon-size-mobile-menu-button);
     padding: 0;
     border: 0;
-    border-radius: var(--spacing-1);
+    border-radius: var(--radius-medium);
     background: var(--nav-pill-resting);
     color: var(--text-primary);
     cursor: pointer;

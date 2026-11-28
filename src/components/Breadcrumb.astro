@@ -1,4 +1,6 @@
 ---
+// Breadcrumb: the page trail, ending with the current page in plain text.
+// Follows the design system's Breadcrumb guidelines: M (fluid-ui-m) and S (fluid-ui-s).
 export type BreadcrumbItem = {
   label: string;
   href?: string;
@@ -7,11 +9,11 @@ export type BreadcrumbItem = {
 
 interface Props {
   items: BreadcrumbItem[];
-  size?: 'medium' | 'small';
+  size?: 'M' | 'S';
   label?: string;
 }
 
-const { items, size = 'medium', label = 'Breadcrumb' } = Astro.props;
+const { items, size = 'M', label = 'Breadcrumb' } = Astro.props;
 ---
 
 <nav class:list={['breadcrumb', `breadcrumb--${size}`]} aria-label={label}>
@@ -54,80 +56,59 @@ const { items, size = 'medium', label = 'Breadcrumb' } = Astro.props;
     padding: 0;
     list-style: none;
     font-family: var(--font-family-mono);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-ui);
+    line-height: 1.5;
     letter-spacing: var(--letter-spacing-mono-regular);
-    white-space: normal;
     overflow-wrap: anywhere;
   }
 
+  .breadcrumb--M ol { font-size: var(--fluid-ui-m); }
+  .breadcrumb--S ol { font-size: var(--fluid-ui-s); }
+
   .breadcrumb li {
-    min-width: 0;
-    max-width: 100%;
     display: flex;
     align-items: center;
     gap: var(--spacing-2);
-  }
-
-  .breadcrumb--medium ol {
-    font-size: var(--size-link-m);
-    line-height: 21px;
-  }
-
-  .breadcrumb--small ol {
-    font-size: var(--size-mono-s);
-    line-height: 18px;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .breadcrumb__link,
   .breadcrumb__current {
     padding: var(--spacing-1);
-    border-radius: 2px;
+    border-radius: var(--radius-xsmall);
   }
 
   .breadcrumb__link {
-    color: var(--link-default);
+    color: var(--link-active);
     text-decoration: none;
-  }
-
-  .breadcrumb__link:visited {
-    color: var(--link-default);
-  }
-
-  .breadcrumb__link:hover {
-    color: var(--link-hovered);
-    text-decoration-line: underline;
-    text-decoration-style: solid;
     text-decoration-thickness: from-font;
     text-underline-offset: from-font;
-    text-underline-position: from-font;
+  }
+
+  /* No visited colour: the trail is navigation, not reading history. */
+  .breadcrumb__link:visited { color: var(--link-active); }
+
+  /* Hover matches the Link component: tint and a 2px underline. */
+  .breadcrumb__link:hover {
+    background: var(--link-hovered-background);
+    color: var(--link-hovered);
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
   }
 
   .breadcrumb__link:active {
     background: var(--link-pressed-background);
     color: var(--link-pressed);
     text-decoration-line: underline;
-    text-decoration-style: solid;
-    text-decoration-thickness: from-font;
-    text-underline-offset: from-font;
+    text-decoration-thickness: 2px;
   }
 
   .breadcrumb__link:focus-visible {
-    outline: 2px solid var(--link-focus);
+    outline: var(--border-width-2) solid var(--border-focus);
     outline-offset: 0;
-    color: var(--link-default);
-    text-decoration: none;
   }
 
-  .breadcrumb__link:focus-visible:hover {
-    color: var(--link-hovered);
-    text-decoration-line: underline;
-  }
-
-  .breadcrumb__current {
-    color: var(--text-primary);
-  }
-
-  .breadcrumb__separator {
-    color: var(--text-tertiary);
-  }
+  .breadcrumb__current { color: var(--text-primary); }
+  .breadcrumb__separator { color: var(--text-tertiary); }
 </style>

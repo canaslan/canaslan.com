@@ -1,46 +1,119 @@
-/* Shared link states also apply to native prose and Markdown anchors.
-   Repeat .link in state selectors to outrank Astro-scoped component defaults. */
+/* Links, from the design system's Link guidelines and reference CSS.
+   Global so the Link component, prose anchors (.inline-link) and table link rows share them.
+   Hover has three cues on different channels: a soft tint, a 2px underline and an arrow nudge. */
+
+.link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--spacing-1);
+  border: 0;
+  border-radius: var(--radius-xsmall);
+  background: transparent;
+  color: var(--link-active);
+  font-family: var(--font-family-mono);
+  font-weight: var(--font-weight-ui);
+  line-height: 1.5;
+  letter-spacing: var(--letter-spacing-mono-regular);
+  text-decoration: none;
+  text-decoration-thickness: from-font;
+  text-underline-offset: from-font;
+  cursor: pointer;
+}
+
+.link--L { font-size: var(--fluid-ui-l); }
+.link--M { font-size: var(--fluid-ui-m); }
+.link--S { font-size: var(--fluid-ui-s); }
+
+.link__label { min-width: 0; overflow-wrap: anywhere; }
+.link__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.link__icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 1.25em;
+  height: 1.25em;
+  background-color: currentColor;
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.link--M .link__icon { width: 1.2857em; height: 1.2857em; }
+.link--S .link__icon { width: 1.3333em; height: 1.3333em; }
+.link__icon--outward { mask: url('/icons/arrow-outward.svg') center / contain no-repeat; }
+.link__icon--forward { mask: url('/icons/arrow-forward.svg') center / contain no-repeat; }
+.link__icon--up,
+.link__icon--down { mask: url('/icons/arrow-upward.svg') center / contain no-repeat; }
+.link__icon--down { transform: rotate(180deg); }
+
+/* Inline: Inter Regular inside body text, always underlined, wraps across lines. */
 :is(.link--inline, .inline-link) {
   display: inline;
   padding: var(--spacing-1);
-  border-radius: 2px; /* Figma inline link radius. */
+  border-radius: var(--radius-xsmall);
+  color: var(--link-active);
   font-family: var(--font-family-sans);
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-body);
   letter-spacing: 0;
-  color: var(--link-default);
   text-decoration-line: underline;
-  text-decoration-style: solid;
   text-decoration-thickness: from-font;
   text-underline-offset: from-font;
-  text-underline-position: from-font;
   overflow-wrap: anywhere;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
+/* Large inline links take the body size; prose anchors match the text around them. */
+.link--inline.link--L { font-size: var(--fluid-body); line-height: inherit; }
+.inline-link { font-size: inherit; line-height: inherit; }
 
-:is(.link.link, .inline-link):hover {
+/* Page anchors: one size (fluid-ui-m), 4px gap, 20px arrow. */
+.link--anchor { gap: var(--spacing-1); font-size: var(--fluid-ui-m); }
+.link--anchor .link__icon { width: 1.4286em; height: 1.4286em; }
+
+:is(.link, .inline-link):hover {
+  background: var(--link-hovered-background);
   color: var(--link-hovered);
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
 }
+.link--external:hover .link__icon { transform: translate(2px, -2px); }
+.link--internal:hover .link__icon { transform: translateX(3px); }
+.link--anchor:hover .link__icon--up { transform: translateY(-3px); }
+.link--anchor:hover .link__icon--down { transform: rotate(180deg) translateY(-3px); }
 
-:is(.link.link, .inline-link):active {
+:is(.link, .inline-link):active {
   background: var(--link-pressed-background);
   color: var(--link-pressed);
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
 }
 
-:is(.link.link, .inline-link):visited {
-  color: var(--link-visited);
-}
+:is(.link, .inline-link):visited { color: var(--link-visited); }
+:is(.link, .inline-link):visited:hover { color: var(--link-hovered); }
+:is(.link, .inline-link):visited:active { color: var(--link-pressed); }
 
-:is(.link.link, .inline-link):visited:hover {
-  color: var(--link-hovered);
-}
-
-:is(.link.link, .inline-link):visited:active {
-  color: var(--link-pressed);
-}
-
-:is(.link.link, .inline-link):focus-visible {
-  outline: 2px solid var(--link-focus);
+:is(.link, .inline-link):focus-visible {
+  outline: var(--border-width-2) solid var(--border-focus);
   outline-offset: 0;
 }
+.link--anchor:focus-visible { text-decoration-line: underline; }
 
+.link:disabled { cursor: wait; opacity: 0.65; }
+
+@media (prefers-reduced-motion: reduce) {
+  .link__icon { transition: none; }
+  .link--external:hover .link__icon,
+  .link--internal:hover .link__icon,
+  .link--anchor:hover .link__icon--up { transform: none; }
+  .link--anchor:hover .link__icon--down { transform: rotate(180deg); }
+}

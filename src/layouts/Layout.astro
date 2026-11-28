@@ -266,14 +266,14 @@ const structuredData = {
 
   .card h3 {
     margin: 0 0 var(--spacing-1);
-    font-size: var(--size-body-m);
+    font-size: var(--fluid-body);
     font-weight: var(--font-weight-medium);
   }
 
   .card p {
     margin: 0;
     color: var(--text-secondary);
-    font-size: var(--size-body-m);
+    font-size: var(--fluid-body);
   }
 
   .card a.title-link {
@@ -301,28 +301,7 @@ const structuredData = {
     margin-top: var(--spacing-4);
   }
 
-  .button {
-    display: inline-block;
-    padding: var(--spacing-2) var(--spacing-3);
-    border-radius: var(--spacing-2);
-    background: var(--button-active);
-    color: var(--text-on-accent);
-    text-decoration: none;
-    font-weight: var(--font-weight-medium);
-    font-size: var(--size-body-m);
-  }
-
-  .button:hover {
-    background: var(--button-hovered);
-    text-decoration: none;
-  }
-
-  .button:active {
-    background: var(--button-pressed);
-  }
-
   a:focus-visible,
-  .button:focus-visible,
   button:focus-visible {
     outline: 2px solid var(--border-focus);
     outline-offset: 2px;

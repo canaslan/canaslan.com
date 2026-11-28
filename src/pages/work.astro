@@ -14,7 +14,7 @@ import { workIntro, experience, academicRows } from '../data/work';
         <h1>{workIntro}</h1>
         <p class="work-summary">Over the past decade, I’ve brought together design, product management, and strategic thinking to turn complex challenges into useful products. I’m currently working on digital assessment solutions at <a class="inline-link" href="https://www.cambridge.org/" target="_blank" rel="noopener noreferrer">Cambridge University Press &amp; Assessment.</a></p>
       </div>
-      <Link href="#experience" icon="down" class="work-jump">View work</Link>
+      <Link href="#experience" type="anchor" direction="down" class="work-jump">View work</Link>
     </header>
     <div class="work-details">
       <section id="experience" aria-labelledby="experience-heading">
@@ -38,7 +38,7 @@ import { workIntro, experience, academicRows } from '../data/work';
       </section>
       <div class="work-academic"><InfoTable heading="/ACADEMIC GROUNDING" rows={academicRows} /></div>
       <div class="cv-download">
-        <Button icon="arrow-forward" href="/can-aslan-cv.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV (PDF, opens in a new tab)" data-umami-event="cv-open" data-umami-event-location="work">View CV</Button>
+        <Button variant="secondary" icon="arrow-forward" href="/can-aslan-cv.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV (PDF, opens in a new tab)" data-umami-event="cv-open" data-umami-event-location="work">View CV</Button>
       </div>
       <footer class="work-footer">
         <div class="work-actions">
@@ -46,7 +46,7 @@ import { workIntro, experience, academicRows } from '../data/work';
           <Button variant="utility" icon="copy" id="copy-work" hidden>Copy page for LLM</Button>
         </div>
         <p id="copy-status" role="status"></p>
-        <div class="work-back"><Link href="#top" icon="up">Back to top</Link></div>
+        <div class="work-back"><Link href="#top" type="anchor" direction="up">Back to top</Link></div>
       </footer>
     </div>
   </div>
@@ -91,8 +91,9 @@ import { workIntro, experience, academicRows } from '../data/work';
   .experience-role h3 { font-family: var(--font-family-sans); font-size: var(--size-mono-xl); font-weight: var(--font-weight-bold); line-height: var(--line-height-mono-regular); letter-spacing: -0.04em; }
   .experience-meta { color: var(--text-tertiary); font-family: var(--font-family-mono); font-size: var(--size-mono-m); font-weight: var(--font-weight-regular); line-height: var(--line-height-mono-m); letter-spacing: var(--letter-spacing-mono-small); }
   .experience-details { display: grid; gap: var(--detail-gap); max-width: 27.4375rem; font-family: var(--font-family-sans); font-size: var(--size-body-m); font-weight: var(--font-weight-regular); line-height: var(--line-height-mono-regular); letter-spacing: var(--letter-spacing-body); }
-  .work-academic :global(.info-table) { max-width: none; border-radius: var(--spacing-1); }
-  .work-academic :global(.info-table__row) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Column info-tables keep 4px corners (website radius map) and two equal columns. */
+  .work-academic :global(.info-table) { border-radius: var(--radius-small); }
+  @media (min-width: 480px) { .work-academic :global(.info-table .info-table__cell--label) { width: 50%; } }
   .cv-download, .work-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-3); }
   .availability { color: var(--text-secondary); font: var(--size-mono-s)/1.5 var(--font-family-mono); }
   .work-footer { border-top: 1px solid var(--border-default); padding-top: var(--spacing-5); }

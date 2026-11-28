@@ -16,7 +16,7 @@ const contactLinks = [
     label: 'Send email',
     value: 'Send email',
     href: 'mailto:hello@canaslan.com',
-    newTab: true,
+    newTab: false,
     analyticsEvent: 'contact-email',
     analyticsLocation: 'contact',
   },
@@ -84,9 +84,6 @@ const contactLinks = [
     line-height: 1.5; /* Figma Body/L: 16px / 24px. */
     letter-spacing: var(--letter-spacing-body);
   }
-  .contact-intro :global(.info-table) { max-width: none; }
-  /* Match the 40px Figma rows without doubling cell and link padding. */
-  .contact-intro :global(.info-table__value .link) { padding: 0; text-decoration-line: underline; }
   @media (min-width: 1440px) and (max-width: 1767px) {
     .contact-intro__header { gap: var(--spacing-4); }
     .contact-intro { gap: calc(var(--spacing-3) + var(--spacing-1)); }

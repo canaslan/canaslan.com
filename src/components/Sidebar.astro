@@ -4,11 +4,12 @@ import SiteNav from './SiteNav.astro';
 interface Props {
   pathname: string;
   id?: string;
+  size?: 'S' | 'M';
 }
 
-const { pathname, id = 'site-nav' } = Astro.props;
+const { pathname, id = 'site-nav', size = 'M' } = Astro.props;
 ---
 
 <div data-nosnippet>
-  <SiteNav pathname={pathname} id={id} />
+  <SiteNav pathname={pathname} id={id} size={size} />
 </div>
