@@ -6,8 +6,9 @@
  *   xxs 320 | xs 480 | s 768 | m 1024
  *   l 1440 | l-wide 1768 | xl 2560
  *
- * Mobile shell (one column, overlay navigation): width < 1024px
- * Desktop (12-column page grid, main in columns 4-9): min-width: 1024px
+ * Mobile shell (one column, overlay navigation): width < 64em (1024px at 16px text)
+ * Desktop (12-column page grid, main in columns 4-9): min-width: 64em
+ *   The shell uses em so enlarged browser text keeps the mobile shell.
  * Body and interface text start growing: min-width: 1768px
  * XL tier (L navigation, main column cap): min-width: 2560px
  */

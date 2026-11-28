@@ -36,7 +36,7 @@ const gear = [
 const interests = ['The Moon', 'Any shade of orange', 'The 80s and 90s'];
 ---
 
-<Layout title="Readme — Can Aslan" description="The origin story, side quests, tools, and interests of Can Aslan." viewportGrid>
+<Layout title="Readme — Can Aslan" description="The origin story, side quests, tools, and interests of Can Aslan.">
   <div class="readme-page" id="readme-top">
     <section class="readme-intro" aria-labelledby="readme-heading">
       <header class="readme-intro__header">
@@ -125,13 +125,8 @@ const interests = ['The Moon', 'Any shade of orange', 'The 80s and 90s'];
 </Layout>
 
 <style>
-  .readme-page {
-    --readme-hero-width: calc(100% - var(--spacing-3) * 2);
-    padding-block: var(--page-top) var(--spacing-8);
-  }
-  .readme-intro, .readme-details { min-width: 0; margin-left: var(--page-start); }
-  .readme-intro { width: min(var(--readme-hero-width), calc(100% - var(--page-start) - var(--spacing-3))); }
-  .readme-details { width: min(45rem, var(--readme-hero-width), calc(100% - var(--page-start) - var(--spacing-3))); }
+  .readme-page { padding-bottom: var(--spacing-8); }
+  .readme-intro, .readme-details { min-width: 0; }
 
   .readme-intro {
     min-height: calc(100svh - var(--spacing-3));
@@ -213,26 +208,8 @@ const interests = ['The Moon', 'Any shade of orange', 'The 80s and 90s'];
   hr { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--border-default); }
   .readme-back { display: flex; align-items: center; gap: var(--spacing-3); padding-block: var(--spacing-2); }
   .readme-back::before { content: ''; flex: 1; border-top: 1px solid var(--border-default); }
-  @media (width < 768px) {
+  @media (width < 64em) {
     /* Keep the jump link clear of the fixed mobile menu button. */
     .readme-intro :global(.readme-intro__trigger) { margin-left: calc(var(--icon-size-mobile-menu-button) + var(--spacing-3)); }
-  }
-  @media (min-width: 768px) {
-    .readme-page { --readme-hero-width: calc(100% * 7 / 12); }
-  }
-  @media (min-width: 1024px) {
-    .readme-page {
-      /* The 1024px text layer is 712px; the 1440px hero is 960px. */
-      --readme-hero-width: calc(59.615385vw + 6.346154rem);
-    }
-  }
-  @media (min-width: 1440px) {
-    .readme-page { --readme-hero-width: calc(21.646341vw + 40.518293rem); }
-  }
-  @media (min-width: 1768px) {
-    .readme-page {
-      /* Retain the wider hero measure, capped by the available grid space. */
-      --readme-hero-width: min(79.8125rem, calc(31.060606vw + 30.11553rem));
-    }
   }
 </style>

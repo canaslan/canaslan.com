@@ -4,7 +4,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import Link from '../components/Link.astro';
 ---
 
-<Layout title="Colophon — Can Aslan" description="The design, typography, and technology behind Can Aslan’s website." viewportGrid>
+<Layout title="Colophon — Can Aslan" description="The design, typography, and technology behind Can Aslan’s website.">
   <article class="colophon-page editorial-page">
     <Breadcrumb items={[
       { label: 'Can Aslan', href: '/' },
@@ -71,9 +71,5 @@ import Link from '../components/Link.astro';
     font-size: var(--fluid-h2);
     line-height: calc(7 / 6);
     letter-spacing: var(--letter-spacing-page-headline);
-  }
-  @media (min-width: 1768px) {
-    /* Keep the sample's 720px prose measure within the centered viewport grid. */
-    .colophon-page { --editorial-width: 45rem; }
   }
 </style>

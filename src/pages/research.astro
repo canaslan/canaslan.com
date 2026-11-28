@@ -9,8 +9,6 @@ import { education, pastResearch, researchInterests } from '../data/research';
 <Layout
   title="Research — Can Aslan"
   description="Research interests, education, and past research by Can Aslan."
-  wide
-  flush
 >
   <div class="research-page">
     <h1 class="research-title">Research</h1>
@@ -83,8 +81,6 @@ import { education, pastResearch, researchInterests } from '../data/research';
   .research-page {
     display: flex;
     flex-direction: column;
-    width: min(100%, 37.5rem);
-    margin-inline: auto;
     padding-bottom: var(--spacing-6);
   }
 
@@ -189,15 +185,6 @@ import { education, pastResearch, researchInterests } from '../data/research';
     .interest-item {
       font-size: clamp(2rem, 11vw, var(--size-display-mobile));
       white-space: normal;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .research-page {
-      width: min(100%, var(--viewport-content-max));
-      max-width: 37.5rem;
-      margin-inline: 0;
-      padding-left: var(--spacing-2);
     }
   }
 </style>

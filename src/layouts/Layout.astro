@@ -11,9 +11,6 @@ interface Props {
   description?: string;
   noindex?: boolean;
   centered?: boolean;
-  wide?: boolean;
-  flush?: boolean;
-  viewportGrid?: boolean;
 }
 
 const {
@@ -21,9 +18,6 @@ const {
   description = 'Personal website of Can Aslan.',
   noindex = false,
   centered = false,
-  wide = false,
-  flush = false,
-  viewportGrid = false,
 } = Astro.props;
 const pathname = Astro.url.pathname;
 const siteOrigin = Astro.site ?? new URL('https://canaslan.com');
@@ -120,13 +114,13 @@ const structuredData = {
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class:list={['app-shell', { 'app-shell--home': centered, 'app-shell--viewport-grid': viewportGrid }]}>
+    <div class:list={['app-shell', { 'app-shell--home': centered }]}>
       <aside class="sidebar" aria-label="Site navigation">
         <Sidebar pathname={pathname} />
       </aside>
 
-      <div class:list={['content-area', { 'content-area--flush': flush }]}>
-        <main id="main-content" class:list={['content-main', { 'content-main--centered': centered, 'content-main--wide': wide }]}>
+      <div class="content-area">
+        <main id="main-content" class:list={['content-main', { 'content-main--centered': centered }]}>
           <slot />
         </main>
       </div>

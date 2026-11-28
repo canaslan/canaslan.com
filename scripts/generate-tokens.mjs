@@ -76,10 +76,9 @@ for (const [segments, token] of walk(layout)) {
   lay[name] = typeof v === 'number' ? (unitless ? String(v) : `${v}px`) : v;
 }
 
-// --- Compatibility: website names retired by the brand repo. Remove each once nothing uses it.
-const compat = {
-  'viewport-content-max': '960px', // legacy content cap; replaced by --content-main-width in the layout migration
-};
+// --- Compatibility: website names retired by the brand repo. Add one here only while a
+// migration still needs it, and remove it once nothing uses it.
+const compat = {};
 
 const block = (tokens, indent = '  ') => Object.entries(tokens)
   .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
@@ -98,10 +97,7 @@ ${block(type)}
 ${block(base)}
 
 ${block(light)}
-
-  /* Deprecated website names, kept until components move to the brand names. */
-${block(compat)}
-}
+${Object.keys(compat).length ? `\n  /* Deprecated website names, kept until nothing uses them. */\n${block(compat)}\n` : ''}}
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -123,8 +119,9 @@ const breakpointsCss = `/* Generated from src/tokens/brand/layout.tokens.json. D
  *   xxs ${px('viewport-xxs')} | xs ${px('viewport-xs')} | s ${px('viewport-s')} | m ${px('viewport-m')}
  *   l ${px('viewport-l')} | l-wide ${px('viewport-l-wide')} | xl ${px('viewport-xl')}
  *
- * Mobile shell (one column, overlay navigation): width < ${px('viewport-mobile-max')}px
- * Desktop (12-column page grid, main in columns 4-9): min-width: ${px('viewport-m')}px
+ * Mobile shell (one column, overlay navigation): width < ${px('viewport-mobile-max') / 16}em (${px('viewport-mobile-max')}px at 16px text)
+ * Desktop (12-column page grid, main in columns 4-9): min-width: ${px('viewport-m') / 16}em
+ *   The shell uses em so enlarged browser text keeps the mobile shell.
  * Body and interface text start growing: min-width: ${px('viewport-l-wide')}px
  * XL tier (L navigation, main column cap): min-width: ${px('viewport-xl')}px
  */

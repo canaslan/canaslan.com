@@ -31,7 +31,7 @@ const contactLinks = [
 ];
 ---
 
-<Layout title="Contact — Can Aslan" description="Contact Can Aslan." viewportGrid>
+<Layout title="Contact — Can Aslan" description="Contact Can Aslan.">
   <div class="contact-page editorial-page">
     <Breadcrumb
       items={[
@@ -87,10 +87,5 @@ const contactLinks = [
   @media (min-width: 1440px) and (max-width: 1767px) {
     .contact-intro__header { gap: var(--spacing-4); }
     .contact-intro { gap: calc(var(--spacing-3) + var(--spacing-1)); }
-  }
-  @media (min-width: 1768px) {
-    /* Updated Figma XL/XXL: six columns of the centered 1440px frame. */
-    .contact-page { --editorial-width: 45rem; }
-    .contact-intro__copy { max-width: 37.5rem; }
   }
 </style>

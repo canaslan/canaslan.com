@@ -155,7 +155,6 @@ const { pathname } = Astro.props;
     border: 0;
   }
 
-  /* Desktop sidebar — s (768px) and above */
   @media (prefers-reduced-motion: reduce) {
     .mobile-menu-toggle,
     .mobile-menu-toggle__icon,
@@ -167,15 +166,16 @@ const { pathname } = Astro.props;
     }
   }
 
-  @media (min-width: 768px) {
+  /* Desktop navigation from viewport-m (1024px). */
+  @media (min-width: 64em) {
     .mobile-menu-toggle,
     .mobile-overlay {
       display: none !important;
     }
   }
 
-  /* Mobile overlay nav — below s (768px) */
-  @media (width < 768px) {
+  /* Mobile shell: overlay navigation below viewport-m (1024px). */
+  @media (width < 64em) {
     :global(body[data-menu-open]) .mobile-menu-toggle__icon {
       background: transparent;
     }

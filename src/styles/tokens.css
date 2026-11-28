@@ -256,9 +256,6 @@
   --text-primary: var(--grey-900);
   --text-secondary: var(--grey-700);
   --text-tertiary: var(--grey-600);
-
-  /* Deprecated website names, kept until components move to the brand names. */
-  --viewport-content-max: 960px;
 }
 
 @media (prefers-color-scheme: dark) {
