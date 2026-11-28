@@ -62,7 +62,7 @@ Wider templates require a separately agreed column span and safe clearance from 
 - **From 1024 px:** `.content-area` is a 12-track grid (`columns-desktop`) with zero margins and gutters (`page-margin-desktop`). `.content-main` spans `content-main-columns` (grid lines 4 / 10), so it is half the viewport. The grid's width is capped at twice `content-max-width`, so above 2560 px the main column stays at 1280 px and the grid centres.
 - **Navigation** is fixed at the top left with its own 16 px inset, outside the grid. Its width does not move the grid; the first three columns keep it clear of the content.
 - **Running text** (`p`, lists, blockquotes, captions) keeps to `content-reading-measure` (40em). Images, tables and headings can use the full column.
-- **Home** keeps its vertically centred hero inside the same columns.
+- **Home** keeps its vertically centred hero. From 1024 px the navigation takes its own column and the hero is centred horizontally in the remaining space, not in columns 4–9.
 
 Every page uses this one placement. The former 1:2:1 sidebar grid, the 960 px content cap (`viewport.content-max`), the 1024 px wide-page cap, the `viewportGrid` page-start anchors and the 600 px InfoTable cap are retired.
 

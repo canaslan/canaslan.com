@@ -96,6 +96,30 @@
   .content-main {
     grid-column: var(--content-main-columns);
   }
+
+  /*
+   * Home: the hero is centred in the space beside the navigation, not in the
+   * 12-column grid. The navigation takes its own column so that space is exact.
+   */
+  .app-shell--home {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  .app-shell--home .sidebar {
+    position: sticky;
+    align-self: start;
+  }
+
+  .app-shell--home .content-area {
+    display: block;
+    width: auto;
+    margin-inline: 0;
+  }
+
+  .app-shell--home .content-main--centered {
+    justify-content: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
