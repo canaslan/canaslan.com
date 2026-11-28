@@ -1,6 +1,6 @@
 # Website layout contract: Figma and code
 
-Approved design direction: 17 October 2026. **Figma styles now use a full-page desktop grid. Website CSS has not yet been migrated.** This replaces the earlier sidebar-offset and nested inner-grid recommendation.
+Approved design direction: 17 October 2026. **The website CSS implements this contract** (see [Implementation](#implementation)). It replaces the earlier sidebar-offset and nested inner-grid layout. The design system on Claude is now the source of design; the Figma guides below are kept as a historical reference.
 
 ## Apply the guide to the whole page frame
 
@@ -41,7 +41,8 @@ The 768 px reference still uses the mobile shell. The former zero-margin inner m
 - 768 / s: mobile, 16 px margins, 736 px available content.
 - 1024 / m: desktop, zero margins; main x = 256 px, width = 512 px.
 - 1440 / l: desktop, zero margins; main x = 360 px, width = 720 px.
-- 1768 / xl: desktop, zero margins; main x = 442 px, width = 884 px.
+- 1768 / l-wide: desktop, zero margins; main x = 442 px, width = 884 px. Body and interface text start growing.
+- 2560 / xl: desktop, zero margins; main x = 640 px, width = 1280 px (`content-max-width`). From here the grid stops growing and centres.
 
 These are reference frames, not six different shell layouts. Check 1023 and 1024 px together at implementation time, including enlarged text and long navigation labels.
 
@@ -53,31 +54,29 @@ Home can retain vertical centering. Other pages retain their appropriate vertica
 
 Wider templates require a separately agreed column span and safe clearance from navigation. Do not transfer the old all-tracks wide rule onto the new full-page grid: that could place content underneath navigation. Existing 960/1024 px content caps and the InfoTable 600 px cap are current implementation details, not blanket approval to widen all content to the six-column boundary. Component width changes and any ultra-wide cap should be decided during the code migration.
 
-## Current implementation: migration pending
+## Implementation
 
-[src/styles/layout.css](../../src/styles/layout.css) still defines:
+[src/styles/layout.css](../../src/styles/layout.css) implements the contract with brand tokens from `src/tokens/brand/layout.tokens.json`:
 
-- An intrinsic-width sidebar plus the remaining content area.
-- A 1fr / 2fr / 1fr grid inside that remaining area.
-- Horizontal padding clamp(32px, 4vw, 64px).
-- Home/About in the middle track; wide pages spanning those tracks with a 1024 px cap.
-- One mobile track with 16 px padding.
+- **Below 1024 px** (`viewport-m`, written as `64em` in media queries): the mobile shell. One column, `page-margin-mobile` (16 px) on both sides, desktop navigation hidden and the overlay menu shown. [nav.ts](../../src/scripts/nav.ts) switches the overlay at the same width (`viewport.mobile-max`).
+- **From 1024 px:** `.content-area` is a 12-track grid (`columns-desktop`) with zero margins and gutters (`page-margin-desktop`). `.content-main` spans `content-main-columns` (grid lines 4 / 10), so it is half the viewport. The grid's width is capped at twice `content-max-width`, so above 2560 px the main column stays at 1280 px and the grid centres.
+- **Navigation** is fixed at the top left with its own 16 px inset, outside the grid. Its width does not move the grid; the first three columns keep it clear of the content.
+- **Running text** (`p`, lists, blockquotes, captions) keeps to `content-reading-measure` (40em). Images, tables and headings can use the full column.
+- **Home** keeps its vertically centred hero inside the same columns.
 
-These are historical implementation facts, not the approved desktop specification above. No application CSS, page templates, token sources or generated files were changed in this documentation/style update.
-
-The existing mobile Home minimum-height region is 100vh plus 32 px of outer vertical padding. Its resulting overflow remains an implementation detail to review separately.
+Every page uses this one placement. The former 1:2:1 sidebar grid, the 960 px content cap (`viewport.content-max`), the 1024 px wide-page cap, the `viewportGrid` page-start anchors and the 600 px InfoTable cap are retired.
 
 ## Tokens and implementation handoff
 
-Reuse spacing-0 = 0, spacing-3 = 16 and the existing desktop columns/m = 12 variable. The Figma guide margin/gutter/count bindings use those existing variables. Preserve the existing semantic colors, typography and icon variables in both themes.
-
-The exported grid token counts 2 / 6 / 6 / 12 / 12 / 12 do not currently construct the CSS shell. The new mobile page guide has one column; reconcile that distinction explicitly during a future token export. The viewport ratio variables are currently generated with px units; do not use them as fractional CSS ratios without correcting the generator.
+The layout tokens live in the brand repo (`identity/layout/layout.tokens.json`) and are vendored with `npm run tokens:sync`: `columns-mobile` (1), `columns-desktop` (12), `page-margin-mobile` (16 px), `page-margin-desktop` (0), `content-main-columns` (4 / 10), `content-main-width`, `content-max-width` (1280 px) and `content-reading-measure` (40em). Preserve the existing semantic colors, typography and icon variables in both themes.
 
 During implementation, preserve semantic aside/nav/main landmarks, keyboard navigation, overlay focus management and theme behavior. Figma's single-frame workflow does not require flattening semantic HTML. Verify navigation clearance near the breakpoint, text resizing, narrow-screen reflow and any wide-content spans. Update source tokens where required, regenerate with npm run tokens, and run npm run build after application changes. Never hand-edit generated CSS.
 
 ## Verification and resources
 
-This update verifies saved Figma guide counts, alignment, offsets and bindings, and checks documentation references. Application build and browser parity testing are not required for documentation-only changes; visual parity with the website is pending the code migration.
+The migration was checked with `npm run build` and in a browser at 375, 768, 1023, 1024, 1440, 1768, 2560 and 3200 px, in light and dark themes: main column position and width against the reference sizes above, navigation clearance, no horizontal scrolling, WCAG AA text contrast, and the overlay menu switching (and releasing the page) at 1024 px.
+
+The shell switches at `64em`, which is 1024 px at the default 16 px text size. With text enlarged through the browser's font-size setting, the desktop navigation would otherwise grow past column 3 and cover the content (measured: 396 px wide at 200%, against 256 px of clearance at 1024 px). Media-query ems follow that setting, so enlarged text keeps the mobile shell. This could not be exercised directly in the test browser; browser zoom, which narrows the viewport instead, was checked.
 
 - [Figma Layout page](https://www.figma.com/design/E0Vs82Vdrm0nCysrrSbw7U?node-id=7542-6383)
 - [Shared Layout](../../src/layouts/Layout.astro)
