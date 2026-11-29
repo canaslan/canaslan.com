@@ -1,6 +1,8 @@
 /* Colours, radii and type come from the website's tokens (src/styles/tokens.css,
-   inlined by export.mjs). The light theme matches the other work-sample cards. */
+   inlined by export.mjs), so the diagram follows the site's light and dark mode
+   (export.mjs copies the page's data-theme into the preview). */
 html { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
 body { margin: 0; }
 
 .system-design .ss-stage {
