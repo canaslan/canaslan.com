@@ -20,8 +20,8 @@ body { margin: 0; }
   --pele-fg: var(--text-primary);
   --pele-bg: var(--surface-default);
   --pele-line: var(--text-tertiary);
-  --pele-surface: var(--surface-default);
-  --pele-border: var(--border-strong);
+  --pele-surface: var(--button-standard-background-resting);
+  --pele-border: var(--button-standard-border-resting);
   --pele-radius: 6px;
 }
 .system-design .pele-label tspan:first-child { font: 600 20px var(--font-family-sans); letter-spacing: -0.01em; }
