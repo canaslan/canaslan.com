@@ -8,7 +8,7 @@ import { copyFile, cp, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { diagram, journey, view, drill } from './diagram.mjs';
+import { diagram } from './diagram.mjs';
 
 const source = dirname(fileURLToPath(import.meta.url));
 const site = resolve(source, '../..');
@@ -16,7 +16,7 @@ const stageshow = resolve(process.argv[2] ?? '');
 const scratch = await mkdtemp(join(tmpdir(), 'system-design-stageshow-'));
 await cp(join(stageshow, 'kit'), join(scratch, 'kit'), { recursive: true });
 for (const name of ['scene.tsx', 'scene.css']) await copyFile(join(source, name), join(scratch, name));
-await writeFile(join(scratch, 'diagram.json'), JSON.stringify({ svg: diagram(), journey, view, drill }));
+await writeFile(join(scratch, 'diagram.json'), JSON.stringify({ svg: diagram() }));
 
 await build({
   entryPoints: [join(scratch, 'scene.tsx')],
@@ -32,7 +32,7 @@ const css = tokens
   + await font('jetbrains-mono-latin-400-normal.woff2', 'JetBrains Mono', 400)
   + await readFile(join(scratch, 'out.css'), 'utf8');
 const js = (await readFile(join(scratch, 'out.js'), 'utf8')).replaceAll('</script', '<\\/script');
-const label = 'System design for the SRA for MATs reporting: a trust is chosen, its dashboard filtered, a centre drilled into, and the filtered view exported.';
+const label = 'System design diagram for the SRA for MATs reporting: from the context selector and side navigation, through the trust dashboard, filters and visuals, to drilling into a centre page and exporting.';
 const html = `<!doctype html><html lang="en" data-theme="light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>SRA for MATs reporting relationships</title><style>${css}</style><main id="scene" role="img" aria-label="${label}"></main><script>${js}</script></html>`;
 await writeFile(join(site, 'src/assets/projects/system-design.html'), html);
 console.log(`system-design.html: ${(html.length / 1024).toFixed(0)} KB`);
