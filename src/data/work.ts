@@ -24,14 +24,19 @@ export const academicRows = [
 const cambridge = { organization: 'Cambridge University Press & Assessment', role: 'UX Designer' };
 const kolay = { organization: 'Kolay IK', role: 'Product Manager' };
 
-export const workSamples: { title: string; preview?: string; organization: string; role: string }[] = [
+export const workSamples: { title: string; description?: string; preview?: string; sketches?: string; organization: string; role: string }[] = [
   { title: "Cambridge Insight's redesigned platform", preview: 'insight-preview', ...cambridge },
   { title: 'MVP release of Cambridge OCR’s insight platform to help school leaders make sense of exam results.', preview: 'results-analysis', ...cambridge },
   { title: 'System design for Cambridge OCR’s insight platform', preview: 'system-design', ...cambridge },
   { title: 'Improved data visualisation for assessment results', preview: 'chart-redesign', ...cambridge },
   { title: 'Simplified data export for Cambridge Insight', preview: 'student-export', ...cambridge },
   { title: '0-to-1 product design for compensation review and updates', preview: 'compensation-review', ...kolay },
-  { title: '0-to-1 product design for compensation review and updates', ...kolay },
+  {
+    title: 'Designing a complex, high-risk salary approval structure',
+    description: 'How might we design an approval process that follows the user’s organisational structure while ignoring the ‘unit manager’ permissions that the parent Core HR platform uses?',
+    sketches: 'salary-approval',
+    ...kolay,
+  },
   { title: 'Design overhaul for workforce scheduling product', ...kolay },
   { title: 'Open shift feature for workforce scheduling product', ...kolay },
 ];
