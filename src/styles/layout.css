@@ -13,6 +13,10 @@
  * Running text keeps to content-reading-measure (40em); images and tables can use
  * the full column.
  *
+ * Wide pages (Layout's `wide` prop) let blocks marked .content-wide span columns 4-11
+ * (content-wide-columns), agreed for the Work page's project cards. Everything else on
+ * the page stays in the main column.
+ *
  * The shell switches at 64em: 1024px at the default 16px text size. Media-query ems
  * follow the visitor's browser text size, so when someone enlarges their text the
  * mobile shell stays on longer and the growing navigation never covers the content.
@@ -95,6 +99,25 @@
 
   .content-main {
     grid-column: var(--content-main-columns);
+  }
+
+  /* Wide pages: the main element and the page's wrapper follow the page grid, so each
+     block can be placed by grid line. Blocks default to the main column. */
+  .content-main--wide,
+  .content-main--wide > * {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-content: start;
+  }
+
+  .content-main--wide > * > * {
+    grid-column: var(--content-main-columns);
+    min-width: 0;
+  }
+
+  .content-main--wide > * > .content-wide {
+    grid-column: var(--content-wide-columns);
   }
 }
 

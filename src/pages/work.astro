@@ -8,7 +8,7 @@ import InfoTable from '../components/InfoTable.astro';
 import { workIntro, workSamples, workBooking, experience, academicRows } from '../data/work';
 const previews = import.meta.glob<string>('../assets/projects/*.html', { eager: true, query: '?url', import: 'default' });
 ---
-<Layout title="Work — Can Aslan" description="Explore Can Aslan’s work in product design, design strategy, and product management, including digital assessment at Cambridge.">
+<Layout title="Work — Can Aslan" description="Explore Can Aslan’s work in product design, design strategy, and product management, including digital assessment at Cambridge." wide>
   <div class="work-page" id="top">
     <header class="work-intro">
       <div class="work-intro__content">
@@ -17,7 +17,7 @@ const previews = import.meta.glob<string>('../assets/projects/*.html', { eager: 
         <p class="work-summary">Over the past decade, I’ve brought together design, product management, and strategic thinking to turn complex challenges into useful products. I’m currently working on digital assessment solutions at <a class="inline-link" href="https://www.cambridge.org/" target="_blank" rel="noopener noreferrer">Cambridge University Press &amp; Assessment.</a></p>
       </div>
     </header>
-    <section class="samples" aria-label="Work samples">
+    <section class="samples content-wide" aria-label="Work samples">
       {workSamples.map(sample => (
         <ProjectFigure caption={sample.caption}>
           {sample.preview
@@ -93,7 +93,7 @@ const previews = import.meta.glob<string>('../assets/projects/*.html', { eager: 
   .samples :global(iframe), .placeholder { aspect-ratio: 468 / 252; }
   .placeholder { background: var(--border-default); }
   .sample-meta { display: grid; gap: var(--spacing-1); margin-top: var(--spacing-3); color: var(--text-secondary); font-size: var(--size-mono-s); }
-  .work-intro { min-height: calc(100svh - var(--spacing-3)); display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--spacing-6); padding-bottom: var(--spacing-4); }
+  .work-intro { padding-bottom: var(--spacing-4); }
   .work-intro__content { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; min-width: 0; gap: var(--page-heading-gap); }
   h1 { margin: 0; font-optical-sizing: none; font-size: var(--fluid-page-headline); line-height: var(--line-height-display); letter-spacing: var(--letter-spacing-page-headline); overflow-wrap: anywhere; }
   .work-summary { max-width: var(--content-reading-measure); margin: 0; line-height: var(--line-height-mono-regular); }
