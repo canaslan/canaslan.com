@@ -21,7 +21,7 @@ export const academicRows = [
   { label: 'UNIVERSITY', value: 'University of Southern Denmark' },
   { label: 'LOCATION', value: 'Sønderborg, Denmark' },
 ];
-const cambridge = { organization: 'Cambridge University Press & Assessment', role: 'User/Customer Experience Designer' };
+const cambridge = { organization: 'Cambridge University Press & Assessment', role: 'UX Designer' };
 const kolay = { organization: 'Kolay IK', role: 'Product Manager' };
 
 export const workSamples: { title: string; preview?: string; organization: string; role: string }[] = [
