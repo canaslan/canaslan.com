@@ -1,12 +1,22 @@
 ---
+// A work sample: the preview, then its title (a heading, so screen-reader users can
+// jump between samples), an optional one-sentence description, and the context row
+// (company · role). Sans for the title and description, mono for the context, as in
+// the experience list.
 interface Props {
-  caption: string;
+  title: string;
+  description?: string;
+  meta?: string[];
 }
-const { caption } = Astro.props;
+const { title, description, meta = [] } = Astro.props;
 ---
 <figure>
   <div class="frame"><slot /></div>
-  <figcaption>{caption}<slot name="metadata" /></figcaption>
+  <figcaption>
+    <h3 class="title">{title}</h3>
+    {description && <p class="description">{description}</p>}
+    {meta.length > 0 && <p class="meta">{meta.join(' · ')}</p>}
+  </figcaption>
 </figure>
 
 <style>
@@ -17,18 +27,39 @@ const { caption } = Astro.props;
     overflow: hidden;
     box-sizing: border-box;
     border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-medium);
+    border-radius: var(--radius-large);
+    background: var(--surface-subtle);
   }
   .frame :global(img), .frame :global(iframe) { display: block; width: 100%; }
   .frame :global(img) { height: auto; }
   .frame :global(iframe) { aspect-ratio: 1.87; border: 0; }
-  figcaption {
-    margin-top: var(--spacing-2);
-    font-family: var(--font-family-mono);
-    font-size: var(--size-mono-m);
+  figcaption { margin-top: var(--spacing-3); }
+  .title, .description, .meta { margin: 0; }
+  .title {
+    font-family: var(--font-family-sans);
+    font-size: var(--fluid-ui-l);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-normal);
+    letter-spacing: var(--letter-spacing-body);
+    color: var(--text-primary);
+  }
+  .description {
+    margin-top: var(--spacing-1);
+    font-family: var(--font-family-sans);
+    font-size: var(--fluid-ui-m);
     font-weight: var(--font-weight-regular);
-    line-height: var(--line-height-mono-m);
+    line-height: var(--line-height-body);
+    letter-spacing: var(--letter-spacing-body);
+    color: var(--text-secondary);
+  }
+  .meta {
+    margin-top: var(--space-12);
+    font-family: var(--font-family-mono);
+    font-size: var(--fluid-ui-s);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-normal);
     letter-spacing: var(--letter-spacing-mono-small);
+    color: var(--text-tertiary);
   }
   @container (max-width: 600px) { .frame :global(iframe) { aspect-ratio: 1.25; } }
 </style>

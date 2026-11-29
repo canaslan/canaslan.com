@@ -24,16 +24,16 @@ export const academicRows = [
 const cambridge = { organization: 'Cambridge University Press & Assessment', role: 'User/Customer Experience Designer' };
 const kolay = { organization: 'Kolay IK', role: 'Product Manager' };
 
-export const workSamples: { caption: string; preview?: string; organization: string; role: string }[] = [
-  { caption: "Cambridge Insight's redesigned platform", preview: 'insight-preview', ...cambridge },
-  { caption: 'MVP release of Cambridge OCR’s insight platform to help school leaders make sense of exam results.', preview: 'results-analysis', ...cambridge },
-  { caption: 'System design for Cambridge OCR’s insight platform', preview: 'system-design', ...cambridge },
-  { caption: 'Improved data visualisation for assessment results', preview: 'chart-redesign', ...cambridge },
-  { caption: 'Simplified data export for Cambridge Insight', preview: 'student-export', ...cambridge },
-  { caption: '0-to-1 product design for compensation review and updates', preview: 'compensation-review', ...kolay },
-  { caption: '0-to-1 product design for compensation review and updates', ...kolay },
-  { caption: 'Design overhaul for workforce scheduling product', ...kolay },
-  { caption: 'Open shift feature for workforce scheduling product', ...kolay },
+export const workSamples: { title: string; preview?: string; organization: string; role: string }[] = [
+  { title: "Cambridge Insight's redesigned platform", preview: 'insight-preview', ...cambridge },
+  { title: 'MVP release of Cambridge OCR’s insight platform to help school leaders make sense of exam results.', preview: 'results-analysis', ...cambridge },
+  { title: 'System design for Cambridge OCR’s insight platform', preview: 'system-design', ...cambridge },
+  { title: 'Improved data visualisation for assessment results', preview: 'chart-redesign', ...cambridge },
+  { title: 'Simplified data export for Cambridge Insight', preview: 'student-export', ...cambridge },
+  { title: '0-to-1 product design for compensation review and updates', preview: 'compensation-review', ...kolay },
+  { title: '0-to-1 product design for compensation review and updates', ...kolay },
+  { title: 'Design overhaul for workforce scheduling product', ...kolay },
+  { title: 'Open shift feature for workforce scheduling product', ...kolay },
 ];
 
 export const workBooking = {
@@ -44,7 +44,7 @@ export const workBooking = {
 
 export const workMarkdown = [
   '# Work — Can Aslan', workIntro, workSummary,
-  '## Work samples', ...workSamples.map(sample => `- ${sample.caption} — ${sample.organization}, ${sample.role}`),
+  '## Work samples', ...workSamples.map(sample => [`- ${sample.title}`, sample.description, `${sample.organization} · ${sample.role}`].filter(Boolean).join(' — ')),
   workBooking.invitation, `[${workBooking.label}](${workBooking.href})`,
   '## 12 years in design and product development',
   'In four countries, combining theory and practice, across all parts of product development.',

@@ -17,13 +17,13 @@ const previews = import.meta.glob<string>('../assets/projects/*.html', { eager: 
         <p class="work-summary">Over the past decade, I’ve brought together design, product management, and strategic thinking to turn complex challenges into useful products. I’m currently working on digital assessment solutions at <a class="inline-link" href="https://www.cambridge.org/" target="_blank" rel="noopener noreferrer">Cambridge University Press &amp; Assessment.</a></p>
       </div>
     </header>
-    <section class="samples content-wide" aria-label="Work samples">
+    <section class="samples content-wide" aria-labelledby="samples-heading">
+      <h2 id="samples-heading" class="sr-only">Work samples</h2>
       {workSamples.map(sample => (
-        <ProjectFigure caption={sample.caption}>
+        <ProjectFigure title={sample.title} description={sample.description} meta={[sample.organization, sample.role]}>
           {sample.preview
-            ? <iframe loading="lazy" src={previews[`../assets/projects/${sample.preview}.html`]} title={sample.caption}></iframe>
+            ? <iframe loading="lazy" src={previews[`../assets/projects/${sample.preview}.html`]} title={sample.title}></iframe>
             : <div class="placeholder" aria-hidden="true"></div>}
-          <span class="sample-meta" slot="metadata"><span>{sample.organization}</span><span>{sample.role}</span></span>
         </ProjectFigure>
       ))}
     </section>
@@ -89,10 +89,9 @@ const previews = import.meta.glob<string>('../assets/projects/*.html', { eager: 
   .samples, .work-intro, .work-booking, .work-details { min-width: 0; }
   .samples { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-5) var(--spacing-4); margin-top: calc(var(--spacing-10) + var(--spacing-3) + var(--spacing-1)); }
   .samples :global(figure) { margin: 0; }
-  .samples :global(figcaption) { margin-top: var(--spacing-3); }
   .samples :global(iframe), .placeholder { aspect-ratio: 468 / 252; }
-  .placeholder { background: var(--border-default); }
-  .sample-meta { display: grid; gap: var(--spacing-1); margin-top: var(--spacing-3); color: var(--text-secondary); font-size: var(--size-mono-s); }
+  .placeholder { background: var(--surface-subtle); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
   .work-intro { padding-bottom: var(--spacing-4); }
   .work-intro__content { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; min-width: 0; gap: var(--page-heading-gap); }
   h1 { margin: 0; font-optical-sizing: none; font-size: var(--fluid-page-headline); line-height: var(--line-height-display); letter-spacing: var(--letter-spacing-page-headline); overflow-wrap: anywhere; }
