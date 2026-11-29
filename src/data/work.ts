@@ -21,20 +21,20 @@ export const academicRows = [
   { label: 'UNIVERSITY', value: 'University of Southern Denmark' },
   { label: 'LOCATION', value: 'Sønderborg, Denmark' },
 ];
-export const workSamples = [
-  { caption: "Cambridge Insight's redesigned platform", preview: 'insight-preview' },
-  { caption: 'MVP release of Cambridge OCR’s insight platform to help school leaders make sense of exam results.', preview: 'results-analysis' },
-  { caption: 'System design for Cambridge OCR’s insight platform', preview: 'chart-redesign' },
-  { caption: 'Simplified data export for Cambridge Insight', preview: 'student-export' },
-  { caption: '0-to-1 product design for compensation review and updates', preview: 'compensation-review' },
-  { caption: '0-to-1 product design for compensation review and updates' },
-  { caption: 'Design overhaul for workforce scheduling product' },
-  { caption: 'Open shift feature for workforce scheduling product' },
-].map((sample, index) => ({
-  ...sample,
-  organization: index < 4 ? 'Cambridge University Press & Assessment' : 'Kolay IK',
-  role: index < 4 ? 'User/Customer Experience Designer' : 'Product Manager',
-}));
+const cambridge = { organization: 'Cambridge University Press & Assessment', role: 'User/Customer Experience Designer' };
+const kolay = { organization: 'Kolay IK', role: 'Product Manager' };
+
+export const workSamples: { caption: string; preview?: string; organization: string; role: string }[] = [
+  { caption: "Cambridge Insight's redesigned platform", preview: 'insight-preview', ...cambridge },
+  { caption: 'MVP release of Cambridge OCR’s insight platform to help school leaders make sense of exam results.', preview: 'results-analysis', ...cambridge },
+  { caption: 'System design for Cambridge OCR’s insight platform', preview: 'system-design', ...cambridge },
+  { caption: 'Improved data visualisation for assessment results', preview: 'chart-redesign', ...cambridge },
+  { caption: 'Simplified data export for Cambridge Insight', preview: 'student-export', ...cambridge },
+  { caption: '0-to-1 product design for compensation review and updates', preview: 'compensation-review', ...kolay },
+  { caption: '0-to-1 product design for compensation review and updates', ...kolay },
+  { caption: 'Design overhaul for workforce scheduling product', ...kolay },
+  { caption: 'Open shift feature for workforce scheduling product', ...kolay },
+];
 
 export const workBooking = {
   invitation: 'Interested in learning more about my work or how we can collaborate?',

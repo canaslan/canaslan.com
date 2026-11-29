@@ -47,6 +47,7 @@ These instructions apply throughout this repository.
   - Navigation pills have no pressed state; they work as toggles. The selected pill uses the standard (secondary) button's colours.
   - A table row holding exactly one link is a clickable block-link row: the real link stays in place and its `::after` stretches over the row.
   - Work page project cards span columns 4–11: one card per row below 1440px, two per row from 1440px, the same span at every desktop width. The intro, booking call and experience stay in the main column, and the intro no longer fills the first screen, so the cards show on it.
+  - Diagrams are made with Pele (Mermaid to SVG) and coloured with the website's tokens; work-sample previews are animated with Stageshow, placed like the other cards (inset top-left, running off the right and bottom). The System design card's source and export script live in `previews/system-design/` (run `node previews/system-design/export.mjs <Stageshow skill folder with dependencies installed>`, then check the loop with Stageshow's `film.mjs --gate` at 468 and 390 wide).
   - Work page job titles keep their own style (sans, `--size-mono-xl`, bold, -0.04em letter spacing) rather than the heading tokens.
 
 ## Accessibility
