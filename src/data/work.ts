@@ -58,7 +58,7 @@ export const workSamples: { title: string; description?: string; year?: string; 
   {
     title: 'Designing a complex, high-risk salary approval structure',
     description: 'How might we design an approval process that follows the user’s organisational structure while ignoring the ‘unit manager’ permissions that the parent Core HR platform uses?',
-    sketches: 'salary-approval', ...kolay,
+    year: '2020', sketches: 'salary-approval', ...kolay,
   },
   {
     title: 'Design overhaul for workforce scheduling product',
