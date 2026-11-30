@@ -22,7 +22,7 @@ const sketchLabels: Record<string, string> = {
       <div class="work-intro__content">
         <Breadcrumb items={[{ label: 'Can Aslan', href: '/' }, { label: 'Work', current: true }]} />
         <h1>{workIntro}</h1>
-        <p class="work-summary">Over the past decade, I’ve brought together design, product management, and strategic thinking to turn complex challenges into useful products. I’m currently working on digital assessment solutions at <a class="inline-link" href="https://www.cambridge.org/" target="_blank" rel="noopener noreferrer">Cambridge University Press &amp; Assessment.</a></p>
+        <p class="work-summary">Over the past decade, I’ve brought together design, product management, and strategic thinking to turn complex challenges into useful products. I’m currently working on digital assessment solutions at <a class="inline-link" href="https://www.cambridge.org/" target="_blank" rel="noopener noreferrer">Cambridge University Press &amp; Assessment.<span class="link__sr"> (opens in a new tab)</span></a></p>
       </div>
     </header>
     <section class="samples content-wide" aria-labelledby="samples-heading">
@@ -44,7 +44,7 @@ const sketchLabels: Record<string, string> = {
     </section>
     <div class="work-booking">
       <p>{workBooking.invitation}</p>
-      <Button variant="primary" href={workBooking.href} icon="calendar-add">{workBooking.label}</Button>
+      <Button variant="primary" href={workBooking.href} icon="calendar-add" target="_blank" rel="noopener noreferrer">{workBooking.label}<span class="link__sr"> (opens in a new tab)</span></Button>
     </div>
     <div class="work-details">
       <section id="experience" aria-labelledby="experience-heading">
