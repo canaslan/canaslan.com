@@ -1,6 +1,7 @@
 /* Light only, like the other app previews. Labels use the website's tokens and
-   JetBrains Mono (inlined by export.mjs). The screens are cut from Can's
-   case-study slide: before.webp and after.webp, both 868 × 315. */
+   JetBrains Mono (inlined by export.mjs). The two screens are redrawn in
+   screens.tsx (980px wide in the app's own pixels, Inter from the site's Google
+   Fonts link) and scaled to the window, so they stay sharp. */
 html { color-scheme: light; }
 body { margin: 0; }
 
@@ -10,7 +11,7 @@ body { margin: 0; }
   --inset: 18.72px; /* 4% of the card width */
   --window: 720px;  /* runs well past the bottom (Stageshow wants 24px or more) */
 }
-.scheduling-overhaul .ss-stage[data-layout="compact"] .compare { --inset: 14.32px; --window: 565px; }
+.scheduling-overhaul .ss-stage[data-layout="compact"] .compare { --inset: 14.32px; --window: 551px; }
 
 /* The slider: invisible, over the visible part of the window, as on the chart
    redesign card. A 2px thumb keeps the divider under the pointer. */
@@ -43,7 +44,7 @@ body { margin: 0; }
   left: var(--inset);
   top: var(--inset);
   width: var(--window);
-  aspect-ratio: 868 / 315;
+  aspect-ratio: 980 / 364; /* the before view's height */
   overflow: hidden;
   border-radius: 10px 0 0 0;
   box-shadow: 0 6px 25px #2222;
@@ -53,13 +54,136 @@ body { margin: 0; }
 }
 .scheduling-overhaul .ss-stage[data-layout="compact"] .window { --at: calc(var(--split) * (358px - var(--inset))); }
 
-.scheduling-overhaul .screen { position: absolute; inset: 0; background: 0 0 / 100% auto no-repeat; }
-.scheduling-overhaul .after { background-image: url('./after.webp'); background-color: #fbfbfb; }
+.scheduling-overhaul .screen { position: absolute; inset: 0; overflow: hidden; }
+.scheduling-overhaul .after { background: #fbfbfb; }
 .scheduling-overhaul .before {
-  background-image: url('./before.webp');
-  background-color: white;
+  background: #f9f9f9;
   clip-path: inset(0 calc(100% - var(--at)) 0 0);
 }
+
+/* The redrawn app, 980px wide, scaled to the window. */
+.scheduling-overhaul .compare { --ui-scale: 0.734694; /* 720 / 980 */ }
+.scheduling-overhaul .ss-stage[data-layout="compact"] .compare { --ui-scale: 0.562245; /* 551 / 980 */ }
+/* Both scales put the card's bottom edge about 318 app px down, between rows in
+   both views, so no label is cut in half. */
+.scheduling-overhaul .ui {
+  position: absolute; left: 0; top: 0; width: 980px; height: 520px;
+  transform: scale(var(--ui-scale)); transform-origin: 0 0;
+  font-family: "Inter", system-ui, sans-serif; color: #33363b;
+  font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased;
+}
+.scheduling-overhaul .ui * { box-sizing: border-box; }
+.scheduling-overhaul .ui .i { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.scheduling-overhaul .ui .i.caret { width: 8px; height: 8px; fill: currentColor; stroke: none; }
+.scheduling-overhaul .ui .i.dots { width: 12px; height: 4px; fill: currentColor; stroke: none; }
+.scheduling-overhaul .bar { position: absolute; inset: 0 0 auto; background: white; }
+.scheduling-overhaul .ctl, .scheduling-overhaul .seg, .scheduling-overhaul .title { position: absolute; display: flex; align-items: center; }
+.scheduling-overhaul .ctl { justify-content: space-between; gap: 6px; padding: 0 10px; border-radius: 3px; white-space: nowrap; }
+.scheduling-overhaul .ctl.pair { justify-content: space-around; padding: 0 6px; }
+.scheduling-overhaul .ctl.icon { justify-content: center; padding: 0; }
+.scheduling-overhaul .title { white-space: nowrap; }
+.scheduling-overhaul .grid { position: absolute; left: 0; right: 0; bottom: 0; background: white; }
+.scheduling-overhaul .vline { position: absolute; top: 0; bottom: 0; width: 1px; background: #ececec; }
+.scheduling-overhaul .day { position: absolute; top: 0; display: grid; padding-left: 11px; white-space: nowrap; }
+.scheduling-overhaul .row { position: absolute; left: 0; right: 0; border-top: 1px solid #ececec; }
+.scheduling-overhaul .avatar { position: absolute; display: grid; place-items: center; color: white; font-weight: 600; }
+.scheduling-overhaul .who { position: absolute; display: grid; white-space: nowrap; }
+.scheduling-overhaul .hours { position: absolute; display: grid; justify-items: center; }
+.scheduling-overhaul .hours b { font-weight: 600; line-height: 1.1; }
+.scheduling-overhaul .hours i { font-style: normal; font-weight: 700; line-height: 1.2; color: #33363b; }
+.scheduling-overhaul .hours::after { content: ''; height: 2px; border-radius: 1px; background: currentColor; }
+.scheduling-overhaul .hours.none::after { background: #dedede; }
+.scheduling-overhaul .hours.amber { color: #e9ae17; }
+.scheduling-overhaul .hours.orange { color: #f5a623; }
+.scheduling-overhaul .hours.red { color: #f0525d; }
+.scheduling-overhaul .hours.green { color: #43ad4a; }
+.scheduling-overhaul .hours.none { color: #33363b; }
+
+/* Before (2018) */
+.scheduling-overhaul .before-ui .bar { height: 52px; }
+.scheduling-overhaul .before-ui .ctl, .scheduling-overhaul .before-ui .seg { top: 11px; height: 29px; font-size: 9.5px; font-weight: 500; }
+.scheduling-overhaul .before-ui .ctl { background: white; border: 1px solid #ececec; color: #33363b; }
+.scheduling-overhaul .before-ui .ctl.ghost { background: #f5f5f5; border-color: #f5f5f5; color: #4a4f57; }
+.scheduling-overhaul .before-ui .ctl.muted { color: #b3b7bd; justify-content: center; }
+.scheduling-overhaul .before-ui .seg { overflow: hidden; border-radius: 3px; }
+.scheduling-overhaul .before-ui .seg span { display: grid; place-items: center; height: 100%; }
+.scheduling-overhaul .before-ui .seg-off { width: 56px; background: #f5f5f5; color: #9ea3aa; }
+.scheduling-overhaul .before-ui .seg-on { width: 59px; background: #575e6e; color: white; }
+.scheduling-overhaul .before-ui .title { top: 11px; height: 29px; font-size: 11.5px; font-weight: 500; }
+.scheduling-overhaul .before-ui .stack { position: relative; width: 12px; height: 12px; }
+.scheduling-overhaul .before-ui .stack::before, .scheduling-overhaul .before-ui .stack::after { content: ''; position: absolute; width: 8px; height: 8px; border-radius: 1.5px; }
+.scheduling-overhaul .before-ui .stack::before { right: 0; top: 0; background: #f8b400; }
+.scheduling-overhaul .before-ui .stack::after { left: 0; bottom: 0; background: #ff4b3e; }
+.scheduling-overhaul .before-ui .day { height: 52px; align-content: center; gap: 4px; }
+.scheduling-overhaul .before-ui .dname { font-size: 8.5px; color: #33363b; }
+.scheduling-overhaul .before-ui .dnum { font-size: 19px; font-weight: 300; line-height: 1.1; color: #33363b; }
+.scheduling-overhaul .before-ui .day.past :is(.dname, .dnum) { color: #c5c8cc; }
+.scheduling-overhaul .before-ui .day.today :is(.dname, .dnum) { color: #1a8fe0; }
+.scheduling-overhaul .before-ui .day.holiday :is(.dname, .dnum) { color: #ff4b3e; }
+.scheduling-overhaul .before-ui .row { height: 52px; }
+.scheduling-overhaul .before-ui .avatar { left: 14px; top: 14px; width: 23px; height: 23px; border-radius: 3px; font-size: 7.5px; }
+.scheduling-overhaul .before-ui .avatar.slate { background: linear-gradient(135deg, #8d9aab, #5f6b7a); }
+.scheduling-overhaul .before-ui .avatar.peach { background: linear-gradient(135deg, #ffd29a, #ffa36b); }
+.scheduling-overhaul .before-ui .avatar.sky { background: linear-gradient(135deg, #a6dcff, #5eb6f2); }
+.scheduling-overhaul .before-ui .avatar.lilac { background: linear-gradient(135deg, #f0b6e4, #b98ae6); }
+.scheduling-overhaul .before-ui .avatar.sand { background: linear-gradient(135deg, #c9a58d, #8d6a57); }
+.scheduling-overhaul .before-ui .who { left: 43px; top: 12px; gap: 5.5px; }
+.scheduling-overhaul .before-ui .name { font-size: 9px; color: #33363b; }
+.scheduling-overhaul .before-ui .type { font-size: 7.5px; color: #a3a7ad; }
+.scheduling-overhaul .before-ui .hours { left: 136px; width: 35px; top: 8px; gap: 3.5px; }
+.scheduling-overhaul .before-ui .hours b { font-size: 13px; }
+.scheduling-overhaul .before-ui .hours i { font-size: 5.5px; }
+.scheduling-overhaul .before-ui .hours::after { width: 14px; margin-top: 1px; }
+.scheduling-overhaul .before-ui .block { position: absolute; top: 0; height: 51px; }
+.scheduling-overhaul .before-ui .block.shift { background: #0188d9; }
+.scheduling-overhaul .before-ui .block.shared { background: #80c4eb; }
+.scheduling-overhaul .before-ui .block.break { background: #6752bb; }
+.scheduling-overhaul .before-ui .block.night { background: #0e407f; }
+.scheduling-overhaul .before-ui .block.off { background: #c1cad9; }
+.scheduling-overhaul .before-ui .block.leave { background: #f1ad00; }
+.scheduling-overhaul .before-ui .block.clash { background: #ff4b3e; }
+.scheduling-overhaul .before-ui .now { position: absolute; top: 0; bottom: 0; width: 1px; background: #068dde; }
+.scheduling-overhaul .before-ui .now::before { content: ''; position: absolute; left: -2px; top: -2.5px; width: 5px; height: 5px; border-radius: 50%; background: #068dde; }
+.scheduling-overhaul .before-ui .tip { position: absolute; padding: 0 8px; height: 23px; display: flex; align-items: center; border-radius: 3px; background: #222327; color: white; font-size: 8px; white-space: nowrap; }
+
+/* After (2019) */
+.scheduling-overhaul .after-ui .bar { height: 48px; border-bottom: 1px solid #ececec; }
+.scheduling-overhaul .after-ui .ctl, .scheduling-overhaul .after-ui .title { top: 12px; height: 26px; font-size: 10px; }
+.scheduling-overhaul .after-ui .ctl { background: #f3f3f3; color: #33363b; }
+.scheduling-overhaul .after-ui .ctl.ghost { background: #f6f6f6; }
+.scheduling-overhaul .after-ui .ctl.strong { justify-content: center; font-weight: 600; }
+.scheduling-overhaul .after-ui .ctl.field { background: white; border: 1px solid #dfe1e4; justify-content: flex-start; color: #a3a7ad; }
+.scheduling-overhaul .after-ui .ctl .caret { color: #6b7078; }
+.scheduling-overhaul .after-ui .title { font-weight: 600; font-size: 11px; }
+.scheduling-overhaul .after-ui .grid { background: #fbfbfb; }
+.scheduling-overhaul .after-ui .vline { background: #e8e8e8; }
+.scheduling-overhaul .after-ui .day { height: 58px; align-content: center; gap: 5px; padding-left: 6px; }
+.scheduling-overhaul .after-ui .dname { font-size: 9.5px; color: #4a4f57; }
+.scheduling-overhaul .after-ui .dnum { font-size: 20px; font-weight: 600; line-height: 1.1; color: #33363b; }
+.scheduling-overhaul .after-ui .row { height: 44.6px; border-color: #e8e8e8; }
+.scheduling-overhaul .after-ui .avatar.person { left: 15px; top: 9px; width: 26px; height: 26px; border-radius: 50%; background: #c3ccd7; }
+.scheduling-overhaul .after-ui .avatar.person svg { width: 20px; height: 20px; fill: none; stroke: white; stroke-width: 1.8; stroke-linecap: round; }
+.scheduling-overhaul .after-ui .who { left: 46px; top: 9px; gap: 2px; }
+.scheduling-overhaul .after-ui .name { font-size: 10px; font-weight: 600; color: #33363b; }
+.scheduling-overhaul .after-ui .type { font-size: 8.5px; color: #6b7078; }
+.scheduling-overhaul .after-ui .hours { left: 139px; width: 34px; top: 6px; gap: 3.5px; }
+.scheduling-overhaul .after-ui .hours b { font-size: 10px; font-weight: 400; }
+.scheduling-overhaul .after-ui .hours i { font-size: 6.5px; }
+.scheduling-overhaul .after-ui .hours::after { width: 15px; margin-top: 2px; }
+.scheduling-overhaul .after-ui .card {
+  position: absolute; top: 5px; width: 106px; height: 34.6px; margin-left: 5px; padding: 6px 7px; /* 10px gutters: Stageshow flags 1–4px gaps at card size */
+  border-radius: 2px;
+  font-size: 9px; font-weight: 600; white-space: nowrap;
+}
+.scheduling-overhaul .after-ui .card.live { background: #008ad5; color: white; }
+.scheduling-overhaul .after-ui .card.night { background: #00407d; color: white; }
+.scheduling-overhaul .after-ui .card.draft { background: #ecf1f7; border: 1.2px dashed #7e91ab; color: #33363b; }
+.scheduling-overhaul .after-ui .total { height: 48px; }
+.scheduling-overhaul .after-ui .total .who { left: 15px; top: 8px; width: 120px; white-space: normal; }
+.scheduling-overhaul .after-ui .total .name { font-weight: 400; font-size: 9.5px; line-height: 1.45; }
+.scheduling-overhaul .after-ui .total .hours::after { display: none; }
+.scheduling-overhaul .after-ui .total .hours b { font-weight: 600; }
+.scheduling-overhaul .after-ui .sum { position: absolute; top: 0; width: 116px; height: 48px; display: grid; place-items: center; font-size: 10px; color: #33363b; }
 
 /* Labels, at the bottom of the visible part, each on its own side. */
 .scheduling-overhaul .tag {
@@ -75,7 +199,7 @@ body { margin: 0; }
   box-shadow: 0 1px 4px #0001;
 }
 .scheduling-overhaul .ss-stage[data-layout="compact"] .tag { bottom: calc(100% - (193px - var(--inset)) + 10px); font-size: 10px; padding: 2px 6px; }
-.scheduling-overhaul .before .tag { left: 12px; }
+.scheduling-overhaul .before .tag { left: calc(14px * var(--ui-scale)); } /* lines up with the toolbar's first control */
 .scheduling-overhaul .after .tag { right: calc(var(--window) - (468px - var(--inset)) + 12px); }
 .scheduling-overhaul .ss-stage[data-layout="compact"] .after .tag { right: calc(var(--window) - (358px - var(--inset)) + 10px); }
 

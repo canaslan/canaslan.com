@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Stage } from './kit/stage';
 import type { Act } from './kit/act';
+import { Before, After } from './screens';
 import './scene.css';
 
 // Kolay IK weekly schedule, before and after the redesign. The window sits like
@@ -38,8 +39,8 @@ function SchedulingOverhaul() {
       return <div className="compare" data-manual={manual !== null || undefined} style={{ '--split': shown } as React.CSSProperties}>
         <div className="scene" aria-hidden="true">
           <div className="window">
-            <div className="screen after"><span className="tag">After</span></div>
-            <div className="screen before"><span className="tag">Before</span></div>
+            <div className="screen after"><After /><span className="tag">After</span></div>
+            <div className="screen before"><Before /><span className="tag">Before</span></div>
             <div className="divider"><span className="handle">
               <svg viewBox="0 0 16 16"><path d="M6.5 4 2.5 8l4 4M9.5 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </span></div>
