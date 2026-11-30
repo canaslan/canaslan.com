@@ -62,12 +62,12 @@ export const workSamples: { title: string; description?: string; year?: string; 
   },
   {
     title: 'Design overhaul for workforce scheduling product',
-    description: 'How might we repurpose a shift schedule export brief to redesign the scheduling experience?',
+    description: 'How might we turn a brief for exporting shift schedules into a redesign of the whole scheduling experience?',
     year: '2020', ...kolay,
   },
   {
     title: 'Open shift feature for workforce scheduling product',
-    description: 'How might we enable team leaders to send workforce support while ensuring employee shifts are calculated correctly?',
+    description: 'How might we let team leaders send staff to support other teams while making sure everyone’s shifts are still calculated correctly?',
     year: '2019', ...kolay,
   },
 ];
