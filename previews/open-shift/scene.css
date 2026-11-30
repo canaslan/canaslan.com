@@ -1,0 +1,60 @@
+/* Light only, like the other app previews. The screens are cut from Can's design
+   reference: schedule.webp (the app, 1225 × 773) and dialog.webp (572 × 478). */
+html { color-scheme: light; }
+body { margin: 0; }
+
+/* The card: the same ground as the Cambridge previews. */
+.open-shift .ss-stage { overflow: hidden; background: #eeedeb; }
+.open-shift .scene { position: absolute; inset: 0; --inset: 18.72px; /* 4% of the card width */ }
+.open-shift .ss-stage[data-layout="compact"] .scene { --inset: 14.32px; }
+
+/* The schedule window: equal top and left inset, off the right and bottom edges. */
+.open-shift .window {
+  position: absolute;
+  left: var(--inset);
+  top: var(--inset);
+  width: calc(100% - var(--inset));
+  aspect-ratio: 1225 / 773;
+  overflow: hidden;
+  border-radius: 10px 0 0 0;
+  box-shadow: 0 6px 25px #2222;
+  background: white url('./schedule.webp') 0 0 / 100% auto no-repeat;
+}
+
+/* The dimmed overlay covers the visible part of the window; the dialog is
+   centred in it, at the same scale as the schedule. */
+.open-shift .backdrop {
+  position: absolute;
+  left: var(--inset);
+  top: var(--inset);
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px 0 0 0;
+  background: rgb(29 43 67 / 45%);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.open-shift .dialog {
+  position: relative;
+  width: 46.7%; /* 572 / 1225: the overlay is as wide as the window */
+  aspect-ratio: 572 / 478;
+  border-radius: 4px;
+  background: white url('./dialog.webp') center / 100% 100% no-repeat;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 22%), 0 2px 6px rgb(0 0 0 / 12%);
+  transform: translateY(6px) scale(0.98);
+  transition: transform 180ms ease;
+}
+.open-shift .backdrop[data-open="true"] { opacity: 1; }
+.open-shift .backdrop[data-open="true"] .dialog { transform: none; }
+
+/* Click targets, placed on the screens. */
+.open-shift .target { position: absolute; border-radius: 2px; }
+.open-shift .shift { left: 41.2%; top: 43.6%; width: 9.4%; height: 6.2%; }
+.open-shift .save { left: 83%; top: 90.4%; width: 13.3%; height: 6.7%; transition: background-color 120ms ease; }
+.open-shift .save[data-hover] { background: rgb(0 0 0 / 10%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .open-shift .backdrop, .open-shift .dialog, .open-shift .save { transition: none; }
+}

@@ -68,7 +68,7 @@ export const workSamples: { title: string; description?: string; year?: string; 
   {
     title: 'Open shift feature for workforce scheduling product',
     description: 'How might we let team leaders send staff to support other teams while making sure everyone’s shifts are still calculated correctly?',
-    year: '2019', ...kolay,
+    year: '2019', preview: 'open-shift', ...kolay,
   },
 ];
 
