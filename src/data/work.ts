@@ -17,7 +17,7 @@ export const experience = [
 ];
 export const academicRows = [
   { label: 'DEGREE', value: 'Master of Science, MSc' },
-  { label: 'PROGRAM', value: 'IT Product Design' },
+  { label: 'PROGRAM', value: 'IT Product Design', href: 'https://mitsdu.dk/en/mit_studie/kandidat/it_produktudvikling', analyticsEvent: 'program-open', analyticsLocation: 'work' },
   { label: 'UNIVERSITY', value: 'University of Southern Denmark' },
   { label: 'LOCATION', value: 'Sønderborg, Denmark' },
 ];
@@ -85,5 +85,5 @@ export const workMarkdown = [
   '## 12 years in design and product development',
   'In four countries, combining theory and practice, across all parts of product development.',
   ...experience.map(item => [`### ${item.role}`, item.organization, `${item.dates} · ${item.location}`, ...(item.details ?? [])].join('\n\n')),
-  '## Academic grounding', ...academicRows.map(row => `- ${row.label}: ${row.value}`),
+  '## Academic grounding', ...academicRows.map(row => `- ${row.label}: ${'href' in row && row.href ? `[${row.value}](${row.href})` : row.value}`),
 ].join('\n\n') + '\n';
