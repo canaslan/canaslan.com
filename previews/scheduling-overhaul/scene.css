@@ -5,18 +5,37 @@ html { color-scheme: light; }
 body { margin: 0; }
 
 .scheduling-overhaul .ss-stage { overflow: hidden; background: #eeedeb; }
-.scheduling-overhaul .scene {
-  position: absolute;
-  inset: 0;
+.scheduling-overhaul .compare, .scheduling-overhaul .scene { position: absolute; inset: 0; }
+.scheduling-overhaul .compare {
   --inset: 18.72px; /* 4% of the card width */
   --window: 720px;  /* runs well past the bottom (Stageshow wants 24px or more) */
 }
-.scheduling-overhaul .ss-stage[data-layout="compact"] .scene { --inset: 14.32px; --window: 565px; }
-.scheduling-overhaul .scene {
-  /* The part of the window the card shows. */
-  --visible-w: calc(100% - var(--inset));
-  --visible-h: calc(100% - var(--inset));
+.scheduling-overhaul .ss-stage[data-layout="compact"] .compare { --inset: 14.32px; --window: 565px; }
+
+/* The slider: invisible, over the visible part of the window, as on the chart
+   redesign card. A 2px thumb keeps the divider under the pointer. */
+.scheduling-overhaul .control {
+  position: absolute;
+  left: var(--inset);
+  top: var(--inset);
+  right: 0;
+  bottom: 0;
+  width: calc(100% - var(--inset));
+  height: calc(100% - var(--inset));
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
 }
+.scheduling-overhaul .control::-webkit-slider-thumb { -webkit-appearance: none; width: 2px; height: 100%; }
+.scheduling-overhaul .control::-moz-range-thumb { width: 2px; height: 100%; border: 0; }
+.scheduling-overhaul .compare:has(.control:focus-visible) .handle { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+.scheduling-overhaul .compare[data-manual] .before,
+.scheduling-overhaul .compare[data-manual] .divider { transition: none !important; }
+.scheduling-overhaul .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* The window: equal top and left inset, off the right and bottom edges. */
 .scheduling-overhaul .window {

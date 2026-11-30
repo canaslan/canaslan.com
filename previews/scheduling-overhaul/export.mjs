@@ -29,7 +29,8 @@ const css = await readFile(join(site, 'src/styles/tokens.css'), 'utf8')
   + `@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:block;src:url(data:font/woff2;base64,${mono}) format("woff2")}`
   + await readFile(join(scratch, 'out.css'), 'utf8');
 const js = (await readFile(join(scratch, 'out.js'), 'utf8')).replaceAll('</script', '<\\/script');
-const label = 'Kolay IK weekly shift schedule, before and after the redesign. Before: shifts are unlabelled coloured blocks. After: each shift card shows its start and end times.';
-const html = `<!doctype html><html lang="en" data-theme="light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Kolay IK weekly schedule, before and after</title><style>${css}</style><main id="scene" role="img" aria-label="${label}"></main><script>${js}</script></html>`;
+// No role="img" on <main>: it holds a real slider. The scene describes itself
+// (a hidden description tied to the slider), as the chart redesign card does.
+const html = `<!doctype html><html lang="en" data-theme="light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Kolay IK weekly schedule, before and after</title><style>${css}</style><main id="scene"></main><script>${js}</script></html>`;
 await writeFile(join(site, 'src/assets/projects/scheduling-overhaul.html'), html);
 console.log(`scheduling-overhaul.html: ${(html.length / 1024).toFixed(0)} KB`);
