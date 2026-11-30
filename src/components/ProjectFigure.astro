@@ -15,7 +15,7 @@ const { title, description, meta = [] } = Astro.props;
   <figcaption>
     <h3 class="title">{title}</h3>
     {description && <p class="description">{description}</p>}
-    {meta.length > 0 && <p class="meta">{meta.join(' · ')}</p>}
+    {meta.length > 0 && <p class="meta">{meta.map((part, i) => <><span>{part}{i < meta.length - 1 && ' ·'}</span>{i < meta.length - 1 && ' '}</>)}</p>}
   </figcaption>
 </figure>
 
@@ -61,5 +61,8 @@ const { title, description, meta = [] } = Astro.props;
     letter-spacing: var(--letter-spacing-mono-small);
     color: var(--text-tertiary);
   }
+  /* Each part (company, role, year) stays whole, so the row only breaks between
+     parts; a part wider than the card still wraps inside itself. */
+  .meta span { display: inline-block; max-width: 100%; }
   @container (max-width: 600px) { .frame :global(iframe) { aspect-ratio: 1.25; } }
 </style>

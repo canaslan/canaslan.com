@@ -28,7 +28,7 @@ const sketchLabels: Record<string, string> = {
     <section class="samples content-wide" aria-labelledby="samples-heading">
       <h2 id="samples-heading" class="sr-only">Work samples</h2>
       {workSamples.map(sample => (
-        <ProjectFigure title={sample.title} description={sample.description} meta={[sample.organization, sample.role]}>
+        <ProjectFigure title={sample.title} description={sample.description} meta={[sample.organization, sample.role, sample.year].filter((part): part is string => Boolean(part))}>
           {sample.preview
             ? <iframe loading="lazy" src={previews[`../assets/projects/${sample.preview}.html`]} title={sample.title}></iframe>
             : sample.sketches

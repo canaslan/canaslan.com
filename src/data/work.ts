@@ -24,21 +24,52 @@ export const academicRows = [
 const cambridge = { organization: 'Cambridge University Press & Assessment', role: 'UX Designer' };
 const kolay = { organization: 'Kolay IK', role: 'Product Manager' };
 
-export const workSamples: { title: string; description?: string; preview?: string; sketches?: string; organization: string; role: string }[] = [
-  { title: "Cambridge Insight's redesigned platform", preview: 'insight-preview', ...cambridge },
-  { title: 'MVP release of Cambridge OCR’s insight platform to help school leaders make sense of exam results.', preview: 'results-analysis', ...cambridge },
-  { title: 'System design for Cambridge OCR’s insight platform', preview: 'system-design', ...cambridge },
-  { title: 'Improved data visualisation for assessment results', preview: 'chart-redesign', ...cambridge },
-  { title: 'Simplified data export for Cambridge Insight', preview: 'student-export', ...cambridge },
-  { title: '0-to-1 product design for compensation review and updates', preview: 'compensation-review', ...kolay },
+export const workSamples: { title: string; description?: string; year?: string; preview?: string; sketches?: string; organization: string; role: string }[] = [
+  {
+    title: 'Redesigning Cambridge Insight’s legacy platforms',
+    description: 'How might we bring together and modernise legacy admin platforms with limited time and resources?',
+    year: '2021–24', preview: 'insight-preview', ...cambridge,
+  },
+  {
+    title: 'MVP release of Cambridge OCR’s insight platform',
+    description: 'How might we help school group leaders make sense of exam results and trends, across their trust and for each school?',
+    year: '2025', preview: 'results-analysis', ...cambridge,
+  },
+  {
+    title: 'Designing the product system for Cambridge OCR’s insight platform',
+    description: 'How might we build a platform foundation that supports future qualifications and user needs without a fundamental redesign?',
+    year: '2025', preview: 'system-design', ...cambridge,
+  },
+  {
+    title: 'Improving data visualisation for school data managers',
+    description: 'How might we display assessment results more clearly for users with different levels of data literacy?',
+    year: '2024', preview: 'chart-redesign', ...cambridge,
+  },
+  {
+    title: 'Simplifying data export for Cambridge Insight',
+    description: 'How might we make exporting data as frictionless as possible, so schools can make bulk updates in fewer steps?',
+    year: '2024', preview: 'student-export', ...cambridge,
+  },
+  {
+    title: '0-to-1 product design for compensation review and updates',
+    description: 'How might we build a high-stakes product from scratch and integrate it into an existing ecosystem?',
+    year: '2020', preview: 'compensation-review', ...kolay,
+  },
   {
     title: 'Designing a complex, high-risk salary approval structure',
     description: 'How might we design an approval process that follows the user’s organisational structure while ignoring the ‘unit manager’ permissions that the parent Core HR platform uses?',
-    sketches: 'salary-approval',
-    ...kolay,
+    sketches: 'salary-approval', ...kolay,
   },
-  { title: 'Design overhaul for workforce scheduling product', ...kolay },
-  { title: 'Open shift feature for workforce scheduling product', ...kolay },
+  {
+    title: 'Design overhaul for workforce scheduling product',
+    description: 'How might we repurpose a shift schedule export brief to redesign the scheduling experience?',
+    year: '2020', ...kolay,
+  },
+  {
+    title: 'Open shift feature for workforce scheduling product',
+    description: 'How might we enable team leaders to send workforce support while ensuring employee shifts are calculated correctly?',
+    year: '2019', ...kolay,
+  },
 ];
 
 export const workBooking = {
@@ -49,7 +80,7 @@ export const workBooking = {
 
 export const workMarkdown = [
   '# Work — Can Aslan', workIntro, workSummary,
-  '## Work samples', ...workSamples.map(sample => [`- ${sample.title}`, sample.description, `${sample.organization} · ${sample.role}`].filter(Boolean).join(' — ')),
+  '## Work samples', ...workSamples.map(sample => [`- ${sample.title}`, sample.description, [sample.organization, sample.role, sample.year].filter(Boolean).join(' · ')].filter(Boolean).join(' — ')),
   workBooking.invitation, `[${workBooking.label}](${workBooking.href})`,
   '## 12 years in design and product development',
   'In four countries, combining theory and practice, across all parts of product development.',
