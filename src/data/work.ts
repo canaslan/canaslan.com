@@ -63,7 +63,7 @@ export const workSamples: { title: string; description?: string; year?: string; 
   {
     title: 'Design overhaul for workforce scheduling product',
     description: 'How might we turn a brief for exporting shift schedules into a redesign of the whole scheduling experience?',
-    year: '2020', ...kolay,
+    year: '2020', preview: 'scheduling-overhaul', ...kolay,
   },
   {
     title: 'Open shift feature for workforce scheduling product',
