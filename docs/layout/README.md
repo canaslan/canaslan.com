@@ -63,8 +63,9 @@ Wider templates require a separately agreed column span and safe clearance from 
 - **Navigation** is fixed at the top left with its own 16 px inset, outside the grid. Its width does not move the grid; the first three columns keep it clear of the content.
 - **Running text** (`p`, lists, blockquotes, captions) keeps to `content-reading-measure` (40em). Images, tables and headings can use the full column.
 - **Home** keeps its vertically centred hero. From 1024 px the navigation takes its own column and the hero is centred horizontally in the remaining space, not in columns 4–9.
+- **Wide content** (agreed with Can on 29 November 2026 for the Work page's project cards): a page with Layout's `wide` prop places its blocks on the page grid; blocks marked `.content-wide` span columns 4–11 (`content-wide-columns`, grid lines 4 / 12) and everything else stays in columns 4–9. Column 12 stays clear. At 1440 px the Work cards come out at 468 px each, the size their previews were designed at.
 
-Every page uses this one placement. The former 1:2:1 sidebar grid, the 960 px content cap (`viewport.content-max`), the 1024 px wide-page cap, the `viewportGrid` page-start anchors and the 600 px InfoTable cap are retired.
+Every page uses this one placement, apart from the agreed wide content above. The former 1:2:1 sidebar grid, the 960 px content cap (`viewport.content-max`), the 1024 px wide-page cap, the `viewportGrid` page-start anchors and the 600 px InfoTable cap are retired.
 
 ## Tokens and implementation handoff
 

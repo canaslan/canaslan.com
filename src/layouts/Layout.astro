@@ -11,6 +11,8 @@ interface Props {
   description?: string;
   noindex?: boolean;
   centered?: boolean;
+  /** Lets blocks marked .content-wide span content-wide-columns (agreed for the Work page). */
+  wide?: boolean;
 }
 
 const {
@@ -18,6 +20,7 @@ const {
   description = 'Personal website of Can Aslan.',
   noindex = false,
   centered = false,
+  wide = false,
 } = Astro.props;
 const pathname = Astro.url.pathname;
 const siteOrigin = Astro.site ?? new URL('https://canaslan.com');
@@ -120,7 +123,7 @@ const structuredData = {
       </aside>
 
       <div class="content-area">
-        <main id="main-content" class:list={['content-main', { 'content-main--centered': centered }]}>
+        <main id="main-content" class:list={['content-main', { 'content-main--centered': centered, 'content-main--wide': wide }]}>
           <slot />
         </main>
       </div>
@@ -171,7 +174,7 @@ const structuredData = {
   }
 
   ::selection {
-    background-color: var(--orange-200);
+    background-color: var(--orange-300);
     color: var(--text-on-accent);
     text-shadow: none;
   }

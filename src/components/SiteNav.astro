@@ -78,6 +78,7 @@ const hash = Astro.url.hash;
                   />
                 </svg>
               ) : null}
+              {opensInNewTab && <span class="link__sr"> (opens in a new tab)</span>}
             </a>
           </li>
         );

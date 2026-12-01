@@ -8,7 +8,7 @@
     "prebuild": "npm run tokens",
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "astro preview --port 4322",
     "deploy": "npm run build && wrangler deploy",
     "deploy:preview": "npm run build && wrangler preview",
     "deploy:check": "npm run build && wrangler deploy --dry-run",
@@ -16,7 +16,8 @@
   },
   "dependencies": {
     "astro": "^7.4.0",
-    "marked": "^18.0.6"
+    "marked": "^18.0.6",
+    "pele": "^1.13.0"
   },
   "devDependencies": {
     "wrangler": "^4.157.0"

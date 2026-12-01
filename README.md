@@ -18,6 +18,8 @@ npm run build
 npm run preview
 ```
 
+Review the built site at [http://localhost:4322](http://localhost:4322). This dedicated preview port lets the development server run alongside it. If another preview already uses 4322, Astro picks the next free port: use the address it reports. Rebuild after edits to refresh the preview.
+
 ## Deployment
 
 See [Cloudflare deployment](docs/deployment.md) for build settings, previews, release verification, and rollback.

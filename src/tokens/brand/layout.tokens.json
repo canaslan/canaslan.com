@@ -256,6 +256,11 @@
       "$value": "min(50vw, 1280px)",
       "$description": "Half the viewport, capped at content-max-width."
     },
+    "content-wide-columns": {
+      "$type": "string",
+      "$value": "4 / 12",
+      "$description": "Wide content (agreed for the Work page's project cards): columns 4–11 of the 12-column grid (CSS grid lines). Text stays in content-main-columns."
+    },
     "content-max-width": {
       "$type": "number",
       "$value": 1280,

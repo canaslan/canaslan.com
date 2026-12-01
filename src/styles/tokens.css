@@ -1,4 +1,4 @@
-/* Generated from the brand repo tokens in src/tokens/brand/ (canaslan/brand@fd13bbb).
+/* Generated from the brand repo tokens in src/tokens/brand/ (canaslan/brand@f245b96).
    Run `npm run tokens` to regenerate; never edit by hand. */
 
 :root {
@@ -14,6 +14,7 @@
   --content-max-width: 1280px;
   --content-reading-measure: 40em;
   --content-reading-width: 640px;
+  --content-wide-columns: 4 / 12;
   --gutter: 0px;
   --icon-size-l: 24px;
   --icon-size-m: 20px;
