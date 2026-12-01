@@ -2,7 +2,8 @@
 // translated into English: the 2018 view (Before) and the 2019 redesign (After).
 // Both are drawn 980px wide in the app's own pixels (positions measured from the
 // reference) and scaled to the card's window in scene.css, so text and edges stay
-// sharp at any size. Profile photos become initials.
+// sharp at any size. Profile photos become initials, and every name is a
+// made-up first name with an initial, so no real person is shown.
 
 type Span = [from: number, to: number, kind: string];
 
@@ -20,15 +21,15 @@ const beforeDays: [string, string, string][] = [
   ['Friday', '20', 'holiday'], ['Saturday', '24', ''], ['Sunday', '25', ''],
 ];
 const beforePeople: { initials: string; name: string; type: string; hours: string; tone: string; avatar: string; spans: Span[] }[] = [
-  { initials: 'JA', name: 'Joel Adkins', type: 'Part Time', hours: '30', tone: 'amber', avatar: 'slate',
+  { initials: 'AR', name: 'Alex R.', type: 'Part Time', hours: '30', tone: 'amber', avatar: 'slate',
     spans: [[282, 393, 'off'], [504, 569, 'shift'], [569, 579, 'break'], [579, 615, 'shift'], [615, 632, 'off'], [669, 695, 'night'], [695, 703, 'break'], [703, 726, 'night'], [726, 837, 'off']] },
-  { initials: 'DC', name: 'Dominic Cunningh..', type: 'Part Time', hours: '45', tone: 'red', avatar: 'peach',
+  { initials: 'JM', name: 'Jordan M.', type: 'Part Time', hours: '45', tone: 'red', avatar: 'peach',
     spans: [[171, 236, 'shift'], [236, 245, 'break'], [282, 368, 'shared'], [368, 376, 'break'], [439, 493, 'shift'], [493, 502, 'break'], [569, 615, 'off'], [837, 948, 'off']] },
-  { initials: 'GH', name: 'Gerald Hale', type: 'Full Time', hours: '32', tone: 'green', avatar: 'sky',
+  { initials: 'ST', name: 'Sam T.', type: 'Full Time', hours: '32', tone: 'green', avatar: 'sky',
     spans: [[171, 226, 'shift'], [226, 236, 'break'], [236, 264, 'shift'], [300, 357, 'shared'], [357, 366, 'break'], [366, 376, 'shift'], [393, 449, 'shift'], [449, 465, 'break'], [465, 487, 'shift'], [504, 615, 'leave'], [615, 652, 'leave'], [652, 671, 'clash'], [671, 680, 'break'], [680, 699, 'night']] },
-  { initials: 'AP', name: 'Andre Pierce', type: 'Full Time', hours: '00', tone: 'none', avatar: 'lilac',
+  { initials: 'RP', name: 'Riley P.', type: 'Full Time', hours: '00', tone: 'none', avatar: 'lilac',
     spans: [[236, 264, 'off'], [393, 438, 'off'], [504, 549, 'off'], [615, 632, 'off'], [681, 690, 'leave'], [837, 948, 'off']] },
-  { initials: 'CT', name: 'Curtis Taylor', type: 'Part Time', hours: '10', tone: 'orange', avatar: 'sand',
+  { initials: 'CL', name: 'Casey L.', type: 'Part Time', hours: '10', tone: 'orange', avatar: 'sand',
     spans: [[375, 393, 'off'], [486, 504, 'off'], [597, 615, 'off'], [615, 642, 'shared'], [642, 652, 'break'], [652, 690, 'shared']] },
 ];
 
@@ -70,13 +71,13 @@ const afterDays: [string, string][] = [
 ];
 type Card = [day: number, time: string, kind: 'draft' | 'live' | 'night'];
 const afterPeople: { name: string; type: string; hours: string; tone: string; cards: Card[] }[] = [
-  { name: 'Canberk Kas...', type: 'Full Time', hours: '37.5', tone: 'orange', cards: [[0, '09:00 - 18:00', 'draft'], [1, '09:00 - 18:00', 'live'], [2, '09:00 - 18:00', 'live'], [3, '09:00 - 18:00', 'draft'], [4, '09:00 - 18:00', 'draft']] },
-  { name: 'Ege Okur', type: 'Part Time', hours: '32', tone: 'red', cards: [[0, '09:00 - 18:00', 'draft'], [1, '09:00 - 18:00', 'live'], [2, '09:00 - 18:00', 'live'], [3, '09:00 - 18:00', 'draft']] },
-  { name: 'İrem Keçeci', type: 'Part Time', hours: '28', tone: 'orange', cards: [[0, '12:00 - 20:00', 'draft'], [1, '12:00 - 20:00', 'live'], [2, '12:00 - 20:00', 'live'], [3, '12:00 - 20:00', 'draft']] },
-  { name: 'Meriç Dizdar', type: 'Part Time', hours: '07', tone: 'orange', cards: [[0, '20:00 - 04:00', 'night'], [1, '20:00 - 04:00', 'night']] },
-  { name: 'Sinem Akar', type: 'Part Time', hours: '24', tone: 'orange', cards: [[0, '06:00 - 13:00', 'draft'], [1, '06:00 - 13:00', 'live'], [2, '06:00 - 13:00', 'live'], [3, '06:00 - 13:00', 'draft']] },
-  { name: 'Atakan Akay', type: 'Part Time', hours: '00', tone: 'none', cards: [] },
-  { name: 'Burcu Tazegül', type: 'Part Time', hours: '00', tone: 'none', cards: [] },
+  { name: 'Deniz A.', type: 'Full Time', hours: '37.5', tone: 'orange', cards: [[0, '09:00 - 18:00', 'draft'], [1, '09:00 - 18:00', 'live'], [2, '09:00 - 18:00', 'live'], [3, '09:00 - 18:00', 'draft'], [4, '09:00 - 18:00', 'draft']] },
+  { name: 'Ece K.', type: 'Part Time', hours: '32', tone: 'red', cards: [[0, '09:00 - 18:00', 'draft'], [1, '09:00 - 18:00', 'live'], [2, '09:00 - 18:00', 'live'], [3, '09:00 - 18:00', 'draft']] },
+  { name: 'Mert Y.', type: 'Part Time', hours: '28', tone: 'orange', cards: [[0, '12:00 - 20:00', 'draft'], [1, '12:00 - 20:00', 'live'], [2, '12:00 - 20:00', 'live'], [3, '12:00 - 20:00', 'draft']] },
+  { name: 'Selin D.', type: 'Part Time', hours: '07', tone: 'orange', cards: [[0, '20:00 - 04:00', 'night'], [1, '20:00 - 04:00', 'night']] },
+  { name: 'Emre T.', type: 'Part Time', hours: '24', tone: 'orange', cards: [[0, '06:00 - 13:00', 'draft'], [1, '06:00 - 13:00', 'live'], [2, '06:00 - 13:00', 'live'], [3, '06:00 - 13:00', 'draft']] },
+  { name: 'Elif S.', type: 'Part Time', hours: '00', tone: 'none', cards: [] },
+  { name: 'Arda K.', type: 'Part Time', hours: '00', tone: 'none', cards: [] },
 ];
 const afterTotals = ['35.5 hrs', '28.5 hrs', '28.5 hrs', '28.5 hrs', '7.5 hrs', '0 hrs', '0 hrs'];
 const DAY = 116, FIRST = 173, ROW = 44.6;
