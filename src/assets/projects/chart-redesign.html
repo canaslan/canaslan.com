@@ -8,6 +8,6 @@ function stop(){manual=true;cancelAnimationFrame(frame)}
 slider.addEventListener('pointerdown',stop);slider.addEventListener('focus',stop);
 slider.addEventListener('input',()=>{stop();paint(Number(slider.value))});
 function run(){cancelAnimationFrame(frame);if(manual)return;if(motion.matches){paint(0);return}const start=performance.now(),beats=[[0,52],[900,52],[2700,100],[4500,100],[7300,0],[9900,0],[11600,52]];
-function tick(now){const t=(now-start)%11600;const i=beats.findIndex(b=>b[0]>t);const [a,x]=beats[i-1],[b,y]=beats[i];const f=(t-a)/(b-a);paint(x+(y-x)*f*f*(3-2*f));frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)}
+function tick(now){const t=Math.max(0,now-start)%11600;const i=beats.findIndex(b=>b[0]>t);const [a,x]=beats[i-1],[b,y]=beats[i];const f=(t-a)/(b-a);paint(x+(y-x)*f*f*(3-2*f));frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)}
 motion.addEventListener('change',run);run();
 </script></html>
