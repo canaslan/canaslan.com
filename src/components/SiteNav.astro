@@ -299,6 +299,36 @@ const hash = Astro.url.hash;
   }
   .site-nav--S .site-nav__mode-icon { width: 1.3333em; height: 1.3333em; }
 
+  /*
+   * S tap targets: the pills stay 32px to look at, but each one answers taps across at
+   * least 44 by 44px (Apple's minimum and WCAG 2.5.5), centred on the pill. Tap areas
+   * must not overlap, so rows are 12px apart: 32px + 12px = 44px from one row to the next.
+   * 44px is a candidate for a brand layout token.
+   */
+  .site-nav--S {
+    --tap-target-min: 44px;
+  }
+
+  .site-nav--S .site-nav__list {
+    gap: calc(var(--spacing-2) + var(--spacing-1));
+  }
+
+  .site-nav--S .site-nav__pill--link,
+  .site-nav--S .site-nav__mode-toggle {
+    position: relative;
+  }
+
+  .site-nav--S .site-nav__pill--link::after,
+  .site-nav--S .site-nav__mode-toggle::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--tap-target-min));
+    height: max(100%, var(--tap-target-min));
+    transform: translate(-50%, -50%);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .site-nav__pill,
     .site-nav__mode-toggle { transition: none; }
