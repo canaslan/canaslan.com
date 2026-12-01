@@ -120,8 +120,12 @@ const sized = variant !== 'primary';
   .button--secondary:focus-visible,
   .button--utility:focus-visible { outline-color: var(--border-focus); }
 
-  /* Sizes for secondary and utility: M 40px (default), S 32px, L 48px. Padding is symmetric. */
-  .button--sized.button--M { padding: var(--spacing-2); }
+  /* Sizes for secondary and utility: M 40px (default), S 32px, L 48px.
+     M follows the primary rule: 12px across, 8px on the icon side, so the icon's
+     own whitespace doesn't make the label side look tight (Can, December 2026). */
+  .button--sized.button--M { padding: var(--spacing-2) 12px; }
+  .button--sized.button--M.button--icon-start { padding-left: var(--spacing-2); }
+  .button--sized.button--M.button--icon-end { padding-right: var(--spacing-2); }
   .button--sized.button--S {
     padding: calc(var(--spacing-2) - 1px) var(--spacing-2);
     font-size: var(--fluid-ui-s);
