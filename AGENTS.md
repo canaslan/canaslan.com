@@ -45,6 +45,7 @@ These instructions apply throughout this repository.
 - Preserve both light and dark themes, including system preference and explicit theme selection. Check affected interactive states in both themes.
 - Settled design decisions (Can, November 2026). Keep them unless Can changes them:
   - The primary button's pressed label stays dark (grey-900), although it is 3.6:1 on orange-700 while held. `--button-foreground-pressed` is the accessible alternative if this changes.
+  - 40px (M) secondary and utility buttons use 12px side padding and 8px on the icon side, like the primary button; 32px and 48px stay as they are (Can, December 2026).
   - Navigation pills have no pressed state; they work as toggles. The selected pill uses the standard (secondary) button's colours.
   - A table row holding exactly one link is a clickable block-link row: the real link stays in place and its `::after` stretches over the row.
   - Work page project cards span columns 4–11: one card per row below 1440px, two per row from 1440px, the same span at every desktop width. The intro, booking call and experience stay in the main column, and the intro no longer fills the first screen, so the cards show on it.
