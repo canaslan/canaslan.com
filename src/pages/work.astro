@@ -103,6 +103,10 @@ const sketchLabels: Record<string, string> = {
   .work-page { padding-bottom: var(--spacing-10); }
   .samples, .work-intro, .work-booking, .work-details { min-width: 0; }
   .samples { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-5) var(--spacing-4); margin-top: calc(var(--spacing-10) + var(--spacing-3) + var(--spacing-1)); }
+  /* Section breaks: a line closes the card grid (as wide as the cards), Book a call
+     sits in its own panel, and a line opens the experience section. Same line as the
+     footer's. */
+  .samples { padding-bottom: var(--spacing-8); border-bottom: 1px solid var(--border-default); }
   .samples :global(figure) { margin: 0; }
   .samples :global(iframe), .placeholder { aspect-ratio: 468 / 252; }
   .placeholder { background: var(--surface-subtle); }
@@ -121,9 +125,9 @@ const sketchLabels: Record<string, string> = {
   .work-intro__content { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; min-width: 0; gap: var(--page-heading-gap); }
   h1 { margin: 0; font-optical-sizing: none; font-size: var(--fluid-page-headline); line-height: var(--line-height-display); letter-spacing: var(--letter-spacing-page-headline); overflow-wrap: anywhere; }
   .work-summary { max-width: var(--content-reading-measure); margin: 0; line-height: var(--line-height-mono-regular); }
-  .work-booking { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-3); margin-top: var(--spacing-9); }
+  .work-booking { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-3); margin-top: var(--spacing-8); padding: var(--spacing-5); border: 1px solid var(--border-subtle); border-radius: var(--radius-large); background: var(--surface-subtle); }
   .work-booking p { margin: 0; line-height: var(--line-height-mono-regular); }
-  .work-details { display: flex; flex-direction: column; gap: var(--spacing-5); padding-top: var(--spacing-6); }
+  .work-details { display: flex; flex-direction: column; gap: var(--spacing-5); margin-top: var(--spacing-8); padding-top: var(--spacing-8); border-top: 1px solid var(--border-default); }
   #experience { scroll-margin-top: var(--spacing-3); }
   h2 { margin: 0; font-size: var(--fluid-h2); line-height: calc(7 / 6); letter-spacing: var(--letter-spacing-page-headline); }
   .experience-description { margin: var(--spacing-2) 0 var(--spacing-4); line-height: var(--line-height-mono-regular); }
@@ -149,6 +153,9 @@ const sketchLabels: Record<string, string> = {
   .work-back { display: flex; align-items: center; gap: var(--spacing-3); margin-top: var(--spacing-3); }
   .work-back::before { content: ''; flex: 1; border-top: 1px solid var(--border-default); }
   @media (width < 64em) {
+    .samples { padding-bottom: var(--spacing-6); }
+    .work-booking { margin-top: var(--spacing-6); padding: var(--spacing-4); }
+    .work-details { margin-top: var(--spacing-6); padding-top: var(--spacing-6); }
     .experience-item { gap: var(--spacing-3); }
     .work-footer { padding-bottom: var(--spacing-8); }
   }
