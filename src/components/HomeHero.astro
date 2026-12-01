@@ -1,15 +1,50 @@
-<hgroup class="home-hero">
-  <h1 id="home-heading" class="home-hero__title">Can Aslan</h1>
-  <p class="home-hero__subtitle">Product design &amp; design strategy</p>
-</hgroup>
+---
+import Link from './Link.astro';
+---
+
+<div class="home-hero">
+  <hgroup class="home-hero__heading">
+    <h1 id="home-heading" class="home-hero__title">Can Aslan</h1>
+    <p class="home-hero__subtitle">Product design &amp; design strategy</p>
+  </hgroup>
+  <Link href="/work" type="internal">See my work</Link>
+</div>
 
 <style>
+  /* The block is centred by the page; everything in it lines up on the left. */
   .home-hero {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--spacing-2);
+    gap: var(--spacing-5);
     width: max-content;
+    max-width: 100%;
+  }
+
+  /*
+   * See my work: pull the link back by its 4px padding so its text lines up with the
+   * subtitle, and let it take taps across at least 44px of height, like the menu pills.
+   */
+  .home-hero :global(.link) {
+    position: relative;
+    margin-inline-start: calc(-1 * var(--spacing-1));
+  }
+
+  .home-hero :global(.link)::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: max(100%, 44px);
+    transform: translateY(-50%);
+  }
+
+  .home-hero__heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-2);
     max-width: 100%;
     margin: 0;
   }
@@ -40,6 +75,21 @@
     letter-spacing: var(--letter-spacing-mono-regular);
     color: var(--text-primary);
     overflow-wrap: anywhere;
+    /* Even line lengths instead of a single word left on its own line. */
+    text-wrap: balance;
+  }
+
+  /*
+   * Narrow phones: the subtitle (24 mono characters, about 24em at its size) no
+   * longer fits on one line. A wrapped line fills the whole width, which would
+   * stretch the block edge to edge and stop it centring. Let the name set the
+   * block's width instead, and wrap the subtitle within it.
+   */
+  @media (width < 26em) {
+    .home-hero__subtitle {
+      contain: inline-size;
+      min-width: 100%;
+    }
   }
 
 </style>

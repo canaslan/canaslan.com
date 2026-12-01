@@ -28,23 +28,13 @@ const { pathname } = Astro.props;
 </div>
 </div>
 
-<script>
-  // Pages with an intro scroll link (Readme) fade the bottom edge behind the menu button
-  // only once that link has scrolled clear of it.
-  const scrollLink = document.querySelector('[data-intro-scroll]');
-  if (scrollLink) {
-    const updateFade = () => {
-      const linkBottom = scrollLink.getBoundingClientRect().bottom;
-      document.body.toggleAttribute('data-intro-clears-menu', linkBottom <= window.innerHeight - 96);
-    };
-    updateFade();
-    window.addEventListener('scroll', updateFade, { passive: true });
-    window.addEventListener('resize', updateFade);
-    window.addEventListener('pageshow', updateFade);
-  }
-</script>
 
 <style>
+  /*
+   * Menu button: an accent icon with no visible container. The 48px button stays as
+   * the tap area (above the 44px minimum); a pill-grey container appears only on
+   * hover (mouse) and while pressed (touch).
+   */
   .mobile-menu-toggle {
     display: none;
     position: fixed;
@@ -56,30 +46,47 @@ const { pathname } = Astro.props;
     width: var(--icon-size-mobile-menu-button);
     height: var(--icon-size-mobile-menu-button);
     padding: 0;
-    border: 1px solid var(--border-control);
+    border: 0;
     border-radius: var(--radius-medium);
-    background: var(--surface-subtle);
-    color: var(--icon-grey);
+    background: transparent;
+    color: var(--icon-accent);
     cursor: pointer;
     filter: none;
-    transition: background-color 120ms ease;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color 120ms ease,
+      transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
-  .mobile-menu-toggle:hover {
+  @media (hover: hover) and (pointer: fine) {
+    .mobile-menu-toggle:hover {
+      background: var(--nav-pill-resting);
+    }
+  }
+
+  .mobile-menu-toggle:active {
     background: var(--nav-pill-hovered);
+    transform: scale(0.94);
   }
 
+  .mobile-menu-toggle:focus-visible {
+    outline: var(--border-width-2) solid var(--border-focus);
+    outline-offset: var(--border-width-2);
+  }
+
+  /* 24px icon: three 2px lines with rounded ends, 7px apart; they cross into an ✕. */
   .mobile-menu-toggle__icon,
   .mobile-menu-toggle__icon::before,
   .mobile-menu-toggle__icon::after {
     display: block;
-    width: var(--icon-size-s);
-    height: 2px;
+    width: var(--icon-size-l);
+    height: var(--border-width-2);
+    border-radius: var(--radius-full);
     background: currentColor;
     transition:
-      transform 180ms ease,
-      opacity 180ms ease,
-      top 180ms ease;
+      transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+      background-color 180ms cubic-bezier(0.23, 1, 0.32, 1),
+      top 180ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   .mobile-menu-toggle__icon {
@@ -94,11 +101,11 @@ const { pathname } = Astro.props;
   }
 
   .mobile-menu-toggle__icon::before {
-    top: calc(-1 * var(--spacing-2));
+    top: calc(-1 * (var(--spacing-2) - 1px));
   }
 
   .mobile-menu-toggle__icon::after {
-    top: var(--spacing-2);
+    top: calc(var(--spacing-2) - 1px);
   }
 
   .mobile-overlay[hidden] {
@@ -106,10 +113,16 @@ const { pathname } = Astro.props;
   }
 
   .mobile-overlay {
+    /* Strong ease-out (Emil Kowalski's UI curve). Candidate for a brand motion token. */
+    --menu-ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --menu-enter: 240ms;
+    --menu-exit: 180ms;
     position: fixed;
     inset: 0;
     z-index: 100;
     pointer-events: none;
+    /* Keep the overlay displayed while its contents animate out after it's hidden. */
+    transition: display var(--menu-exit) allow-discrete;
   }
 
   .mobile-overlay:not([hidden]) {
@@ -125,37 +138,59 @@ const { pathname } = Astro.props;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     opacity: 0;
-    transition: opacity 220ms ease;
+    transition: opacity var(--menu-exit) var(--menu-ease);
   }
 
   .mobile-overlay:not([hidden]) .mobile-overlay__scrim {
     opacity: 1;
+    transition-duration: var(--menu-enter);
   }
 
-  /* Transparent nav stack — pills only, no panel surface */
+  /*
+   * Transparent nav stack, pills only, no panel surface. It sits on top of the menu
+   * button so it opens from the button: the stack's own padding gives the gap above it.
+   * Taller than the space (a phone in landscape), it is capped and scrolls from the top.
+   */
   .mobile-overlay__nav {
+    --menu-nav-bottom: calc(var(--spacing-3) + var(--icon-size-mobile-menu-button));
     position: absolute;
-    top: 0;
     left: 0;
+    bottom: var(--menu-nav-bottom);
     z-index: 1;
     width: fit-content;
     max-width: min(var(--viewport-mobile-drawer-width), var(--viewport-mobile-drawer-max), 88vw);
     height: auto;
-    max-height: 100%;
+    max-height: calc(100% - var(--menu-nav-bottom));
     overflow: auto;
+    overscroll-behavior: contain;
     background: transparent;
     pointer-events: auto;
     filter: none;
-    transform: translateX(-0.5rem);
+    /* Grows out of the button's corner. */
+    transform-origin: bottom left;
+    transform: translateY(var(--spacing-2)) scale(0.97);
     opacity: 0;
     transition:
-      transform 220ms ease,
-      opacity 220ms ease;
+      transform var(--menu-exit) var(--menu-ease),
+      opacity var(--menu-exit) var(--menu-ease);
   }
 
   .mobile-overlay:not([hidden]) .mobile-overlay__nav {
-    transform: translateX(0);
+    transform: none;
     opacity: 1;
+    transition-duration: var(--menu-enter);
+  }
+
+  /* Opening starts from the closed state rather than appearing in place. */
+  @starting-style {
+    .mobile-overlay:not([hidden]) .mobile-overlay__scrim {
+      opacity: 0;
+    }
+
+    .mobile-overlay:not([hidden]) .mobile-overlay__nav {
+      transform: translateY(var(--spacing-2)) scale(0.97);
+      opacity: 0;
+    }
   }
 
   .sr-only {
@@ -174,10 +209,24 @@ const { pathname } = Astro.props;
     .mobile-menu-toggle,
     .mobile-menu-toggle__icon,
     .mobile-menu-toggle__icon::before,
-    .mobile-menu-toggle__icon::after,
-    .mobile-overlay__scrim,
-    .mobile-overlay__nav {
+    .mobile-menu-toggle__icon::after {
       transition: none;
+    }
+
+    .mobile-menu-toggle:active {
+      transform: none;
+    }
+
+    /* Reduced motion: the menu fades in place, without moving or scaling. */
+    .mobile-overlay__nav,
+    .mobile-overlay:not([hidden]) .mobile-overlay__nav {
+      transform: none;
+    }
+
+    @starting-style {
+      .mobile-overlay:not([hidden]) .mobile-overlay__nav {
+        transform: none;
+      }
     }
   }
 
@@ -191,11 +240,11 @@ const { pathname } = Astro.props;
 
   /* Mobile shell: overlay navigation below viewport-m (1024px). */
   @media (width < 64em) {
-    /* Fade the page's bottom edge behind the menu button. */
-    :global(body:has([data-intro-scroll]):not([data-intro-clears-menu])) [data-menu-modal]::before {
-      opacity: 0;
-    }
-
+    /*
+     * Fade the page's bottom edge behind the menu button. The button has no container,
+     * so the fade must be solid page colour from the top of the button down: content
+     * fades out over the 32px above it and never shows through the icon.
+     */
     [data-menu-modal]::before {
       content: '';
       position: fixed;
@@ -203,13 +252,7 @@ const { pathname } = Astro.props;
       height: calc(var(--icon-size-mobile-menu-button) + var(--spacing-3) + var(--spacing-5));
       z-index: 99;
       pointer-events: none;
-      background: linear-gradient(to bottom, transparent, var(--surface-default) 90%);
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      [data-menu-modal]::before {
-        transition: opacity 160ms ease-out;
-      }
+      background: linear-gradient(to bottom, transparent, var(--surface-default) var(--spacing-5));
     }
 
     :global(body[data-menu-open]) .mobile-menu-toggle__icon {

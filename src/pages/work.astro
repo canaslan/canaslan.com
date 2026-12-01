@@ -105,7 +105,9 @@ const sketchLabels: Record<string, string> = {
 <style>
   .work-page { padding-bottom: var(--spacing-10); }
   .samples, .work-intro, .work-booking, .work-details { min-width: 0; }
-  .samples { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-5) var(--spacing-4); margin-top: calc(var(--spacing-10) + var(--spacing-3) + var(--spacing-1)); }
+  /* Cards sit well apart (64px rows, 48px columns; 48px rows below 64em), so the gap
+     between cards is clearly larger than the 16px between a preview and its title. */
+  .samples { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-8) var(--spacing-6); margin-top: calc(var(--spacing-10) + var(--spacing-3) + var(--spacing-1)); }
   /* Section breaks: every divider spans the wide area (columns 4-11), so they all read
      as page breaks: after the cards, before the experience section and above the footer.
      Book a call sits in its own panel between the first two. */
@@ -159,6 +161,7 @@ const sketchLabels: Record<string, string> = {
   @media (width < 64em) {
     .section-rule:not(.section-rule--footer) { margin: var(--spacing-6) 0; }
     .work-booking { padding: var(--spacing-4); }
+    .samples { row-gap: var(--spacing-6); }
     .experience-item { gap: var(--spacing-3); }
     .work-footer { padding-bottom: var(--spacing-8); }
   }
