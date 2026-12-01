@@ -54,7 +54,6 @@ const interests = ['The Moon', 'Any shade of orange', 'The 80s and 90s'];
           <span>a sprinter, and someone struggling with having too many projects and ideas.</span>
         </h1>
       </header>
-      <Link href="#readme-content" type="anchor" direction="down" class="readme-intro__trigger" data-intro-scroll>Learn more</Link>
     </section>
 
     <article class="readme-details" id="readme-content" aria-label="About Can Aslan">
@@ -140,13 +139,8 @@ const interests = ['The Moon', 'Any shade of orange', 'The 80s and 90s'];
   .readme-page { padding-bottom: var(--spacing-8); }
   .readme-intro, .readme-details { min-width: 0; }
 
+  /* The intro sits at the top like the Work page's: it no longer fills the first screen. */
   .readme-intro {
-    min-height: calc(100svh - var(--spacing-3));
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--spacing-6);
     padding-bottom: var(--spacing-4);
   }
   .readme-intro__header {
@@ -171,8 +165,8 @@ const interests = ['The Moon', 'Any shade of orange', 'The 80s and 90s'];
     display: flex;
     flex-direction: column;
     gap: var(--spacing-4);
-    padding-top: var(--spacing-4);
-    scroll-margin-top: var(--spacing-3);
+    /* The same space below the intro as the Work page leaves above its cards. */
+    margin-top: calc(var(--spacing-10) + var(--spacing-3) + var(--spacing-1));
     line-height: 1.5;
   }
   .readme-details h2 {
@@ -220,8 +214,4 @@ const interests = ['The Moon', 'Any shade of orange', 'The 80s and 90s'];
   hr { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--border-default); }
   .readme-back { display: flex; align-items: center; gap: var(--spacing-3); padding-block: var(--spacing-2); }
   .readme-back::before { content: ''; flex: 1; border-top: 1px solid var(--border-default); }
-  @media (width < 64em) {
-    /* Keep the jump link clear of the fixed mobile menu button. */
-    .readme-intro :global(.readme-intro__trigger) { margin-left: calc(var(--icon-size-mobile-menu-button) + var(--spacing-3)); }
-  }
 </style>

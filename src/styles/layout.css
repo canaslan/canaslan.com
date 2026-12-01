@@ -74,6 +74,11 @@
     user-select: none;
     transition: filter 220ms ease;
   }
+
+  /* Home: on phones and tablets the hero is centred across the screen. */
+  .app-shell--home .content-main--centered {
+    justify-content: center;
+  }
 }
 
 /* Desktop: the 12-column full-page grid. */
