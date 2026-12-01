@@ -42,10 +42,12 @@ const sketchLabels: Record<string, string> = {
         </ProjectFigure>
       ))}
     </section>
+    <hr class="section-rule content-wide" aria-hidden="true" />
     <div class="work-booking">
       <p>{workBooking.invitation}</p>
       <Button variant="primary" href={workBooking.href} icon="calendar-add" target="_blank" rel="noopener noreferrer">{workBooking.label}<span class="link__sr"> (opens in a new tab)</span></Button>
     </div>
+    <hr class="section-rule content-wide" aria-hidden="true" />
     <div class="work-details">
       <section id="experience" aria-labelledby="experience-heading">
         <h2 id="experience-heading">12 years in design and product development</h2>
@@ -70,15 +72,16 @@ const sketchLabels: Record<string, string> = {
       <div class="cv-download">
         <Button variant="secondary" icon="arrow-forward" href="/can-aslan-cv.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV (PDF, opens in a new tab)" data-umami-event="cv-open" data-umami-event-location="work">View CV</Button>
       </div>
-      <footer class="work-footer">
-        <div class="work-actions">
-          <Button variant="utility" icon="download" href="/work.md" download="can-aslan-work.md">Download page as markdown</Button>
-          <Button variant="utility" icon="copy" id="copy-work" hidden>Copy page for LLM</Button>
-        </div>
-        <p id="copy-status" role="status"></p>
-        <div class="work-back"><Link href="#top" type="anchor" direction="up">Back to top</Link></div>
-      </footer>
     </div>
+    <hr class="section-rule section-rule--footer content-wide" aria-hidden="true" />
+    <footer class="work-footer">
+      <div class="work-actions">
+        <Button variant="utility" icon="download" href="/work.md" download="can-aslan-work.md">Download page as markdown</Button>
+        <Button variant="utility" icon="copy" id="copy-work" hidden>Copy page for LLM</Button>
+      </div>
+      <p id="copy-status" role="status"></p>
+      <div class="work-back"><Link href="#top" type="anchor" direction="up">Back to top</Link></div>
+    </footer>
   </div>
 </Layout>
 <script>
@@ -103,10 +106,11 @@ const sketchLabels: Record<string, string> = {
   .work-page { padding-bottom: var(--spacing-10); }
   .samples, .work-intro, .work-booking, .work-details { min-width: 0; }
   .samples { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-5) var(--spacing-4); margin-top: calc(var(--spacing-10) + var(--spacing-3) + var(--spacing-1)); }
-  /* Section breaks: a line closes the card grid (as wide as the cards), Book a call
-     sits in its own panel, and a line opens the experience section. Same line as the
-     footer's. */
-  .samples { padding-bottom: var(--spacing-8); border-bottom: 1px solid var(--border-default); }
+  /* Section breaks: every divider spans the wide area (columns 4-11), so they all read
+     as page breaks: after the cards, before the experience section and above the footer.
+     Book a call sits in its own panel between the first two. */
+  .section-rule { box-sizing: border-box; height: 0; margin: var(--spacing-8) 0; border: 0; border-top: 1px solid var(--border-default); }
+  .section-rule--footer { margin: var(--spacing-5) 0; }
   .samples :global(figure) { margin: 0; }
   .samples :global(iframe), .placeholder { aspect-ratio: 468 / 252; }
   .placeholder { background: var(--surface-subtle); }
@@ -125,9 +129,9 @@ const sketchLabels: Record<string, string> = {
   .work-intro__content { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; min-width: 0; gap: var(--page-heading-gap); }
   h1 { margin: 0; font-optical-sizing: none; font-size: var(--fluid-page-headline); line-height: var(--line-height-display); letter-spacing: var(--letter-spacing-page-headline); overflow-wrap: anywhere; }
   .work-summary { max-width: var(--content-reading-measure); margin: 0; line-height: var(--line-height-mono-regular); }
-  .work-booking { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-3); margin-top: var(--spacing-8); padding: var(--spacing-5); border: 1px solid var(--border-subtle); border-radius: var(--radius-large); background: var(--surface-subtle); }
+  .work-booking { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-3); padding: var(--spacing-5); border: 1px solid var(--border-subtle); border-radius: var(--radius-large); background: var(--surface-subtle); }
   .work-booking p { margin: 0; line-height: var(--line-height-mono-regular); }
-  .work-details { display: flex; flex-direction: column; gap: var(--spacing-5); margin-top: var(--spacing-8); padding-top: var(--spacing-8); border-top: 1px solid var(--border-default); }
+  .work-details { display: flex; flex-direction: column; gap: var(--spacing-5); }
   #experience { scroll-margin-top: var(--spacing-3); }
   h2 { margin: 0; font-size: var(--fluid-h2); line-height: calc(7 / 6); letter-spacing: var(--letter-spacing-page-headline); }
   .experience-description { margin: var(--spacing-2) 0 var(--spacing-4); line-height: var(--line-height-mono-regular); }
@@ -147,15 +151,14 @@ const sketchLabels: Record<string, string> = {
   @media (min-width: 480px) { .work-academic :global(.info-table .info-table__cell--label) { width: 50%; } }
   .cv-download, .work-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-3); }
   .availability { color: var(--text-secondary); font: var(--size-mono-s)/1.5 var(--font-family-mono); }
-  .work-footer { border-top: 1px solid var(--border-default); padding-top: var(--spacing-5); }
+  .work-footer { min-width: 0; }
   #copy-status { margin: 0; font-size: var(--size-mono-s); }
   #copy-status:not(:empty) { margin-top: var(--spacing-3); }
   .work-back { display: flex; align-items: center; gap: var(--spacing-3); margin-top: var(--spacing-3); }
   .work-back::before { content: ''; flex: 1; border-top: 1px solid var(--border-default); }
   @media (width < 64em) {
-    .samples { padding-bottom: var(--spacing-6); }
-    .work-booking { margin-top: var(--spacing-6); padding: var(--spacing-4); }
-    .work-details { margin-top: var(--spacing-6); padding-top: var(--spacing-6); }
+    .section-rule:not(.section-rule--footer) { margin: var(--spacing-6) 0; }
+    .work-booking { padding: var(--spacing-4); }
     .experience-item { gap: var(--spacing-3); }
     .work-footer { padding-bottom: var(--spacing-8); }
   }
