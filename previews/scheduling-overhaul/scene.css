@@ -191,11 +191,11 @@ body { margin: 0; }
   position: absolute;
   bottom: calc(100% - (252px - var(--inset)) + 12px);
   padding: 3px 7px;
-  /* The primary button's colours (Book a call): brand orange, dark text, 5.5:1. */
-  border: 1px solid var(--button-active);
+  /* A lighter accent, the same orange as selected text: dark text at 7.9:1. */
+  border: 1px solid var(--orange-300);
   border-radius: var(--radius-small);
-  background: var(--button-active);
-  color: var(--button-foreground-default);
+  background: var(--orange-300);
+  color: var(--text-on-accent);
   font: 400 11px/1.3 var(--font-family-mono);
   letter-spacing: var(--letter-spacing-mono-small);
   box-shadow: 0 1px 4px #0001;
