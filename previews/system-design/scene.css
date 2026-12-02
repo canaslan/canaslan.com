@@ -4,6 +4,9 @@
 html { color-scheme: light; }
 html[data-theme="dark"] { color-scheme: dark; }
 body { margin: 0; }
+/* The preview scales to the frame width, so a scrollbar would narrow the frame,
+   shrink the scene, remove itself and loop: the card would shake. */
+html, body { overflow: hidden; }
 
 .system-design .ss-stage {
   --inset: 16px;

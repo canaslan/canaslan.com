@@ -2,6 +2,9 @@
    reference: schedule.webp (the app, 1225 × 773) and dialog.webp (572 × 478). */
 html { color-scheme: light; }
 body { margin: 0; }
+/* The preview scales to the frame width, so a scrollbar would narrow the frame,
+   shrink the scene, remove itself and loop: the card would shake. */
+html, body { overflow: hidden; }
 
 /* The card: the same ground as the Cambridge previews. */
 .open-shift .ss-stage { overflow: hidden; background: #eeedeb; }
