@@ -4,6 +4,9 @@
    Fonts link) and scaled to the window, so they stay sharp. */
 html { color-scheme: light; }
 body { margin: 0; }
+/* The preview scales to the frame width, so a scrollbar would narrow the frame,
+   shrink the scene, remove itself and loop: the card would shake. */
+html, body { overflow: hidden; }
 
 .scheduling-overhaul .ss-stage { overflow: hidden; background: #eeedeb; }
 .scheduling-overhaul .compare, .scheduling-overhaul .scene { position: absolute; inset: 0; }
