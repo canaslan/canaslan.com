@@ -20,6 +20,7 @@
     "pele": "^1.13.0"
   },
   "devDependencies": {
+    "turndown": "^7.2.5",
     "wrangler": "^4.157.0"
   }
 }
