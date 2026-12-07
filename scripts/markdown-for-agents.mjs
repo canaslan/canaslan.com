@@ -2,7 +2,7 @@
 // page next to its HTML (dist/readme/index.html -> dist/readme/index.md).
 // worker/index.js serves these copies to requests that send Accept: text/markdown.
 // turndown is a build-time dependency only; nothing here ships to visitors.
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { appendFile, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import TurndownService from 'turndown';
@@ -131,9 +131,26 @@ export async function writeMarkdownCopies(distDir, site) {
 
     const target = file.replace(/\.html$/, '.md');
     await writeFile(target, `${frontMatter}\n\n${body}\n`);
-    written.push(relative(distDir, target));
+    written.push({ path: relative(distDir, target), url });
   }
   return written;
+}
+
+// The Markdown copies duplicate their HTML pages, so tell search engines to
+// keep them out of results and treat the HTML page as the canonical one.
+async function writeSearchHeaders(distDir, copies) {
+  const rules = copies.map(({ path, url }) => [
+    `/${path.split(sep).join('/')}`,
+    '  X-Robots-Tag: noindex',
+    `  Link: <${url}>; rel="canonical"`,
+  ].join('\n'));
+  if (!rules.length) return;
+  await appendFile(join(distDir, '_headers'), [
+    '',
+    '# Markdown copies for agents: not for search results (added at build time).',
+    ...rules,
+    '',
+  ].join('\n\n'));
 }
 
 export default function markdownForAgents() {
@@ -143,7 +160,9 @@ export default function markdownForAgents() {
     hooks: {
       'astro:config:done': ({ config }) => { site = config.site; },
       'astro:build:done': async ({ dir, logger }) => {
-        const written = await writeMarkdownCopies(fileURLToPath(dir), site);
+        const distDir = fileURLToPath(dir);
+        const written = await writeMarkdownCopies(distDir, site);
+        await writeSearchHeaders(distDir, written);
         logger.info(`Wrote ${written.length} Markdown copies for agents`);
       },
     },

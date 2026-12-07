@@ -1,3 +1,10 @@
 # Keep Cloudflare production aliases and branch/version previews out of search.
 https://:version.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
+
+# The Work page's Markdown download duplicates /work/: keep it out of search
+# and point search engines at the HTML page. (The other Markdown copies get
+# the same rule at build time, in scripts/markdown-for-agents.mjs.)
+/work.md
+  X-Robots-Tag: noindex
+  Link: <https://canaslan.com/work/>; rel="canonical"
