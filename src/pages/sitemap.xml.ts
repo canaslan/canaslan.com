@@ -7,6 +7,7 @@ const indexableRoutes = [
   '/work/principles/',
   '/work/',
   '/readme/',
+  '/playground/',
   '/research/',
 ];
 

@@ -1,0 +1,108 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import FilterPills from '../components/FilterPills.astro';
+import ProjectFigure from '../components/ProjectFigure.astro';
+import Link from '../components/Link.astro';
+import { Picture } from 'astro:assets';
+import { playgroundIntro, playgroundCategories, playgroundProjects } from '../data/playground';
+
+const categoryLabel = Object.fromEntries(playgroundCategories.map(({ id, label }) => [id, label]));
+const filterOptions = [{ value: 'all', label: 'All' }, ...playgroundCategories.map(({ id, label }) => ({ value: id, label }))];
+---
+<Layout title="Playground — Can Aslan" description="Concepts, campaigns and visual experiments by Can Aslan, made away from client work." wide>
+  <div class="playground-page" id="top">
+    <header class="playground-intro">
+      <Breadcrumb items={[{ label: 'Can Aslan', href: '/' }, { label: 'Playground', current: true }]} />
+      <h1>Playground</h1>
+      <p class="playground-summary">{playgroundIntro}</p>
+    </header>
+
+    <!-- Shown once the script runs; without it, every project is listed. -->
+    <div class="playground-filter" data-playground-filter hidden>
+      <FilterPills name="category" legend="Show projects by category" options={filterOptions} />
+      <p class="playground-count" role="status" data-playground-count></p>
+    </div>
+
+    <section class="playground-grid content-wide" aria-labelledby="playground-heading">
+      <h2 id="playground-heading" class="sr-only">Projects</h2>
+      {playgroundProjects.map((project) => (
+        <div class="playground-card" data-category={project.category}>
+          <ProjectFigure title={project.title} description={project.description} meta={[categoryLabel[project.category], project.year]}>
+            <Picture src={project.cover} formats={['avif']} fallbackFormat="webp" widths={[480, 720, 1080, project.cover.width]}
+              sizes="(min-width: 1440px) 30vw, (min-width: 64em) 62vw, 100vw" quality={78} alt={project.alt} loading="lazy" decoding="async" draggable="false" />
+          </ProjectFigure>
+        </div>
+      ))}
+    </section>
+
+    <footer class="playground-back">
+      <Link href="#top" type="anchor" direction="up">Back to top</Link>
+    </footer>
+  </div>
+</Layout>
+
+<script>
+  const filter = document.querySelector<HTMLElement>('[data-playground-filter]');
+  const count = document.querySelector<HTMLElement>('[data-playground-count]');
+  const cards = [...document.querySelectorAll<HTMLElement>('.playground-card')];
+  if (filter && count) {
+    const radios = [...filter.querySelectorAll<HTMLInputElement>('input[name="category"]')];
+    const show = (category: string, announce: boolean) => {
+      let visible = 0;
+      for (const card of cards) {
+        card.hidden = category !== 'all' && card.dataset.category !== category;
+        if (!card.hidden) visible += 1;
+      }
+      // Announce only after a choice, not on load.
+      count.textContent = announce ? `Showing ${visible} ${visible === 1 ? 'project' : 'projects'}` : '';
+    };
+    // A shared link like /playground?category=concepts opens on that category.
+    const requested = new URLSearchParams(location.search).get('category');
+    const initial = radios.find((radio) => radio.value === requested) ?? radios[0];
+    initial.checked = true;
+    show(initial.value, false);
+    filter.hidden = false;
+    filter.addEventListener('change', (event) => {
+      const radio = event.target as HTMLInputElement;
+      show(radio.value, true);
+      const url = new URL(location.href);
+      if (radio.value === 'all') url.searchParams.delete('category');
+      else url.searchParams.set('category', radio.value);
+      history.replaceState(null, '', url);
+    });
+  }
+</script>
+
+<style>
+  .playground-page { padding-bottom: var(--spacing-10); }
+  .playground-intro, .playground-filter, .playground-grid { min-width: 0; }
+  .playground-intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--page-heading-gap); padding-bottom: var(--spacing-4); }
+  h1 { margin: 0; font-optical-sizing: none; font-size: var(--fluid-page-headline); line-height: var(--line-height-display); letter-spacing: var(--letter-spacing-page-headline); overflow-wrap: anywhere; }
+  .playground-summary { max-width: var(--content-reading-measure); margin: 0; line-height: var(--line-height-mono-regular); }
+
+  /* The filter takes the place where the Work page's cards begin; the cards follow 32px below. */
+  .playground-filter { margin-top: calc(var(--spacing-10) + var(--spacing-3) + var(--spacing-1)); }
+  .playground-filter[hidden] { display: none; }
+  .playground-count { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+  /* Cards: the Work page's grid. One per row below 1440px, two from 1440px;
+     64px between rows and 48px between columns (48px rows below 64em). */
+  .playground-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-8) var(--spacing-6); margin-top: var(--spacing-5); }
+  .playground-filter[hidden] + .playground-grid { margin-top: calc(var(--spacing-10) + var(--spacing-3) + var(--spacing-1)); }
+  .playground-card[hidden] { display: none; }
+  .playground-grid :global(figure) { margin: 0; }
+  /* Covers keep Behance's cover shape and can't be right-click saved or dragged, like the Work cards. */
+  .playground-grid :global(picture) { display: contents; }
+  .playground-grid .playground-card :global(img) { aspect-ratio: 1607 / 1256; object-fit: cover; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .playground-back { display: flex; align-items: center; gap: var(--spacing-3); margin-top: var(--spacing-8); }
+  .playground-back::before { content: ''; flex: 1; border-top: 1px solid var(--border-default); }
+
+  @media (width < 64em) {
+    .playground-grid { row-gap: var(--spacing-6); }
+    .playground-page { padding-bottom: calc(var(--spacing-10) + var(--spacing-8)); }
+  }
+  @media (min-width: 1440px) { .playground-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
