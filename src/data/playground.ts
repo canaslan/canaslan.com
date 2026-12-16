@@ -10,10 +10,16 @@ import windowsVolumeControls from '../assets/playground/windows-volume-controls.
 // Covers are Behance's own cover crops, saved here so the page loads nothing from Behance.
 
 export const playgroundCategories = [
-  { id: 'concepts', label: 'Concepts' },
+  { id: 'interfaces', label: 'Interfaces' },
   { id: 'campaigns', label: 'Campaigns' },
-  { id: 'visual', label: 'Visual' },
+  { id: 'graphic-design', label: 'Graphic design' },
 ] as const;
+
+/** Category ids from v1.4, so links shared before the rename still open the right view. */
+export const playgroundCategoryAliases: Record<string, PlaygroundCategory> = {
+  concepts: 'interfaces',
+  visual: 'graphic-design',
+};
 
 export type PlaygroundCategory = (typeof playgroundCategories)[number]['id'];
 
@@ -29,13 +35,13 @@ export type PlaygroundProject = {
   preview?: string;
 };
 
-export const playgroundIntro = 'Concepts, campaigns and visual experiments I make for fun, away from client work.';
+export const playgroundIntro = 'Interfaces, campaigns and graphic design I make for fun, away from client work.';
 
 export const playgroundProjects: PlaygroundProject[] = [
   {
     title: 'Windows Ambience',
     description: 'A Windows 10 feature concept for listening to ambient soundscapes.',
-    category: 'concepts',
+    category: 'interfaces',
     year: '2016',
     cover: windowsAmbience,
     alt: 'A desktop monitor showing Windows 10 with an ambient soundscapes panel open on the right.',
@@ -44,7 +50,7 @@ export const playgroundProjects: PlaygroundProject[] = [
   {
     title: 'Windows 10 volume controls redesign',
     description: 'A conceptual redesign of the Windows 10 volume controls.',
-    category: 'concepts',
+    category: 'interfaces',
     year: '2016',
     cover: windowsVolumeControls,
     preview: 'windows-volume-controls',
@@ -71,7 +77,7 @@ export const playgroundProjects: PlaygroundProject[] = [
   {
     title: 'Acem takeaway tea cup',
     description: 'A takeaway cup and saucer for tea, decorated with traditional motifs.',
-    category: 'visual',
+    category: 'graphic-design',
     year: '2021',
     cover: acemTeaCup,
     preview: 'acem-tea-cup',
@@ -80,7 +86,7 @@ export const playgroundProjects: PlaygroundProject[] = [
   {
     title: 'Solar System gradients',
     description: 'Gradient templates drawn from planet imagery, Pluto included, made with Photoshop’s own tools.',
-    category: 'visual',
+    category: 'graphic-design',
     year: '2020',
     cover: solarSystemGradients,
     preview: 'solar-system-gradients',

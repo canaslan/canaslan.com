@@ -5,7 +5,7 @@ import FilterPills from '../components/FilterPills.astro';
 import ProjectFigure from '../components/ProjectFigure.astro';
 import Link from '../components/Link.astro';
 import { Picture } from 'astro:assets';
-import { playgroundIntro, playgroundCategories, playgroundProjects } from '../data/playground';
+import { playgroundIntro, playgroundCategories, playgroundCategoryAliases, playgroundProjects } from '../data/playground';
 
 const previews = import.meta.glob<string>('../assets/playground/*.html', { eager: true, query: '?url', import: 'default' });
 // The dev server doesn't serve these pages as files, so in development the preview
@@ -16,7 +16,7 @@ for (const [path, load] of Object.entries(rawPreviews)) inlinePreviews[path] = a
 const categoryLabel = Object.fromEntries(playgroundCategories.map(({ id, label }) => [id, label]));
 const filterOptions = [{ value: 'all', label: 'All' }, ...playgroundCategories.map(({ id, label }) => ({ value: id, label }))];
 ---
-<Layout title="Playground — Can Aslan" description="Concepts, campaigns and visual experiments by Can Aslan, made away from client work." wide>
+<Layout title="Playground — Can Aslan" description="Interfaces, campaigns and graphic design by Can Aslan, made away from client work." wide>
   <div class="playground-page" id="top">
     <header class="playground-intro">
       <Breadcrumb items={[{ label: 'Can Aslan', href: '/' }, { label: 'Playground', current: true }]} />
@@ -25,7 +25,7 @@ const filterOptions = [{ value: 'all', label: 'All' }, ...playgroundCategories.m
     </header>
 
     <!-- Shown once the script runs; without it, every project is listed. -->
-    <div class="playground-filter" data-playground-filter hidden>
+    <div class="playground-filter" data-playground-filter data-aliases={JSON.stringify(playgroundCategoryAliases)} hidden>
       <FilterPills name="category" legend="Show projects by category" options={filterOptions} />
       <p class="playground-count" role="status" data-playground-count></p>
     </div>
@@ -65,11 +65,19 @@ const filterOptions = [{ value: 'all', label: 'All' }, ...playgroundCategories.m
       // Announce only after a choice, not on load.
       count.textContent = announce ? `Showing ${visible} ${visible === 1 ? 'project' : 'projects'}` : '';
     };
-    // A shared link like /playground?category=concepts opens on that category.
-    const requested = new URLSearchParams(location.search).get('category');
+    // A shared link like /playground?category=campaigns opens on that category;
+    // a link with a pre-rename id (concepts, visual) opens its new name.
+    const aliases: Record<string, string> = JSON.parse(filter.dataset.aliases ?? '{}');
+    const param = new URLSearchParams(location.search).get('category') ?? '';
+    const requested = aliases[param] ?? param;
     const initial = radios.find((radio) => radio.value === requested) ?? radios[0];
     initial.checked = true;
     show(initial.value, false);
+    if (param in aliases) {
+      const url = new URL(location.href);
+      url.searchParams.set('category', initial.value);
+      history.replaceState(null, '', url);
+    }
     filter.hidden = false;
     filter.addEventListener('change', (event) => {
       const radio = event.target as HTMLInputElement;
