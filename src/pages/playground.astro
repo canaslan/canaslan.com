@@ -83,6 +83,10 @@ const filterOptions = [{ value: 'all', label: 'All' }, ...playgroundCategories.m
 </script>
 
 <style>
+  /* The filter changes the page's length: All scrolls, a single category may
+     not. Where scrollbars take up room, the scrollbar would then come and go and
+     shift the whole layout sideways, so this page always keeps its room. */
+  :global(html) { scrollbar-gutter: stable; }
   .playground-page { padding-bottom: var(--spacing-10); }
   .playground-intro, .playground-filter, .playground-grid { min-width: 0; }
   .playground-intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--page-heading-gap); }
