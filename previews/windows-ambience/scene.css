@@ -1,0 +1,201 @@
+/* Windows Ambience: the bottom-right corner of a Windows 10 desktop, dark taskbar
+   and flyout as Windows 10 drew them in 2015. Sizes follow Can's 1080px mock: the
+   flyout is 407 × 816 with a 40px taskbar under it, on a 1144 × 894 design that
+   scales to the card, so the whole flyout always shows. The scene brings its own
+   colours (dark, whatever the site theme). */
+html { color-scheme: dark; }
+body { margin: 0; }
+/* The preview scales to the frame width, so a scrollbar would narrow the frame,
+   shrink the scene, remove itself and loop: the card would shake. */
+html, body { overflow: hidden; }
+
+.windows-ambience .ss-stage { overflow: hidden; background: #06276c; }
+.windows-ambience .scene {
+  --accent: #0078d7;
+  --accent-light: #3aa0f3;
+  position: absolute;
+  inset: 0;
+  font-family: "Segoe UI", Inter, system-ui, sans-serif;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The cursor: Windows draws its arrow white with a black edge. */
+.windows-ambience .ss-cursor path[fill="#fff"] { fill: #000; }
+.windows-ambience .ss-cursor path[fill="#000"] { fill: #fff; }
+
+/* The wallpaper fills the screen from its right edge, as it does in this corner
+   of a real desktop: the window's left panes show beside the flyout, as in the mock. */
+.windows-ambience .wallpaper { position: absolute; inset: 0; background: #062a5c 100% 50% / cover no-repeat; }
+
+/* Taskbar: full width along the bottom, the notification area at the right. */
+.windows-ambience .taskbar {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  height: 40px;
+  background: rgb(16 16 16 / 92%);
+  backdrop-filter: blur(16px);
+}
+.windows-ambience .tray { position: absolute; right: 0; top: 0; bottom: 0; display: flex; align-items: stretch; }
+.windows-ambience .tray__icon { display: grid; place-items: center; width: 32px; transition: background-color 120ms ease; }
+.windows-ambience .tray__icon--narrow { width: 28px; }
+.windows-ambience .tray__icon svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 1.05; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.windows-ambience .tray__icon .fill { fill: #fff; stroke: none; }
+.windows-ambience .tray__icon--speaker[data-hover] { background: rgb(255 255 255 / 12%); }
+.windows-ambience .tray__icon--speaker[data-active] { background: rgb(255 255 255 / 16%); }
+.windows-ambience .tray__clock {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  width: 70px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+/* Show desktop: the sliver at the taskbar's far right. */
+.windows-ambience .tray__desktop { width: 6px; box-shadow: inset 1px 0 0 rgb(255 255 255 / 25%); }
+
+/* The speaker's waves follow the level. */
+.windows-ambience .wave { transition: opacity 150ms ease; }
+.windows-ambience .wave[data-on="false"] { opacity: 0; }
+
+/* Flyout: pinned above the notification area at the screen's right edge. It
+   rises from behind the taskbar and fades in, on Windows 10's flyout curve, and
+   drops back the same way, faster. */
+.windows-ambience .flyout-clip {
+  position: absolute;
+  right: 0;
+  bottom: 40px;
+  z-index: 1;
+  width: 407px;
+  height: 816px;
+  overflow: hidden;
+}
+.windows-ambience .flyout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: rgb(14 14 14 / 95%);
+  backdrop-filter: blur(24px) saturate(1.2);
+  box-shadow: inset 1px 0 0 rgb(255 255 255 / 8%), inset 0 1px 0 rgb(255 255 255 / 8%);
+  transform: translateY(72px);
+  opacity: 0;
+  will-change: transform;
+  transition: transform 170ms cubic-bezier(0.7, 0, 1, 0.5), opacity 110ms ease-in 60ms;
+}
+.windows-ambience .flyout[data-open="true"] {
+  transform: none;
+  opacity: 1;
+  transition: transform 300ms cubic-bezier(0.1, 0.9, 0.2, 1), opacity 70ms ease-out;
+}
+/* Its contents follow a beat behind, top to bottom. */
+.windows-ambience .flyout > * { will-change: transform; transform: translateY(16px); opacity: 0; transition: transform 120ms ease-in, opacity 100ms ease-in; }
+.windows-ambience .flyout[data-open="true"] > * { transform: none; opacity: 1; transition: transform 320ms cubic-bezier(0.1, 0.9, 0.2, 1), opacity 200ms ease-out; }
+.windows-ambience .flyout[data-open="true"] > :nth-child(1) { transition-delay: 40ms; }
+.windows-ambience .flyout[data-open="true"] > :nth-child(2) { transition-delay: 80ms; }
+.windows-ambience .flyout[data-open="true"] > :nth-child(3) { transition-delay: 120ms; }
+
+.windows-ambience .flyout__title {
+  margin: 0 16px;
+  padding: 16px 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* The list: all four soundscapes, with the thin Windows scrollbar at its edge. */
+.windows-ambience .list { position: relative; flex: 0 0 auto; }
+.windows-ambience .list__track { display: grid; gap: 4px; width: 375px; margin-left: 8px; }
+.windows-ambience .list__thumb {
+  position: absolute;
+  top: 0;
+  right: 9px;
+  width: 4px;
+  height: 344px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 34%);
+}
+
+.windows-ambience .card { position: relative; transition: background-color 120ms ease; }
+.windows-ambience .card[data-hover] { background: rgb(255 255 255 / 13%); }
+.windows-ambience .card__photo { height: 130px; background: #222 center / cover no-repeat; }
+/* Hover (and while playing) brings up a play bar over the foot of the photo. */
+.windows-ambience .card__barclip { position: absolute; inset: 0 0 auto; height: 130px; overflow: hidden; pointer-events: none; }
+.windows-ambience .card__bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  place-items: center;
+  height: 30px;
+  background: rgb(45 45 45 / 96%);
+  transform: translateY(100%);
+  transition: transform 160ms cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+.windows-ambience .card[data-hover] .card__bar,
+.windows-ambience .card[data-playing] .card__bar { transform: none; }
+.windows-ambience .card__play { display: grid; place-items: center; width: 44px; height: 30px; transition: background-color 120ms ease; }
+.windows-ambience .card__play[data-hover] { background: rgb(255 255 255 / 10%); }
+.windows-ambience .card__icon { grid-area: 1 / 1; display: grid; transition: opacity 140ms ease, transform 140ms ease; }
+.windows-ambience .card__icon svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
+.windows-ambience .card__icon--pause { opacity: 0; transform: scale(0.6); }
+.windows-ambience .card[data-playing] .card__icon--play { opacity: 0; transform: scale(0.6); }
+.windows-ambience .card[data-playing] .card__icon--pause { opacity: 1; transform: none; }
+
+.windows-ambience .card__title {
+  display: flex;
+  align-items: center;
+  height: 33px;
+  margin: 0;
+  padding: 0 12px;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.windows-ambience .card__name { overflow: hidden; text-overflow: ellipsis; }
+/* Playing: a small level meter opens in front of the name, in the accent. */
+.windows-ambience .card__eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  width: 0;
+  height: 12px;
+  margin-right: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: width 220ms cubic-bezier(0.1, 0.9, 0.2, 1), margin-right 220ms cubic-bezier(0.1, 0.9, 0.2, 1), opacity 160ms ease;
+}
+.windows-ambience .card[data-playing] .card__eq { width: 13px; margin-right: 8px; opacity: 1; }
+.windows-ambience .card__eq i { flex: 0 0 3px; height: 100%; background: var(--accent-light); transform-origin: 50% 100%; transform: scaleY(0.5); }
+.windows-ambience .card[data-playing] .card__eq i { animation: wa-level 900ms ease-in-out infinite alternate; }
+.windows-ambience .card[data-playing] .card__eq i:nth-child(2) { animation-duration: 700ms; animation-delay: -300ms; }
+.windows-ambience .card[data-playing] .card__eq i:nth-child(3) { animation-duration: 1100ms; animation-delay: -500ms; }
+@keyframes wa-level { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+
+/* Device volume, as in the Windows 10 volume flyout. */
+.windows-ambience .volume { flex: 1; display: grid; align-content: center; gap: 8px; padding: 0 16px; }
+.windows-ambience .volume__device { margin: 0; font-size: 15px; line-height: 20px; }
+.windows-ambience .volume__row { display: flex; align-items: center; gap: 12px; height: 32px; }
+.windows-ambience .volume__icon svg { display: block; width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 1.05; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.windows-ambience .slider { position: relative; flex: 1; height: 24px; }
+.windows-ambience .slider::before { content: ''; position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: rgb(255 255 255 / 45%); }
+.windows-ambience .slider__fill { position: absolute; left: 0; top: 11px; height: 2px; background: var(--accent); }
+.windows-ambience .slider__thumb {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 24px;
+  margin-left: -4px;
+  border-radius: 4px;
+  background: var(--accent);
+  transition: background-color 120ms ease;
+}
+.windows-ambience .slider__thumb[data-hover] { background: var(--accent-light); }
+.windows-ambience .volume__value { min-width: 26px; font-size: 18px; line-height: 1; text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .windows-ambience * { transition: none !important; }
+  .windows-ambience .card__eq i { animation: none !important; transform: scaleY(0.7); }
+}

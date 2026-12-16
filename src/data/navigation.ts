@@ -23,7 +23,7 @@ export type SiteNavVersion = {
 
 export type SiteNavItem = SiteNavLink | SiteNavStatus | SiteNavClock | SiteNavVersion;
 
-export const siteVersion = 'v1.3.1';
+export const siteVersion = 'v1.4';
 
 export const siteNav: SiteNavItem[] = [
   { kind: 'link', label: 'Can Aslan', href: '/', icon: 'door' },
@@ -33,6 +33,7 @@ export const siteNav: SiteNavItem[] = [
     ? [{ kind: 'link', label: 'Projects', href: '/work/projects/', indent: true } satisfies SiteNavLink]
     : []),
   { kind: 'link', label: 'Readme', href: '/readme/' },
+  { kind: 'link', label: 'Playground', href: '/playground/' },
   { kind: 'link', label: 'Blog', href: 'https://canaslan.substack.com/', external: true },
   { kind: 'link', label: 'Contact', href: '/contact/' },
   { kind: 'status', label: 'Available for hire' },

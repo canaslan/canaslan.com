@@ -1,0 +1,27 @@
+/* #stayhome: Can's poster on black, the people in the window changing. */
+html { color-scheme: dark; }
+body { margin: 0; }
+/* The preview scales to the frame width, so a scrollbar would narrow the frame,
+   shrink the scene, remove itself and loop: the card would shake. */
+html, body { overflow: hidden; }
+
+.stayhome .ss-stage { overflow: hidden; background: #000; }
+.stayhome .scene { position: absolute; inset: 0; }
+/* The 1136px poster, its black edges trimmed 23px each side. */
+.stayhome .poster { position: absolute; left: -23px; top: 0; width: 1136px; height: 852px; }
+/* The window's 144px square on the poster. */
+.stayhome .window { position: absolute; left: 473px; top: 354px; width: 144px; height: 144px; }
+/* People leave quickly and the next arrive after a beat of empty light. */
+.stayhome .people {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 320ms ease-in;
+}
+.stayhome .people[data-on="true"] { opacity: 1; transition: opacity 520ms ease-out 300ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stayhome .people { transition: none !important; }
+}

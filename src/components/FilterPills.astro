@@ -1,0 +1,90 @@
+---
+// FilterPills: a single-choice filter drawn as NavPills (design system), M size.
+// Native radio buttons, so arrow keys move between options and screen readers announce
+// "1 of 4, selected". Like the nav, there is no pressed state: the selected pill takes
+// the standard (secondary) button's colours. The page decides what each option shows.
+interface Props {
+  name: string;
+  legend: string;
+  options: { value: string; label: string }[];
+  /** The option selected on load; defaults to the first. */
+  value?: string;
+}
+
+const { name, legend, options, value = options[0]?.value } = Astro.props;
+---
+
+<fieldset class="filter-pills">
+  <legend class="filter-pills__legend">{legend}</legend>
+  <div class="filter-pills__list">
+    {options.map((option) => (
+      <label class="filter-pills__pill">
+        <input class="filter-pills__input" type="radio" name={name} value={option.value} checked={option.value === value} />
+        {option.label}
+      </label>
+    ))}
+  </div>
+</fieldset>
+
+<style>
+  .filter-pills { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .filter-pills__legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .filter-pills__list { display: flex; flex-wrap: wrap; gap: var(--spacing-2); }
+
+  /* NavPill M: 40px tall, the nav's padding, type and colours. */
+  .filter-pills__pill {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    padding: var(--spacing-2);
+    border-radius: var(--radius-medium);
+    background: var(--nav-pill-resting);
+    color: var(--text-primary);
+    font-family: var(--font-family-mono);
+    font-size: var(--fluid-ui-l);
+    font-weight: var(--font-weight-ui);
+    line-height: 1.5;
+    letter-spacing: var(--letter-spacing-mono-regular);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 120ms ease;
+  }
+  .filter-pills__pill:hover { background: var(--nav-pill-hovered); }
+
+  /* Selected: the standard button's colours, with its 1px border drawn inside. */
+  .filter-pills__pill:has(:checked) {
+    background: var(--nav-pill-selected);
+    color: var(--nav-pill-selected-foreground);
+    box-shadow: inset 0 0 0 var(--border-width-1) var(--nav-pill-selected-border);
+  }
+  .filter-pills__pill:has(:checked):hover {
+    background: var(--button-standard-background-hover);
+    box-shadow: inset 0 0 0 var(--border-width-1) var(--button-standard-border-hover);
+  }
+  .filter-pills__pill:has(:focus-visible) {
+    outline: var(--border-width-2) solid var(--border-focus);
+    outline-offset: var(--border-width-2);
+  }
+
+  /* The radio stays in the page for keyboards and screen readers; the pill is its face. */
+  .filter-pills__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .filter-pills__pill { transition: none; }
+  }
+</style>
