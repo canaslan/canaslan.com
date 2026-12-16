@@ -1,0 +1,27 @@
+/* Solar System Gradients: the planets orbiting on black, as on the cover. */
+html { color-scheme: dark; }
+body { margin: 0; }
+/* The preview scales to the frame width, so a scrollbar would narrow the frame,
+   shrink the scene, remove itself and loop: the card would shake. */
+html, body { overflow: hidden; }
+
+.solar .ss-stage { overflow: hidden; background: #000; }
+.solar .scene { position: absolute; inset: 0; }
+/* Everything is centred on the Sun. */
+.solar .sun, .solar .path, .solar .orbit { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+.solar .path { border: 1px solid rgb(255 255 255 / 11%); border-radius: 50%; box-sizing: border-box; }
+.solar .path[data-dwarf] { border-style: dashed; border-color: rgb(255 255 255 / 8%); }
+
+/* Each orbit turns anticlockwise once per period, carrying its planet out at
+   the orbit's radius; the planet turns back the other way, so its gradient's
+   bands stay level, as drawn. */
+.solar .orbit { width: 0; height: 0; animation: solar-orbit linear infinite; }
+.solar .arm { position: absolute; left: 0; top: 0; translate: var(--r) 0; }
+.solar .planet { display: block; translate: -50% -50%; animation: solar-level linear infinite; }
+@keyframes solar-orbit { from { rotate: 0deg; } to { rotate: -360deg; } }
+@keyframes solar-level { from { rotate: 0deg; } to { rotate: 360deg; } }
+
+/* Reduced motion: the planets hold where they are today. */
+@media (prefers-reduced-motion: reduce) {
+  .solar .orbit, .solar .planet { animation-play-state: paused; }
+}

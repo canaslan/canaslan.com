@@ -1,0 +1,36 @@
+/* Acem Takeaway Tea Cup: Can's render on white, the lid floating. */
+html { color-scheme: light; }
+body { margin: 0; }
+/* The preview scales to the frame width, so a scrollbar would narrow the frame,
+   shrink the scene, remove itself and loop: the card would shake. */
+html, body { overflow: hidden; }
+
+.acem .ss-stage { overflow: hidden; background: #fff; }
+.acem .scene { position: absolute; inset: 0; }
+.acem .set { position: absolute; inset: 0; width: 1152px; height: 900px; }
+
+/* The lid's box in the frame. It is a cutout on white, multiplied onto the
+   white, so only the lid shows. */
+.acem .lid {
+  position: absolute;
+  left: 559px;
+  top: 36px;
+  width: 270px;
+  height: 272px;
+  mix-blend-mode: multiply;
+  /* Back up, slowly, the way it came. */
+  transition: transform 2200ms cubic-bezier(0.45, 0, 0.25, 1);
+}
+/* Lowered: 96px nearer the cup, hovering about 20px clear of the rim, turned a little towards it. */
+.acem .lid[data-lowered="true"] {
+  transform: translateY(96px) rotate(6deg);
+  transition: transform 2400ms cubic-bezier(0.45, 0, 0.25, 1);
+}
+/* Always floating: a slow bob of a few pixels. */
+.acem .lid__img { display: block; width: 100%; height: 100%; animation: acem-bob 3200ms ease-in-out infinite alternate; }
+@keyframes acem-bob { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .acem .lid { transition: none !important; }
+  .acem .lid__img { animation: none; }
+}

@@ -1,0 +1,42 @@
+/* MacBook campaign: the poster on white, its parts arriving one by one. */
+html { color-scheme: light; }
+body { margin: 0; }
+/* The preview scales to the frame width, so a scrollbar would narrow the frame,
+   shrink the scene, remove itself and loop: the card would shake. */
+html, body { overflow: hidden; }
+
+.macbook .ss-stage { overflow: hidden; background: #fff; }
+.macbook .scene { position: absolute; inset: 0; }
+/* The poster's ink runs from 170px (headline) to 821px (logo), so it sits low on
+   its own page; moved up 72px, the artwork is centred in the card, 98px of white
+   above and below. The poster's white matches the stage, so nothing is lost. */
+.macbook .poster { position: absolute; left: 243px; top: -72px; width: 600px; height: 848px; }
+/* Each layer is a strip of the poster on white; multiplied onto the white,
+   only its ink shows, so strips can pass over each other. */
+.macbook .layer {
+  position: absolute;
+  left: 0;
+  width: 600px;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  /* All leave together, softly. */
+  transition: opacity 600ms ease, transform 600ms ease, filter 600ms ease;
+}
+.macbook .layer[data-on="true"] { opacity: 1; transform: none; filter: none; }
+
+/* The headline comes into focus as it rises a little. */
+.macbook .layer--line1, .macbook .layer--line2 { transform: translateY(18px); filter: blur(10px); }
+.macbook .layer--line1[data-on="true"], .macbook .layer--line2[data-on="true"] {
+  transition: opacity 900ms cubic-bezier(0.25, 0.1, 0.25, 1), transform 1200ms cubic-bezier(0.16, 1, 0.3, 1), filter 1000ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+/* The MacBook rises from a little lower and a little smaller, and settles. */
+.macbook .layer--macbook { transform: translateY(56px) scale(0.94); transform-origin: 50% 100%; }
+.macbook .layer--macbook[data-on="true"] {
+  transition: opacity 1000ms cubic-bezier(0.25, 0.1, 0.25, 1), transform 1600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* The logo simply fades up. */
+.macbook .layer--logo[data-on="true"] { transition: opacity 1200ms ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .macbook .layer { transition: none !important; }
+}
