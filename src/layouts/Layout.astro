@@ -86,15 +86,43 @@ const structuredData = {
     <title>{title}</title>
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     {umamiWebsiteId && umamiScriptUrl ? (
-      <script
-        defer
-        src={umamiScriptUrl}
-        data-website-id={umamiWebsiteId}
-        data-domains="canaslan.com"
-        data-exclude-search="true"
-        data-exclude-hash="true"
-        data-do-not-track="true"
-      />
+      <>
+        {/*
+          Runs on every Umami request before it is sent. Keeps only utm_* campaign tags in the
+          page URL (so Umami's UTM report works) and drops every other search parameter; the
+          referrer loses its search entirely. Fragments are dropped by data-exclude-hash.
+        */}
+        <script is:inline>
+          window.umamiBeforeSend = function (type, payload) {
+            try {
+              if (payload && payload.url) {
+                var url = new URL(payload.url, location.href);
+                var kept = new URLSearchParams();
+                url.searchParams.forEach(function (value, key) {
+                  if (/^utm_(source|medium|campaign|term|content)$/.test(key)) kept.append(key, value);
+                });
+                url.search = kept.toString();
+                payload.url = url.toString();
+              }
+              if (payload && payload.referrer) {
+                payload.referrer = payload.referrer.split('?')[0];
+              }
+            } catch (error) {
+              return false;
+            }
+            return payload;
+          };
+        </script>
+        <script
+          defer
+          src={umamiScriptUrl}
+          data-website-id={umamiWebsiteId}
+          data-domains="canaslan.com"
+          data-before-send="umamiBeforeSend"
+          data-exclude-hash="true"
+          data-do-not-track="true"
+        />
+      </>
     ) : null}
     <script is:inline>
       (function () {

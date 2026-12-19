@@ -52,6 +52,9 @@ const hash = Astro.url.hash;
           isNavActive(pathname, item.href, hash, { resolveEmptyHashParents: false });
 
         const opensInNewTab = Boolean(item.external && !item.href.startsWith('mailto:'));
+        // Analytics: which nav link was used and from which menu. Umami records the page the
+        // click came from, so filtering by URL shows e.g. how home visitors move on.
+        const navDestination = item.href === '/' ? 'home' : item.label.toLowerCase().replace(/\s+/g, '-');
 
         return (
           <li class:list={['site-nav__item', { 'site-nav__item--indent': item.indent }]}>
@@ -59,6 +62,9 @@ const hash = Astro.url.hash;
               href={item.href}
               class:list={['site-nav__pill', 'site-nav__pill--link', { 'is-active': active }]}
               aria-current={active ? 'page' : undefined}
+              data-umami-event="nav-click"
+              data-umami-event-destination={navDestination}
+              data-umami-event-menu={size === 'S' ? 'mobile' : 'desktop'}
               {...(opensInNewTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
               {item.icon === 'door' ? (
