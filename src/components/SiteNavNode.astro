@@ -1,0 +1,160 @@
+---
+// One node of the sidebar tree: the link as a chip, then its children (if any) as a
+// nested list of the same nodes. The connector lines are drawn by CSS on the <li>, so
+// screen readers never meet them. Geometry custom properties come from SiteNav.
+import { isNavActive, type SiteNavLink } from '../data/navigation';
+
+interface Props {
+  item: SiteNavLink;
+  pathname: string;
+  hash: string;
+}
+
+const { item, pathname, hash } = Astro.props;
+const active =
+  !item.external && isNavActive(pathname, item.href, hash, { resolveEmptyHashParents: false });
+const opensInNewTab = Boolean(item.external && !item.href.startsWith('mailto:'));
+---
+
+<li class="site-nav__node">
+  <a
+    href={item.href}
+    class:list={['site-nav__pill', 'site-nav__pill--link', { 'is-active': active }]}
+    aria-current={active ? 'page' : undefined}
+    {...(opensInNewTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+  >
+    {item.icon === 'door' ? (
+      <svg class="site-nav__icon site-nav__icon--door" viewBox="-2 -2 24 24" aria-hidden="true">
+        <path
+          d="M9.167 10.833a.417.417 0 1 0 0-.833.417.417 0 0 0 0 .833ZM5.833 17.5v-1.667L10.833 15V5.729c0-.208-.062-.396-.187-.563a.833.833 0 0 0-.479-.292L5.833 4.167V2.5l4.583.75c.611.111 1.111.396 1.5.854.389.459.584.994.584 1.605v10.667L5.833 17.5ZM2.5 17.5v-1.667h1.667V4.167c0-.472.163-.868.49-1.187.319-.32.712-.48 1.17-.48h8.333c.472 0 .869.16 1.188.48.32.319.48.715.48 1.187v11.666H17.5V17.5H2.5Zm3.333-1.667h8.333V4.167H5.833v11.666Z"
+          fill="currentColor"
+        />
+      </svg>
+    ) : null}
+    {item.label}
+    {item.external ? (
+      <svg class="site-nav__icon site-nav__icon--external" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M4.267 12 3.333 11.067 9.733 4.667H4V3.333h8v8h-1.333V5.6L4.267 12Z" fill="currentColor" />
+      </svg>
+    ) : null}
+    {opensInNewTab && <span class="link__sr"> (opens in a new tab)</span>}
+  </a>
+  {item.children?.length ? (
+    <ul class="site-nav__children">
+      {item.children.map((child) => <Astro.self item={child} pathname={pathname} hash={hash} />)}
+    </ul>
+  ) : null}
+</li>
+
+<style>
+  .site-nav__node {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .site-nav__children {
+    list-style: none;
+    margin: var(--tree-gap) 0 0;
+    padding: 0 0 0 var(--tree-indent);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--tree-gap);
+  }
+
+  /* Trunk and tick, both 1px in the tree line colour. */
+  .site-nav__children > .site-nav__node::before,
+  .site-nav__children > .site-nav__node::after {
+    content: '';
+    position: absolute;
+    left: calc(-1 * var(--tree-tick));
+    background: var(--tree-line);
+    pointer-events: none;
+  }
+
+  /* Trunk: from the gap above this child down through it, to the next sibling. */
+  .site-nav__children > .site-nav__node::before {
+    top: calc(-1 * var(--tree-gap));
+    width: var(--border-width-1);
+    height: calc(100% + var(--tree-gap));
+  }
+
+  /* The last child's trunk stops at its chip's centre: the └ shape. */
+  .site-nav__children > .site-nav__node:last-child::before {
+    height: calc(var(--tree-gap) + var(--chip-height) / 2);
+    height: calc(var(--tree-gap) + round(var(--chip-height) / 2, 1px));
+  }
+
+  /* Tick: from the trunk across to the chip, at its vertical centre. */
+  .site-nav__children > .site-nav__node::after {
+    top: calc(var(--chip-height) / 2);
+    top: round(var(--chip-height) / 2, 1px);
+    width: var(--tree-tick);
+    height: var(--border-width-1);
+  }
+
+  /* NavPill (design system): M 40px by default, S 32px in the mobile menu, L padding from
+     2560px. Text is fluid; icons are in em so they grow with it. No pressed state: pills are
+     toggles. Only links are pills: status and the version link are plain text. */
+  .site-nav__pill {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: var(--chip-pad-y) var(--chip-pad-x);
+    border: 0;
+    border-radius: var(--radius-medium);
+    background: var(--nav-pill-resting);
+    color: var(--text-primary);
+    font-family: var(--font-family-mono);
+    font-size: var(--chip-font);
+    font-weight: var(--font-weight-ui);
+    line-height: 1.5;
+    letter-spacing: var(--chip-letter-spacing);
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background-color 120ms ease;
+  }
+
+  .site-nav__pill--link:hover { background: var(--nav-pill-hovered); }
+
+  /* Selected: the standard button's colours, with its 1px border drawn inside. */
+  .site-nav__pill--link.is-active {
+    background: var(--nav-pill-selected);
+    color: var(--nav-pill-selected-foreground);
+    box-shadow: inset 0 0 0 var(--border-width-1) var(--nav-pill-selected-border);
+  }
+
+  .site-nav__pill--link.is-active:hover {
+    background: var(--button-standard-background-hover);
+    box-shadow: inset 0 0 0 var(--border-width-1) var(--button-standard-border-hover);
+  }
+
+  .site-nav__pill--link:focus-visible {
+    outline: var(--border-width-2) solid var(--border-focus);
+    outline-offset: var(--border-width-2);
+  }
+
+  .site-nav__icon { flex-shrink: 0; display: block; }
+  .site-nav__icon--door { width: var(--door-size); height: var(--door-size); }
+  .site-nav__icon--external { width: 1em; height: 1em; }
+
+  /* Tap target (mobile menu only, where --tap-target-min is set): an invisible 44px area. */
+  .site-nav__pill--link { position: relative; }
+
+  .site-nav__pill--link::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--tap-target-min, 0px));
+    height: max(100%, var(--tap-target-min, 0px));
+    transform: translate(-50%, -50%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-nav__pill { transition: none; }
+  }
+</style>

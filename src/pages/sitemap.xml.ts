@@ -4,7 +4,7 @@ const indexableRoutes = [
   '/',
   '/colophon/',
   '/contact/',
-  '/work/principles/',
+  '/principles/',
   '/work/',
   '/readme/',
   '/playground/',

@@ -1,44 +1,43 @@
 export type SiteNavLink = {
-  kind: 'link';
   label: string;
   href: string;
   icon?: 'door';
   external?: boolean;
-  indent?: boolean;
+  /** A further level of the tree. Rendered as a nested list with the same connectors. */
+  children?: SiteNavLink[];
 };
-
-export type SiteNavStatus = {
-  kind: 'status';
-  label: string;
-};
-
-export type SiteNavClock = {
-  kind: 'clock';
-};
-
-export type SiteNavVersion = {
-  kind: 'version';
-  label: string;
-};
-
-export type SiteNavItem = SiteNavLink | SiteNavStatus | SiteNavClock | SiteNavVersion;
 
 export const siteVersion = 'v1.4';
 
-export const siteNav: SiteNavItem[] = [
-  { kind: 'link', label: 'Can Aslan', href: '/', icon: 'door' },
-  { kind: 'link', label: 'Work', href: '/work/' },
-  { kind: 'link', label: 'Principles', href: '/work/principles/', indent: true },
-  ...(import.meta.env.DEV
-    ? [{ kind: 'link', label: 'Projects', href: '/work/projects/', indent: true } satisfies SiteNavLink]
-    : []),
-  { kind: 'link', label: 'Readme', href: '/readme/' },
-  { kind: 'link', label: 'Playground', href: '/playground/' },
-  { kind: 'link', label: 'Blog', href: 'https://canaslan.substack.com/', external: true },
-  { kind: 'link', label: 'Contact', href: '/contact/' },
-  { kind: 'status', label: 'Available for hire' },
-  { kind: 'clock' },
-];
+export const siteStatus = 'Available for hire';
+
+/** The sidebar tree: one root, "Can Aslan", with the sections as its children. */
+export const siteNav: SiteNavLink = {
+  label: 'Can Aslan',
+  href: '/',
+  icon: 'door',
+  children: [
+    {
+      label: 'Work',
+      href: '/work/',
+      ...(import.meta.env.DEV
+        ? { children: [{ label: 'Projects', href: '/work/projects/' }] }
+        : {}),
+    },
+    { label: 'Principles', href: '/principles/' },
+    { label: 'Readme', href: '/readme/' },
+    { label: 'Playground', href: '/playground/' },
+    { label: 'Blog', href: 'https://canaslan.substack.com/', external: true },
+    { label: 'Contact', href: '/contact/' },
+  ],
+};
+
+function flatten(link: SiteNavLink): SiteNavLink[] {
+  return [link, ...(link.children ?? []).flatMap(flatten)];
+}
+
+/** Every link in the tree, in tree order. */
+export const siteNavLinks: SiteNavLink[] = flatten(siteNav);
 
 export function normalizePath(pathname: string) {
   return pathname.endsWith('/') && pathname.length > 1
@@ -51,8 +50,8 @@ export function normalizeHash(hash: string) {
 }
 
 function pathHasHashLinks(path: string) {
-  return siteNav.some((item) => {
-    if (item.kind !== 'link' || item.external) return false;
+  return siteNavLinks.some((item) => {
+    if (item.external) return false;
     const [itemPath, itemHash = ''] = item.href.split('#');
     return Boolean(itemHash) && normalizePath(itemPath) === path;
   });
@@ -96,8 +95,8 @@ export function isNavActive(
     return true;
   }
 
-  return !pathHasHashLinks(current) || !siteNav.some((item) => {
-    if (item.kind !== 'link' || item.external) return false;
+  return !pathHasHashLinks(current) || !siteNavLinks.some((item) => {
+    if (item.external) return false;
     const [itemPath, itemHashRaw = ''] = item.href.split('#');
     const itemHash = normalizeHash(itemHashRaw);
     return Boolean(itemHash) && normalizePath(itemPath) === current && itemHash === currentHash;
