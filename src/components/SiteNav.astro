@@ -1,5 +1,6 @@
 ---
-import { siteNav, siteVersion, isNavActive } from '../data/navigation';
+import SiteNavNode from './SiteNavNode.astro';
+import { siteNav, siteStatus, siteVersion, isNavActive } from '../data/navigation';
 
 interface Props {
   pathname: string;
@@ -9,101 +10,43 @@ interface Props {
 
 const { pathname, id = 'site-nav', size = 'M' } = Astro.props;
 const hash = Astro.url.hash;
+const colophonActive = isNavActive(pathname, '/colophon');
 ---
 
 <nav class:list={['site-nav', `site-nav--${size}`]} id={id} aria-label="Site">
-  <ul class="site-nav__list">
-    {
-      siteNav.map((item) => {
-        if (item.kind === 'status') {
-          return (
-            <li class="site-nav__item">
-              <span class="site-nav__pill site-nav__pill--meta">
-                <span class="site-nav__status-dot" aria-hidden="true"></span>
-                {item.label}
-              </span>
-            </li>
-          );
-        }
+  <ul class="site-nav__tree">
+    <SiteNavNode item={siteNav} pathname={pathname} hash={hash} />
+  </ul>
 
-        if (item.kind === 'clock') {
-          return (
-            <li class="site-nav__item">
-              <span class="site-nav__pill site-nav__pill--meta">
-                <svg class="site-nav__icon site-nav__icon--clock" viewBox="0 0 16 16" aria-hidden="true">
-                  <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25" />
-                  <path
-                    d="M8 4.5V8l2.25 1.5"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.25"
-                    stroke-linecap="round"
-                  />
-                </svg>
-                <span class="site-nav__clock-location">Cambridge, UK time: </span>
-                <time class="site-nav__clock" datetime="" title="Cambridge, UK" data-nav-clock>--:--:-- UK</time>
-              </span>
-            </li>
-          );
-        }
+  <div class="site-nav__meta">
+    <ul class="site-nav__status">
+      <li class="site-nav__status-line">
+        <span class="site-nav__status-dot" aria-hidden="true"></span>
+        {siteStatus}
+      </li>
+      <li class="site-nav__status-line">
+        <svg class="site-nav__icon site-nav__icon--clock" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25" />
+          <path d="M8 4.5V8l2.25 1.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" />
+        </svg>
+        <span class="site-nav__clock-location">Cambridge, UK time: </span>
+        <time class="site-nav__clock" datetime="" title="Cambridge, UK" data-nav-clock>--:--:-- UK</time>
+      </li>
+    </ul>
 
-        const active =
-          !item.external &&
-          isNavActive(pathname, item.href, hash, { resolveEmptyHashParents: false });
-
-        const opensInNewTab = Boolean(item.external && !item.href.startsWith('mailto:'));
-        // Analytics: which nav link was used and from which menu. Umami records the page the
-        // click came from, so filtering by URL shows e.g. how home visitors move on.
-        const navDestination = item.href === '/' ? 'home' : item.label.toLowerCase().replace(/\s+/g, '-');
-
-        return (
-          <li class:list={['site-nav__item', { 'site-nav__item--indent': item.indent }]}>
-            <a
-              href={item.href}
-              class:list={['site-nav__pill', 'site-nav__pill--link', { 'is-active': active }]}
-              aria-current={active ? 'page' : undefined}
-              data-umami-event="nav-click"
-              data-umami-event-destination={navDestination}
-              data-umami-event-menu={size === 'S' ? 'mobile' : 'desktop'}
-              {...(opensInNewTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            >
-              {item.icon === 'door' ? (
-                <svg class="site-nav__icon site-nav__icon--door" viewBox="-2 -2 24 24" aria-hidden="true">
-                  <path
-                    d="M9.167 10.833a.417.417 0 1 0 0-.833.417.417 0 0 0 0 .833ZM5.833 17.5v-1.667L10.833 15V5.729c0-.208-.062-.396-.187-.563a.833.833 0 0 0-.479-.292L5.833 4.167V2.5l4.583.75c.611.111 1.111.396 1.5.854.389.459.584.994.584 1.605v10.667L5.833 17.5ZM2.5 17.5v-1.667h1.667V4.167c0-.472.163-.868.49-1.187.319-.32.712-.48 1.17-.48h8.333c.472 0 .869.16 1.188.48.32.319.48.715.48 1.187v11.666H17.5V17.5H2.5Zm3.333-1.667h8.333V4.167H5.833v11.666Z"
-                    fill="currentColor"
-                  />
-                </svg>
-              ) : null}
-              {item.label}
-              {item.external ? (
-                <svg class="site-nav__icon site-nav__icon--external" viewBox="0 0 16 16" aria-hidden="true">
-                  <path
-                    d="M4.267 12 3.333 11.067 9.733 4.667H4V3.333h8v8h-1.333V5.6L4.267 12Z"
-                    fill="currentColor"
-                  />
-                </svg>
-              ) : null}
-              {opensInNewTab && <span class="link__sr"> (opens in a new tab)</span>}
-            </a>
-          </li>
-        );
-      })
-    }
-
-    <li class="site-nav__item site-nav__item--footer">
-      <a
-        href="/colophon/"
-        class:list={['site-nav__pill', 'site-nav__pill--link', { 'is-active': isNavActive(pathname, '/colophon') }]}
-        aria-label={`${siteVersion} — Colophon`}
-        aria-current={isNavActive(pathname, '/colophon') ? 'page' : undefined}
-      >{siteVersion}</a>
+    <div class="site-nav__controls">
       <button type="button" class="site-nav__mode-toggle" data-theme-toggle aria-label="Switch to dark mode">
         <span class="site-nav__mode-icon site-nav__mode-icon--day" aria-hidden="true"></span>
         <span class="site-nav__mode-icon site-nav__mode-icon--night" aria-hidden="true"></span>
       </button>
-    </li>
-  </ul>
+      <a
+        href="/colophon/"
+        class="site-nav__version"
+        aria-label={`${siteVersion} — Colophon`}
+        aria-current={colophonActive ? 'page' : undefined}
+      >{siteVersion}</a>
+    </div>
+  </div>
 </nav>
 
 <script is:inline>
@@ -162,123 +105,121 @@ const hash = Astro.url.hash;
     clip-path: inset(50%);
     white-space: nowrap;
   }
+
+  /*
+   * Tree geometry, shared with SiteNavNode. The chip height decides where each connector
+   * meets its chip, so the lines stay centred as the fluid text grows. Indent and tick
+   * are spacing tokens: children sit 24px in and the tick is half that, so the trunk
+   * runs 12px in from the parent chip's left edge.
+   */
   .site-nav {
+    --tree-gap: var(--spacing-2);
+    --tree-indent: var(--spacing-4);
+    --tree-tick: calc(var(--tree-indent) / 2);
+    --tree-line: var(--border-default);
+    --chip-pad-y: var(--spacing-2);
+    --chip-pad-x: var(--spacing-2);
+    --chip-font: var(--fluid-ui-l);
+    --chip-letter-spacing: var(--letter-spacing-mono-regular);
+    --chip-height: calc(1.5em + 2 * var(--chip-pad-y));
+    --door-size: 1.25em;
+    --icon-box: 1.5em;
+    --meta-font: var(--fluid-ui-m);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     padding: var(--spacing-3);
   }
 
-  .site-nav__list {
+  /* The chip font size is set on the list too, so the connectors' em maths matches the chips. */
+  .site-nav__tree {
     list-style: none;
     margin: 0;
     padding: 0;
+    font-size: var(--chip-font);
+  }
+
+  /* Below the tree, behind a hairline: status, then controls. */
+  .site-nav__meta {
+    align-self: stretch;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: var(--spacing-2);
-  }
-
-  .site-nav__item {
-    display: flex;
-    align-items: flex-start;
-    width: fit-content;
-  }
-
-  .site-nav__item--indent {
-    padding-left: var(--spacing-3);
-  }
-
-  .site-nav__item--footer {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: var(--spacing-2);
-  }
-
-  /* NavPill (design system): M 40px by default, S 32px in the mobile menu, L padding from 2560px.
-     Text is fluid; icons are in em so they grow with it. No pressed state: pills are toggles. */
-  .site-nav__pill {
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--spacing-2);
-    padding: var(--spacing-2);
-    border: 0;
-    border-radius: var(--radius-medium);
-    background: var(--nav-pill-resting);
-    color: var(--text-primary);
+    gap: var(--spacing-3);
+    margin-top: var(--spacing-3);
+    padding-top: var(--spacing-3);
+    border-top: var(--border-width-1) solid var(--border-subtle);
     font-family: var(--font-family-mono);
-    font-size: var(--fluid-ui-l);
+    font-size: var(--meta-font);
     font-weight: var(--font-weight-ui);
     line-height: 1.5;
-    letter-spacing: var(--letter-spacing-mono-regular);
+    letter-spacing: var(--chip-letter-spacing);
+  }
+
+  /* Status: plain muted text, lined up with the chips' text inset. Not interactive. */
+  .site-nav__status {
+    list-style: none;
+    margin: 0;
+    padding: 0 var(--chip-pad-x);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    color: var(--text-tertiary);
+  }
+
+  .site-nav__status-line {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
     white-space: nowrap;
-    text-decoration: none;
-    transition: background-color 120ms ease;
   }
 
-  .site-nav__pill--link:hover { background: var(--nav-pill-hovered); }
-
-  /* Selected: the standard button's colours, with its 1px border drawn inside. */
-  .site-nav__pill--link.is-active {
-    background: var(--nav-pill-selected);
-    color: var(--nav-pill-selected-foreground);
-    box-shadow: inset 0 0 0 var(--border-width-1) var(--nav-pill-selected-border);
-  }
-
-  .site-nav__pill--link.is-active:hover {
-    background: var(--button-standard-background-hover);
-    box-shadow: inset 0 0 0 var(--border-width-1) var(--button-standard-border-hover);
-  }
-
-  .site-nav__pill--link:focus-visible,
-  .site-nav__mode-toggle:focus-visible {
-    outline: var(--border-width-2) solid var(--border-focus);
-    outline-offset: var(--border-width-2);
-  }
-
-  .site-nav__pill--meta { cursor: default; }
-
-  .site-nav__icon { flex-shrink: 0; display: block; }
-  .site-nav__icon--door { width: 1.25em; height: 1.25em; }
-  .site-nav__icon--external,
-  .site-nav__icon--clock { width: 1em; height: 1em; }
+  .site-nav__icon--clock { flex-shrink: 0; display: block; width: 1em; height: 1em; }
 
   .site-nav__status-dot {
     flex-shrink: 0;
     width: var(--icon-size-status-dot);
     height: var(--icon-size-status-dot);
+    /* Centre the dot in the same 1em column as the clock icon below it. */
+    margin-inline: calc((1em - var(--icon-size-status-dot)) / 2);
     border-radius: var(--radius-full);
     background: var(--icon-positive-tertiary);
   }
 
   .site-nav__clock { font-variant-numeric: tabular-nums; }
 
-  /* ModeToggle: square, always as tall as the pill beside it. */
+  .site-nav__controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+  }
+
+  /* ModeToggle: a ghost icon button, square and as tall as a chip. */
   .site-nav__mode-toggle {
+    position: relative;
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    font-size: var(--fluid-ui-l);
-    width: calc(1.5em + 2 * var(--spacing-2));
-    height: calc(1.5em + 2 * var(--spacing-2));
-    padding: var(--spacing-2);
+    font-size: var(--chip-font);
+    width: calc(var(--icon-box) + 2 * var(--spacing-2));
+    height: calc(var(--icon-box) + 2 * var(--spacing-2));
+    padding: 0;
     border: 0;
     border-radius: var(--radius-medium);
-    background: var(--nav-pill-resting);
+    background: transparent;
+    box-shadow: inset 0 0 0 var(--border-width-1) var(--border-default);
     color: var(--text-primary);
     cursor: pointer;
     transition: background-color 150ms ease;
   }
 
-  .site-nav__mode-toggle:hover { background: var(--nav-pill-hovered); }
+  .site-nav__mode-toggle:hover { background: var(--surface-hovered); }
 
   .site-nav__mode-icon {
     display: block;
-    width: 1.5em;
-    height: 1.5em;
+    width: var(--icon-box);
+    height: var(--icon-box);
     background: currentColor;
     mask: url("/icons/theme-light.svg") center / contain no-repeat;
   }
@@ -291,41 +232,49 @@ const hash = Astro.url.hash;
   :global([data-theme='dark']) .site-nav__mode-icon--day { display: none; }
   :global([data-theme='dark']) .site-nav__mode-icon--night { display: block; }
 
-  /* S: the mobile menu. 32px tall. */
-  .site-nav--S .site-nav__pill {
-    padding: calc(var(--spacing-2) - 1px) var(--spacing-2);
-    font-size: var(--fluid-ui-s);
-    letter-spacing: var(--letter-spacing-mono-small);
+  /* Version: a plain text link to the colophon, muted and underlined. */
+  .site-nav__version {
+    position: relative;
+    padding: var(--spacing-1);
+    border-radius: var(--radius-xsmall);
+    color: var(--text-tertiary);
+    text-decoration-line: underline;
+    text-decoration-thickness: from-font;
+    /* No underline-offset token yet; 3px clears the mono descenders. */
+    text-underline-offset: 3px;
+    transition: color 120ms ease;
   }
-  .site-nav--S .site-nav__icon--door { width: 1.3333em; height: 1.3333em; }
-  .site-nav--S .site-nav__mode-toggle {
-    font-size: var(--fluid-ui-s);
-    width: calc(1.3333em + 2 * var(--spacing-2));
-    height: calc(1.3333em + 2 * var(--spacing-2));
+
+  .site-nav__version:visited { color: var(--text-tertiary); }
+
+  .site-nav__version:hover,
+  .site-nav__version[aria-current='page'] { color: var(--text-primary); }
+
+  .site-nav__mode-toggle:focus-visible,
+  .site-nav__version:focus-visible {
+    outline: var(--border-width-2) solid var(--border-focus);
+    outline-offset: var(--border-width-2);
   }
-  .site-nav--S .site-nav__mode-icon { width: 1.3333em; height: 1.3333em; }
 
   /*
-   * S tap targets: the pills stay 32px to look at, but each one answers taps across at
-   * least 44 by 44px (Apple's minimum and WCAG 2.5.5), centred on the pill. Tap areas
-   * must not overlap, so rows are 12px apart: 32px + 12px = 44px from one row to the next.
+   * S: the mobile menu. Chips stay 32px to look at, but every link and the toggle answers
+   * taps across at least 44 by 44px (Apple's minimum and WCAG 2.5.5), centred on it. Rows
+   * are 12px apart, so 32px + 12px = 44px and tap areas never overlap.
    * 44px is a candidate for a brand layout token.
    */
   .site-nav--S {
+    --chip-pad-y: calc(var(--spacing-2) - 1px);
+    --chip-font: var(--fluid-ui-s);
+    --chip-letter-spacing: var(--letter-spacing-mono-small);
+    --door-size: 1.3333em;
+    --icon-box: 1.3333em;
+    --meta-font: var(--fluid-ui-s);
+    --tree-gap: calc(var(--spacing-2) + var(--spacing-1));
     --tap-target-min: 44px;
   }
 
-  .site-nav--S .site-nav__list {
-    gap: calc(var(--spacing-2) + var(--spacing-1));
-  }
-
-  .site-nav--S .site-nav__pill--link,
-  .site-nav--S .site-nav__mode-toggle {
-    position: relative;
-  }
-
-  .site-nav--S .site-nav__pill--link::after,
-  .site-nav--S .site-nav__mode-toggle::after {
+  .site-nav--S .site-nav__mode-toggle::after,
+  .site-nav--S .site-nav__version::after {
     content: '';
     position: absolute;
     top: 50%;
@@ -336,17 +285,20 @@ const hash = Astro.url.hash;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .site-nav__pill,
-    .site-nav__mode-toggle { transition: none; }
+    .site-nav__mode-toggle,
+    .site-nav__version { transition: none; }
   }
 
   /* L padding at viewport-xl (2560px) and wider; the text already grows fluidly. */
   @media (min-width: 2560px) {
-    .site-nav--M .site-nav__pill { padding: calc(var(--spacing-2) * 1.5) var(--spacing-3); }
+    .site-nav--M {
+      --chip-pad-y: calc(var(--spacing-2) * 1.5);
+      --chip-pad-x: var(--spacing-3);
+    }
+
     .site-nav--M .site-nav__mode-toggle {
-      width: calc(1.5em + 3 * var(--spacing-2));
-      height: calc(1.5em + 3 * var(--spacing-2));
-      padding: calc(var(--spacing-2) * 1.5);
+      width: calc(var(--icon-box) + 3 * var(--spacing-2));
+      height: calc(var(--icon-box) + 3 * var(--spacing-2));
     }
   }
 </style>
