@@ -5,6 +5,7 @@ import '../styles/layout.css';
 import '../styles/links.css';
 import Sidebar from '../components/Sidebar.astro';
 import MobileNav from '../components/MobileNav.astro';
+import FlowSkyline from '../components/FlowSkyline.astro';
 
 interface Props {
   title: string;
@@ -158,6 +159,9 @@ const structuredData = {
     </div>
 
     <MobileNav pathname={pathname} />
+
+    {/* Last in the page, so the quiet version sits at the end of the document. */}
+    <FlowSkyline quiet={!centered} />
 
     <script>
       document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
