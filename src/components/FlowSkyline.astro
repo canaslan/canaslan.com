@@ -1,0 +1,66 @@
+---
+/**
+ * Decision path skyline: columns of small flowchart shapes along the bottom of the page,
+ * drawn on one decorative canvas. Grey outlines are untested options; one path at a time
+ * lights up in orange, its diamonds (decisions) fill, and it resolves into a filled
+ * terminator (the outcome). Behaviour lives in src/scripts/skyline.ts; see the handoff
+ * (decision-path-skyline-handoff.md, Can, December 2026) for the rules.
+ *
+ * Home uses the full skyline, fixed to the bottom of the window. Every other page uses
+ * the quiet, low version at the very end of the page.
+ */
+interface Props {
+  quiet?: boolean;
+}
+
+const { quiet = false } = Astro.props;
+---
+
+<canvas class="flow-skyline" data-flow-skyline data-quiet={quiet ? '' : undefined} aria-hidden="true"></canvas>
+
+<style>
+  /* Behind all page content (negative z-index), never catching the pointer. */
+  .flow-skyline {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    height: 58svh;
+    pointer-events: none;
+  }
+
+  /*
+   * Quiet version: a footer. Part of the page, not the window: it is the last thing in
+   * the document and pulls itself up over the page's end, so it shows once the visitor
+   * reaches the bottom. Sized in rows rather than as a slice of the window: seven cells
+   * tall (2–6 shapes at rest, plus room to grow on hover), with the cell size the
+   * script uses, clamp(20px, width / 30, 40px).
+   */
+  .flow-skyline[data-quiet] {
+    position: relative;
+    height: calc(7 * clamp(20px, 100vw / 30, 40px));
+    margin-top: calc(-7 * clamp(20px, 100vw / 30, 40px));
+  }
+
+  /*
+   * Room for it: every page but home ends with empty space as tall as the footer, on top
+   * of the page's own bottom spacing, so the skyline sits below the content, not under it.
+   */
+  :global(.app-shell:not(.app-shell--home) .content-area) {
+    padding-bottom: calc(7 * clamp(20px, 100vw / 30, 40px));
+  }
+
+  /* The mobile shell (64em). */
+  @media (width < 64em) {
+    .flow-skyline:not([data-quiet]) { height: 46svh; }
+  }
+</style>
+
+<script>
+  import { initSkyline } from '../scripts/skyline';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-flow-skyline]');
+  if (canvas) initSkyline(canvas);
+</script>
