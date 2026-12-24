@@ -1,5 +1,5 @@
 import layout from '../tokens/brand/layout.tokens.json';
-import { isNavActive } from '../data/navigation';
+import { isNavActive, navAriaCurrent } from '../data/navigation';
 import { initThemeToggle } from './theme';
 
 // Must match the CSS mobile shell, or the overlay could be hidden by CSS while the
@@ -24,7 +24,7 @@ function syncNavActiveStates(pathname = window.location.pathname, hash = window.
     link.classList.toggle('is-active', active);
 
     if (active) {
-      link.setAttribute('aria-current', 'page');
+      link.setAttribute('aria-current', navAriaCurrent(pathname, href));
     } else {
       link.removeAttribute('aria-current');
     }
@@ -97,7 +97,7 @@ function setMenuOpen(open: boolean) {
     // The mobile toggle is hidden after switching to the desktop layout.
     const destination = isMobileViewport()
       ? toggle
-      : document.querySelector<HTMLElement>('.sidebar a[aria-current="page"], .sidebar a[href]');
+      : document.querySelector<HTMLElement>('.sidebar a[aria-current], .sidebar a[href]');
     destination?.focus();
   }
 }

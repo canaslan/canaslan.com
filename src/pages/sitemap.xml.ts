@@ -1,3 +1,5 @@
+import { products, productHref } from '../data/work';
+
 export const prerender = true;
 
 const indexableRoutes = [
@@ -6,6 +8,7 @@ const indexableRoutes = [
   '/contact/',
   '/principles/',
   '/work/',
+  ...products.map(({ slug }) => productHref(slug)),
   '/readme/',
   '/playground/',
   '/research/',

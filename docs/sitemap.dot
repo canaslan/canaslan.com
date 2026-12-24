@@ -11,6 +11,10 @@ digraph CanAslanSitemap {
 
   home [label="Can Aslan / Home\n/", URL="https://canaslan.com/"];
   work [label="Work\n/work", URL="https://canaslan.com/work/"];
+  insight [label="Cambridge Insight\n/work/cambridge-insight", URL="https://canaslan.com/work/cambridge-insight/"];
+  ocr [label="OCR insight platform\n/work/ocr-insight-platform", URL="https://canaslan.com/work/ocr-insight-platform/"];
+  compensation [label="Compensation review\n/work/compensation-review", URL="https://canaslan.com/work/compensation-review/"];
+  scheduling [label="Workforce scheduling\n/work/workforce-scheduling", URL="https://canaslan.com/work/workforce-scheduling/"];
   principles [label="Principles\n/principles", URL="https://canaslan.com/principles/"];
   readme [label="Readme\n/readme", URL="https://canaslan.com/readme/"];
   blog [label="Blog [external]\ncanaslan.substack.com", style="rounded,dashed", URL="https://canaslan.substack.com/"];
@@ -22,6 +26,10 @@ digraph CanAslanSitemap {
   research [label="Research\n/research", URL="https://canaslan.com/research/"];
 
   home -> work;
+  work -> insight;
+  work -> ocr;
+  work -> compensation;
+  work -> scheduling;
   home -> readme;
   home -> blog;
   home -> contact;

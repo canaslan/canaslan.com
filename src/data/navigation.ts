@@ -7,7 +7,7 @@ export type SiteNavLink = {
   children?: SiteNavLink[];
 };
 
-export const siteVersion = 'v1.5';
+export const siteVersion = 'v1.6';
 
 export const siteStatus = 'Available for hire';
 
@@ -49,6 +49,11 @@ export function normalizeHash(hash: string) {
   return hash.startsWith('#') ? hash.slice(1) : hash;
 }
 
+/** "page" when the link is the page itself, "true" when it is the section the page sits in. */
+export function navAriaCurrent(pathname: string, href: string) {
+  return normalizePath(pathname) === normalizePath(href.split('#')[0]) ? 'page' : 'true';
+}
+
 function pathHasHashLinks(path: string) {
   return siteNavLinks.some((item) => {
     if (item.external) return false;
@@ -71,6 +76,10 @@ export function isNavActive(
   const targetHash = normalizeHash(targetHashRaw);
 
   if (target === '/services' && current.startsWith('/services/')) return true;
+  // A product page (/work/<product>) keeps Work selected, unless the page has its own link.
+  if (target === '/work' && current.startsWith('/work/')) {
+    return !siteNavLinks.some((item) => normalizePath(item.href) === current);
+  }
 
   if (target === '/') {
     return current === '/' && !currentHash;

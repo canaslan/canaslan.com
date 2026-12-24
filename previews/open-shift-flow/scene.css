@@ -1,0 +1,52 @@
+/* Colours, radii and type come from the website's tokens (src/styles/tokens.css,
+   inlined by export.mjs), so the diagram follows the site's light and dark mode
+   (export.mjs copies the page's data-theme into the preview). */
+html { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+body { margin: 0; }
+/* The preview scales to the frame width, so a scrollbar would narrow the frame,
+   shrink the scene, remove itself and loop: the card would shake. */
+html, body { overflow: hidden; }
+
+.open-shift-flow .ss-stage {
+  --inset: 16px;
+  overflow: hidden;
+  background: var(--surface-subtle);
+}
+.open-shift-flow .ss-stage[data-layout="compact"] { --inset: 12px; }
+
+/* The whole diagram, fitted and centred with an even margin. */
+.open-shift-flow .frame { position: absolute; inset: var(--inset); }
+.open-shift-flow .frame svg { display: block; width: 100%; height: 100%; }
+
+/* Pele, themed with the brand tokens. As in Can's original, grey boxes are where the
+   shift belongs, light orange ones are actions and stronger orange ones are results. */
+.open-shift-flow .pele {
+  --pele-font: var(--font-family-sans);
+  --pele-fg: var(--text-primary);
+  --pele-bg: var(--surface-default);
+  --pele-line: var(--icon-accent);
+  --pele-surface: var(--button-standard-background-resting);
+  --pele-border: var(--button-standard-border-resting);
+  --pele-radius: 6px;
+}
+.open-shift-flow :is([data-id="Branch"], [data-id="DepA"], [data-id="DepB"]) { --pele-surface: var(--surface-hovered); --pele-border: var(--border-strong); }
+.open-shift-flow :is([data-id="Assignee"], [data-id="Away"]) { --pele-surface: color-mix(in srgb, var(--surface-accent) 26%, var(--surface-default)); }
+.open-shift-flow :is([data-id="NoteA"], [data-id="NoteB"]) { --pele-surface: var(--surface-default); --pele-border: var(--border-default); }
+.open-shift-flow .pele-node { --_s: var(--pele-surface); --_b: var(--pele-border); }
+.open-shift-flow .pele-label { font: 600 22px var(--font-family-sans); letter-spacing: -0.01em; }
+.open-shift-flow :is([data-id="NoteA"], [data-id="NoteB"]) .pele-label,
+.open-shift-flow .pele-edge-label { font: 400 17px var(--font-family-mono); letter-spacing: 0; fill: var(--text-secondary); }
+
+/* Dashed arrows whose dashes flow towards the arrowhead; dots for what is only seen. */
+.open-shift-flow .pele-edges path {
+  stroke-width: 3;
+  stroke-dasharray: 10 7;
+  animation: open-shift-flow 900ms linear infinite;
+}
+.open-shift-flow .pele-edges [data-id="L_Create_DepB_0"] path { stroke-dasharray: 2 6.5; }
+@keyframes open-shift-flow { from { stroke-dashoffset: 17; } to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .open-shift-flow .pele-edges path { animation: none; }
+}
