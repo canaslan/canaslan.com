@@ -2,7 +2,7 @@
 // One node of the sidebar tree: the link as a chip, then its children (if any) as a
 // nested list of the same nodes. The connector lines are drawn by CSS on the <li>, so
 // screen readers never meet them. Geometry custom properties come from SiteNav.
-import { isNavActive, type SiteNavLink } from '../data/navigation';
+import { isNavActive, navAriaCurrent, type SiteNavLink } from '../data/navigation';
 
 interface Props {
   item: SiteNavLink;
@@ -20,7 +20,7 @@ const opensInNewTab = Boolean(item.external && !item.href.startsWith('mailto:'))
   <a
     href={item.href}
     class:list={['site-nav__pill', 'site-nav__pill--link', { 'is-active': active }]}
-    aria-current={active ? 'page' : undefined}
+    aria-current={active ? navAriaCurrent(pathname, item.href) : undefined}
     {...(opensInNewTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
   >
     {item.icon === 'door' ? (

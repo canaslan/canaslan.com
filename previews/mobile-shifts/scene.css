@@ -1,0 +1,39 @@
+/* Light only, like the other app previews. The phone and screens are cut from Can's
+   design references by screens.mjs. */
+html { color-scheme: light; }
+body { margin: 0; }
+/* A scrollbar would narrow the frame and make the card shake (see open-shift). */
+html, body { overflow: hidden; }
+
+/* The same ground as the other app previews; phone size and positions match the still
+   phones card on the page. */
+.mobile-shifts .ss-stage { overflow: hidden; background: #eeedeb; }
+.mobile-shifts .scene { position: absolute; inset: 0; --u: calc(150px / 598); /* one reference pixel */ }
+
+.mobile-shifts .phone {
+  position: absolute;
+  top: 38px;
+  width: calc(598 * var(--u));
+  height: calc(1220 * var(--u));
+  background: url('./phone.webp') 0 0 / 100% 100% no-repeat;
+}
+.mobile-shifts .phone--details { left: 71px; }
+.mobile-shifts .phone--store { left: 247px; }
+
+.mobile-shifts .screen {
+  position: absolute;
+  left: calc(31 * var(--u));
+  top: calc(136 * var(--u));
+  width: calc(533 * var(--u));
+  height: calc(947 * var(--u));
+  overflow: hidden;
+  background: white;
+}
+.mobile-shifts .header, .mobile-shifts .content { position: absolute; left: 0; width: 100%; background: 0 0 / 100% 100% no-repeat; }
+.mobile-shifts .header { top: 0; }
+.mobile-shifts .content { will-change: transform; }
+
+.mobile-shifts .phone--details .header { aspect-ratio: 511 / 102; background-image: url('./details-header.webp'); }
+.mobile-shifts .phone--details .content { top: calc(102 * 533 / 511 * var(--u)); aspect-ratio: 511 / 1296; background-image: url('./details-content.webp'); }
+.mobile-shifts .phone--store .header { aspect-ratio: 532 / 181; background-image: url('./store-header.webp'); }
+.mobile-shifts .phone--store .content { top: calc(181 * 533 / 532 * var(--u)); aspect-ratio: 532 / 970; background-image: url('./store-content.webp'); }

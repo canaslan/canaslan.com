@@ -1,0 +1,134 @@
+/* Light only, like the other app previews. */
+html { color-scheme: light; }
+body { margin: 0; }
+/* A scrollbar would narrow the frame and make the card shake (see open-shift). */
+html, body { overflow: hidden; }
+
+.desktop-mobile .ss-stage { overflow: hidden; background: #eeedeb; }
+/* The cursor and its click ring, in proportion to the small computer screen. */
+.desktop-mobile .ss-cursor { --ss-cursor-size: 0.5; }
+.desktop-mobile .ss-ripple { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
+/* Everything inside is placed in the mockup's own pixels (1183 × 728). */
+.desktop-mobile .scene {
+  position: absolute; left: 0; top: 0; width: 1183px; height: 728px;
+  transform: scale(calc(468 / 1183)); transform-origin: 0 0;
+  background: url('./devices.webp') 0 0 / 100% 100% no-repeat;
+}
+
+/* The browser window, over the mockup's own. */
+.desktop-mobile .window { position: absolute; left: 420px; top: 86.5px; width: 568.5px; height: 315.5px; overflow: hidden; border-radius: 4px; background: #f0f2f7; }
+.desktop-mobile .app {
+  position: absolute; left: 0; top: 0; width: 1703px; height: 946px; transform: scale(0.33382); transform-origin: 0 0;
+  font: 500 17px/1.2 "Inter", system-ui, sans-serif; color: #55617a; white-space: nowrap; -webkit-font-smoothing: antialiased;
+}
+.desktop-mobile .app * { box-sizing: border-box; }
+.desktop-mobile .app svg { flex: none; width: 21px; height: 21px; stroke-width: 2; }
+.desktop-mobile .app > * { position: absolute; }
+
+.desktop-mobile .tabs { inset: 0 0 auto; height: 48px; background: #dfe1e5; }
+.desktop-mobile .tabs i { position: absolute; top: 18px; width: 14px; height: 14px; border-radius: 50%; background: #ee6a5f; left: 24px; }
+.desktop-mobile .tabs i:nth-child(2) { left: 48px; background: #f5bd4f; }
+.desktop-mobile .tabs i:nth-child(3) { left: 72px; background: #61c454; }
+.desktop-mobile .tab { position: absolute; left: 101px; top: 9px; width: 284px; height: 39px; padding: 0 14px 0 12px; display: flex; align-items: center; justify-content: space-between; border-radius: 9px 9px 0 0; background: white; color: #333; font-size: 15px; }
+.desktop-mobile .tab b { font-weight: 400; font-size: 20px; }
+.desktop-mobile .plus { position: absolute; left: 410px; top: 12px; font-size: 24px; color: #444; }
+.desktop-mobile .address { left: 0; right: 0; top: 48px; height: 44px; display: flex; align-items: center; gap: 16px; padding: 0 16px; background: white; border-bottom: 1px solid #e3e5ea; color: #555; }
+.desktop-mobile .url { flex: 1; height: 32px; margin-left: 24px; padding: 0 20px; display: flex; align-items: center; border-radius: 16px; background: #f1f3f4; color: #333; font-size: 15px; }
+
+.desktop-mobile .side { left: 0; top: 92px; width: 236px; bottom: 0; background: #f0f2f7; }
+.desktop-mobile .logo { position: absolute; left: 40px; top: 28px; width: 160px; height: 50px; background: url('./logo.webp') 0 0 / 100% 100%; mix-blend-mode: multiply; }
+.desktop-mobile .nav { position: absolute; left: 20px; display: flex; align-items: center; gap: 19px; font-size: 18px; }
+.desktop-mobile .nav svg { width: 24px; height: 24px; }
+.desktop-mobile .nav.on, .desktop-mobile .link.on { color: #3568f5; }
+
+.desktop-mobile .main { left: 236px; right: 0; top: 92px; height: 142px; background: linear-gradient(#e6e9f0, #e6e9f0) 0 86px / 100% 1px no-repeat white; }
+.desktop-mobile .h { position: absolute; left: 28px; top: 29px; font-size: 24px; color: #2d3a57; }
+.desktop-mobile .link { position: absolute; top: 102px; height: 40px; font-size: 18px; }
+.desktop-mobile .link.on { border-bottom: 3px solid; }
+.desktop-mobile .publish {
+  left: 1537px; top: 181px; width: 138px; height: 46px; display: grid; place-items: center; border-radius: 4px;
+  background: #3568f5; color: white; font-size: 18px; font-weight: 600; transition: background-color 200ms ease, color 200ms ease;
+}
+/* Where the cursor presses: the button's lower right, clear of its label. */
+.desktop-mobile .aim { position: absolute; right: 0; bottom: 0; width: 22px; height: 10px; }
+.desktop-mobile .publish[data-hover] { background: #2453d4; }
+.desktop-mobile .publish[data-done] { background: #dfe5f3; color: #55617a; }
+
+.desktop-mobile .strip { left: 264px; width: 1411px; display: flex; align-items: center; gap: 9px; background: white; }
+.desktop-mobile .strip b { font-weight: 600; color: #2d3a57; }
+.desktop-mobile .lock { display: flex; gap: 12px; margin-left: auto; padding-right: 28px; }
+.desktop-mobile .lock svg { color: #4ea51f; }
+.desktop-mobile .key { display: flex; align-items: center; gap: 9px; margin-left: 20px; margin-right: 8px; }
+.desktop-mobile .key i { width: 21px; height: 21px; border-radius: 2px; }
+.desktop-mobile .tools { padding: 0 20px; gap: 14px; }
+.desktop-mobile .ctl { height: 46px; padding: 0 12px; display: flex; align-items: center; gap: 10px; border-radius: 4px; background: #f0f2f7; }
+.desktop-mobile .ctl.end { margin-left: auto; }
+
+.desktop-mobile .grid { left: 264px; top: 437px; width: 1411px; bottom: 0; background: white; }
+.desktop-mobile .find { position: absolute; left: 18px; top: 23px; width: 188px; height: 47px; padding: 0 12px; display: flex; align-items: center; gap: 12px; border: 1px solid #dfe3ec; border-radius: 4px; background: #f3f5f9; color: #8d97aa; }
+.desktop-mobile .dayhead { position: absolute; top: 12px; display: grid; gap: 4px; font-size: 16px; }
+.desktop-mobile .dayhead b { font-size: 29px; font-weight: 400; }
+.desktop-mobile .dayhead.past { color: #97a1b3; }
+.desktop-mobile .dayhead.today { color: #3568f5; }
+.desktop-mobile .v { top: 437px; bottom: 0; width: 1px; background: #dfe3ec; }
+.desktop-mobile .person { left: 264px; width: 1411px; height: 62px; border-top: 1px solid #dfe3ec; }
+.desktop-mobile .person > * { position: absolute; }
+.desktop-mobile .person .openicon { left: 11px; top: 14px; width: 34px; height: 34px; color: #4ea51f; }
+.desktop-mobile .person .info { left: 190px; top: 12px; width: 18px; height: 18px; }
+.desktop-mobile .face { left: 9px; top: 11px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 5px; background: #c3ccd9; color: white; }
+.desktop-mobile .who { left: 57px; top: 12px; color: #2d3a57; }
+.desktop-mobile .person small { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: #8d97aa; }
+.desktop-mobile .hrs { left: 225px; top: 9px; width: 51px; text-align: center; font-size: 20px; font-weight: 400; }
+.desktop-mobile .person .hrs small { font-size: 10px; font-weight: 600; margin-top: 1px; }
+
+.desktop-mobile .shift { position: absolute; top: 0; width: 162px; height: 61px; padding: 8px 10px; font-size: 15px; border: 2px solid transparent; }
+.desktop-mobile .shift b { display: block; margin-bottom: 3px; font-size: 16px; font-weight: 700; }
+.desktop-mobile .shift.leave { background: #ffb02e; color: #3a2c05; }
+.desktop-mobile .shift.day { background: #0278c4; color: white; }
+.desktop-mobile .shift.night { background: #0f3f80; color: white; }
+.desktop-mobile .shift.off { background: #c0cada; color: #33415c; }
+.desktop-mobile .shift.open { width: 134px; background: #d9efc6; border: 2px dashed #5da832; color: #26420f; transition: background-color 260ms ease, border-color 260ms ease, color 260ms ease; }
+.desktop-mobile .shift.open[data-hover] { background: #c5e6ab; }
+.desktop-mobile .shift.open[data-selected] { background: #c5e6ab; box-shadow: 0 0 0 3px #3568f5; }
+.desktop-mobile .shift.open[data-published] { background: #1a7d00; border-color: #1a7d00; color: white; }
+
+/* The phone's screen below its status bar, over the mockup's own. */
+.desktop-mobile .phone { position: absolute; left: 162px; top: 391px; width: 134px; height: 274px; overflow: hidden; border-radius: 0 0 15px 15px; background: white; }
+.desktop-mobile .store { position: absolute; left: 0; top: 0; width: 532px; height: 1088px; transform: scale(calc(134 / 532)); transform-origin: 0 0; font: 400 16px/1.2 "Roboto", "Inter", system-ui, sans-serif; color: #55617a; white-space: nowrap; }
+.desktop-mobile .store * { box-sizing: border-box; }
+.desktop-mobile .header { position: absolute; left: 0; top: 0; width: 532px; height: 153px; background: url('./store-header.webp') 0 0 / 100% 100% no-repeat; }
+/* 34 + 5 × 130 + 12 + 57 + 12 + 4 × 130 + 57 + 96 = 1438 tall, in a 935px view. */
+.desktop-mobile .list { position: absolute; left: 0; top: 153px; width: 532px; transition: transform 1100ms cubic-bezier(0.23, 1, 0.32, 1); }
+.desktop-mobile .band { height: 57px; margin-bottom: 12px; padding-left: 23px; display: flex; align-items: center; background: linear-gradient(#f0f2f7, #f0f2f7) 0 6px / 100% 45px no-repeat; font-size: 18px; }
+.desktop-mobile .band.first { height: 34px; padding-bottom: 11px; background: #f0f2f7; }
+.desktop-mobile .entry { position: relative; height: 130px; }
+.desktop-mobile .date { position: absolute; left: 28px; top: 19px; font-size: 18px; }
+.desktop-mobile .date b { display: block; margin-top: 5px; font-size: 34px; font-weight: 400; }
+.desktop-mobile .date.today { color: #3568f5; }
+.desktop-mobile .block { position: absolute; left: 142px; top: 0; width: 362px; height: 108px; padding: 14px 23px; border-radius: 5px; color: white; }
+.desktop-mobile .block b { display: block; margin-bottom: 7px; font-size: 28px; font-weight: 500; line-height: 1; }
+.desktop-mobile .block i { display: block; font-style: normal; font-size: 17px; line-height: 25px; }
+.desktop-mobile .block.leave { background: #ffdd3e; color: #2f3a4f; }
+.desktop-mobile .block.day-shift { background: #0278c4; }
+.desktop-mobile .block.night { background: #2a4c7c; }
+.desktop-mobile .block.open-shift { background: #1a7d00; }
+.desktop-mobile .pic { position: absolute; right: 11px; top: 11px; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 10px; background: #ffffffd9; color: #6d7b93; }
+.desktop-mobile .pic svg { width: 30px; height: 30px; }
+.desktop-mobile .empty { height: 84px; padding-left: 25px; display: flex; align-items: center; gap: 25px; font-size: 20px; color: #7d889c; }
+.desktop-mobile .empty svg { width: 30px; height: 30px; }
+
+/* The list makes room first, then the published shift arrives in the gap. */
+.desktop-mobile .new { opacity: 0; transform: scale(0.95); transition: opacity 240ms ease, transform 360ms cubic-bezier(0.23, 1, 0.32, 1); }
+.desktop-mobile .later { transform: translateY(-130px); transition: transform 360ms cubic-bezier(0.77, 0, 0.175, 1) 160ms; }
+.desktop-mobile .new[data-arrived] { opacity: 1; transform: none; transition-delay: 200ms; }
+.desktop-mobile .later[data-arrived] { transform: none; transition-delay: 0ms; }
+
+/* The finger on the phone: shown only while it touches. */
+.desktop-mobile .finger { position: absolute; left: 300px; top: 400px; width: 88px; height: 88px; border-radius: 50%; background: rgb(30 40 60 / 34%); border: 3px solid rgb(255 255 255 / 70%); opacity: 0; transition: opacity 160ms ease, transform 360ms cubic-bezier(0.23, 1, 0.32, 1); }
+.desktop-mobile .finger[data-touching] { opacity: 1; }
+.desktop-mobile .finger[data-at="low"] { transform: translateY(400px); }
+.desktop-mobile .finger:not([data-touching]) { transition: opacity 160ms ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-mobile .publish, .desktop-mobile .shift, .desktop-mobile .new, .desktop-mobile .later, .desktop-mobile .list, .desktop-mobile .finger { transition: none !important; }
+}

@@ -6,6 +6,8 @@ Drag `sitemap.dot` from Finder onto OmniGraffle's Dock icon. OmniGraffle imports
 
 Solid connectors represent the organization of `src/data/navigation.ts`. Principles and Services appear under Work in navigation and breadcrumbs; their URLs remain top-level routes. This is a structural sitemap, not a complete graph of every link between pages.
 
+The four product pages under Work (`/work/<product>`) are reached from the Work page's cards, not from the navigation menu; Work stays selected there.
+
 Dashed connectors group routes that exist in `src/pages/` but are absent from the main navigation. The grouping box is an annotation, not a proposed page. About contains starter placeholder copy, is marked `noindex`, and is excluded from the XML sitemap. The underscored Services source files are deferred and do not generate routes. Blog is external and has a dashed outline plus an explicit label.
 
 Page sections, individual outbound links, downloads, and noninteractive future case studies/CV are omitted from this page-level map.

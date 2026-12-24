@@ -1,0 +1,109 @@
+---
+// One page per product: its work samples in full, then the other products.
+// The products, and which sample belongs to which, are in src/data/work.ts.
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import ProjectFigure from '../../components/ProjectFigure.astro';
+import WorkPreview from '../../components/WorkPreview.astro';
+import Link from '../../components/Link.astro';
+import { products, productHref, productCards } from '../../data/work';
+
+export function getStaticPaths() {
+  return productCards.map(({ product, samples, meta }) => ({ params: { product: product.slug }, props: { product, samples, meta } }));
+}
+
+const { product, samples, meta } = Astro.props;
+const screenFiles = import.meta.glob<ImageMetadata>('../../assets/projects/*/*.png', { eager: true, import: 'default' });
+const screenImage = (file: string) => {
+  const image = screenFiles[`../../assets/projects/${file}`];
+  if (!image) throw new Error(`No image at src/assets/projects/${file}`);
+  return image;
+};
+const others = products.filter(({ slug }) => slug !== product.slug);
+---
+<Layout title={`${product.name} — Can Aslan`} description={product.intro}>
+  <div class="product-page" id="top" tabindex="-1">
+    <header class="product-intro">
+      <Breadcrumb items={[
+        { label: 'Can Aslan', href: '/' },
+        { label: 'Work', href: '/work/' },
+        { label: product.name, current: true },
+      ]} />
+      <h1>{product.name}</h1>
+      <p class="product-summary">{product.intro}</p>
+      <p class="product-meta">{meta.map((part, i) => <><span>{part}{i < meta.length - 1 && ' ·'}</span>{i < meta.length - 1 && ' '}</>)}</p>
+    </header>
+
+    <div class="product-samples">
+      {samples.map((sample) => (
+        <section id={sample.id}>
+          {sample.screens?.map((screen) => 'preview' in screen && screen.first && (
+            <ProjectFigure caption={screen.caption}><WorkPreview sample={screen} ratio={screen.ratio} /></ProjectFigure>
+          ))}
+          <ProjectFigure heading="h2" {...(sample.caption ? { caption: sample.caption } : { title: sample.title, description: sample.description })}>
+            <WorkPreview sample={sample} />
+          </ProjectFigure>
+          {sample.screens?.map((screen) => {
+            if ('preview' in screen) return !screen.first && <ProjectFigure caption={screen.caption}><WorkPreview sample={screen} ratio={screen.ratio} /></ProjectFigure>;
+            const { file, caption, alt } = screen;
+            const image = screenImage(file);
+            return (
+              <ProjectFigure frameless caption={caption}>
+                <Picture src={image} formats={['avif']} fallbackFormat="webp" widths={[...[480, 720, 1080].filter((width) => width < image.width), image.width]}
+                  sizes="(min-width: 64em) 50vw, 100vw" quality={78} alt={alt} loading="lazy" decoding="async" draggable="false" />
+              </ProjectFigure>
+            );
+          })}
+        </section>
+      ))}
+    </div>
+
+    <hr class="product-rule" aria-hidden="true" />
+    <nav class="product-more" aria-labelledby="more-heading">
+      <h2 id="more-heading">More work</h2>
+      <ul>
+        {others.map((other) => <li><Link href={productHref(other.slug)} type="internal" size="M">{other.name}</Link></li>)}
+      </ul>
+    </nav>
+
+    <footer class="product-back">
+      <Link href="#top" type="anchor" direction="up">Back to top</Link>
+    </footer>
+  </div>
+</Layout>
+
+<style>
+  .product-page { padding-bottom: var(--spacing-10); }
+  .product-page:focus { outline: none; }
+  .product-intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--page-heading-gap); }
+  h1 { margin: 0; font-optical-sizing: none; font-size: var(--fluid-page-headline); line-height: var(--line-height-display); letter-spacing: var(--letter-spacing-page-headline); overflow-wrap: anywhere; }
+  .product-summary { max-width: var(--content-reading-measure); margin: 0; line-height: var(--line-height-mono-regular); }
+  /* Company, role and years for the whole page, in the style of the cards' context row. */
+  .product-meta { margin: 0; font-family: var(--font-family-mono); font-size: var(--fluid-ui-s); font-weight: var(--font-weight-regular); line-height: var(--line-height-normal); letter-spacing: var(--letter-spacing-mono-small); color: var(--text-tertiary); }
+  .product-meta span { display: inline-block; max-width: 100%; }
+
+  /* The same 64px between samples as the Work page's rows (48px below 64em). */
+  .product-samples { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-8); margin-top: var(--spacing-6); }
+  /* A sample's extra screens sit as far apart as the samples do. */
+  .product-samples section { display: grid; grid-template-columns: minmax(0, 1fr); gap: inherit; min-width: 0; scroll-margin-top: var(--spacing-3); }
+  .product-samples :global(figure) { margin: 0; }
+  .product-samples :global(picture img) { pointer-events: none; user-select: none; -webkit-user-drag: none; }
+
+  .product-rule { box-sizing: border-box; height: 0; margin: var(--spacing-8) 0; border: 0; border-top: 1px solid var(--border-default); }
+  .product-more { display: grid; gap: var(--spacing-3); }
+  .product-more h2 { margin: 0; font-size: var(--fluid-h2); line-height: calc(7 / 6); letter-spacing: var(--letter-spacing-page-headline); }
+  .product-more ul { display: grid; gap: var(--spacing-2); margin: 0; padding: 0; list-style: none; }
+  /* Line the links' text up with the heading, past their 4px padding. */
+  .product-more li { margin-left: calc(-1 * var(--spacing-1)); }
+
+  .product-back { display: flex; align-items: center; gap: var(--spacing-3); margin-top: var(--spacing-8); }
+  .product-back::before { content: ''; flex: 1; border-top: 1px solid var(--border-default); }
+
+  @media (width < 64em) {
+    .product-samples { gap: var(--spacing-6); }
+    .product-rule { margin: var(--spacing-6) 0; }
+    .product-page { padding-bottom: calc(var(--spacing-10) + var(--spacing-8)); }
+  }
+</style>
