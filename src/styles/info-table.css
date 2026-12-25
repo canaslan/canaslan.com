@@ -106,7 +106,8 @@
 @media (max-width: 479px) {
   .info-table--stack tbody tr { display: grid; }
   .info-table--stack .info-table__cell { display: block; height: auto; }
-  .info-table.info-table--stack .info-table__cell--label {
+  /* `tbody tr` lets this outrank the last-row padding above, so the last label sits as close to its value as the rest. */
+  .info-table.info-table--stack tbody tr .info-table__cell--label {
     width: auto;
     padding-bottom: 0;
     border-bottom: 0;

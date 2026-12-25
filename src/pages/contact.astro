@@ -1,37 +1,38 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
+import Button from '../components/Button.astro';
 import InfoTable from '../components/InfoTable.astro';
 
 const contactLinks = [
   {
-    label: 'Book a call',
-    value: 'Book a call',
-    href: 'https://cal.com/canaslan/15min',
-    newTab: true,
-    analyticsEvent: 'contact-book-call',
-    analyticsLocation: 'contact',
-  },
-  {
-    label: 'Send email',
-    value: 'Send email',
-    href: 'mailto:hello@canaslan.com',
-    newTab: false,
-    analyticsEvent: 'contact-email',
-    analyticsLocation: 'contact',
-  },
-  {
-    label: 'Connect on LinkedIn',
-    value: 'Connect on LinkedIn',
+    label: 'LinkedIn',
+    value: 'linkedin.com/in/canaslan',
     href: 'https://linkedin.com/in/canaslan',
     newTab: true,
     analyticsEvent: 'contact-linkedin',
     analyticsLocation: 'contact',
   },
+  {
+    label: 'GitHub',
+    value: 'github.com/canaslan',
+    href: 'https://github.com/canaslan',
+    newTab: true,
+    analyticsEvent: 'contact-github',
+    analyticsLocation: 'contact',
+  },
+  {
+    label: 'X',
+    value: 'x.com/canaslandesign',
+    href: 'https://x.com/canaslandesign',
+    newTab: true,
+    analyticsEvent: 'contact-x',
+    analyticsLocation: 'contact',
+  },
 ];
 ---
 
-<Layout title="Contact — Can Aslan" description="Contact Can Aslan.">
+<Layout title="Contact — Can Aslan" description="Book a 15-minute call or email Can Aslan about product design, futures thinking, ambitious product ideas and collaborations.">
   <div class="contact-page editorial-page">
     <Breadcrumb
       items={[
@@ -42,13 +43,38 @@ const contactLinks = [
 
     <section class="contact-intro" aria-labelledby="contact-heading">
       <header class="contact-intro__header">
-      <h1 id="contact-heading" class="contact-intro__title">Let’s meet</h1>
-      <p class="contact-intro__copy">
-        I’m always interested in discussing product design, futures, ambitious product ideas and
-        potential collaborations.
-      </p>
+        <h1 id="contact-heading" class="contact-intro__title">Let’s meet</h1>
+        <div class="contact-intro__copy">
+          <p>
+            I’m always up for talking about product design, futures thinking, ambitious product ideas
+            and potential collaborations. A short call is the easiest way to start.
+          </p>
+          <p>
+            Prefer to write? Email me at <a class="inline-link" href="mailto:hello@canaslan.com" data-umami-event="contact-email" data-umami-event-location="contact-text">hello@canaslan.com</a> with what you’re
+            working on, your timeline and any useful links. I usually reply within 48 hours.
+          </p>
+        </div>
       </header>
-      <InfoTable heading="/CONNECT" rows={contactLinks} label="Connect" variant="links" />
+      <div class="contact-actions">
+        <Button
+          variant="primary"
+          href="https://cal.com/canaslan/15min"
+          icon="calendar-add"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-umami-event="contact-book-call"
+          data-umami-event-location="contact"
+        >Book a 15-min call<span class="link__sr"> (opens in a new tab)</span></Button>
+        <Button
+          variant="secondary"
+          size="L"
+          href="mailto:hello@canaslan.com"
+          icon="mail"
+          data-umami-event="contact-email"
+          data-umami-event-location="contact"
+        >Send an email</Button>
+      </div>
+      <InfoTable heading="/CONNECT" rows={contactLinks} label="Connect" />
     </section>
   </div>
 </Layout>
@@ -77,12 +103,19 @@ const contactLinks = [
     font-optical-sizing: none;
     letter-spacing: var(--letter-spacing-page-headline);
   }
+  .contact-intro__copy p { margin: 0; }
   .contact-intro__copy {
-    margin: 0;
+    display: grid;
+    gap: var(--spacing-3);
     color: var(--text-primary);
     font-size: var(--fluid-body);
     line-height: 1.5; /* Figma Body/L: 16px / 24px. */
     letter-spacing: var(--letter-spacing-body);
+  }
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-3);
   }
   @media (min-width: 1440px) and (max-width: 1767px) {
     .contact-intro__header { gap: var(--spacing-4); }
