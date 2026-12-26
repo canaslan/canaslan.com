@@ -4,6 +4,7 @@ export const prerender = true;
 
 const indexableRoutes = [
   '/',
+  '/changelog/',
   '/colophon/',
   '/contact/',
   '/principles/',

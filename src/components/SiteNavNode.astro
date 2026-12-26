@@ -1,49 +1,67 @@
 ---
-// One node of the sidebar tree: the link as a chip, then its children (if any) as a
-// nested list of the same nodes. The connector lines are drawn by CSS on the <li>, so
-// screen readers never meet them. Geometry custom properties come from SiteNav.
-import { isNavActive, navAriaCurrent, type SiteNavLink } from '../data/navigation';
+// One entry of the sidebar's directory listing, then its children (if shown) as a nested list
+// of the same entries. The connector lines are drawn by CSS on the <li> and the folder slash
+// is hidden, so screen readers meet only the names. Geometry custom properties come from SiteNav.
+import { isNavActive, navAriaCurrent, normalizePath, type SiteNavLink } from '../data/navigation';
 
 interface Props {
   item: SiteNavLink;
   pathname: string;
   hash: string;
+  /** Which menu this is in, for analytics. */
+  menu: 'desktop' | 'mobile';
 }
 
-const { item, pathname, hash } = Astro.props;
+const { item, pathname, hash, menu } = Astro.props;
+const { href, external, label, note, children = [] } = item;
 const active =
-  !item.external && isNavActive(pathname, item.href, hash, { resolveEmptyHashParents: false });
-const opensInNewTab = Boolean(item.external && !item.href.startsWith('mailto:'));
+  Boolean(href) && !external && isNavActive(pathname, href!, hash, { resolveEmptyHashParents: false });
+const inSection =
+  Boolean(href) && `${normalizePath(pathname)}/`.startsWith(`${normalizePath(href!)}/`);
+const isOpen = Boolean(item.open) || inSection;
+// Analytics: which link was used and from which menu. The names must not change with the menu's
+// styling ("readme", not "readme.md"), so reports stay comparable. See docs/analytics.md.
+const navDestination = href === '/' ? 'home' : label.replace(/\.md$/, '');
+const isFolder = children.length > 0 || ['playground', 'blog'].includes(label);
 ---
 
 <li class="site-nav__node">
-  <a
-    href={item.href}
-    class:list={['site-nav__pill', 'site-nav__pill--link', { 'is-active': active }]}
-    aria-current={active ? navAriaCurrent(pathname, item.href) : undefined}
-    {...(opensInNewTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-  >
-    {item.icon === 'door' ? (
-      <svg class="site-nav__icon site-nav__icon--door" viewBox="-2 -2 24 24" aria-hidden="true">
-        <path
-          d="M9.167 10.833a.417.417 0 1 0 0-.833.417.417 0 0 0 0 .833ZM5.833 17.5v-1.667L10.833 15V5.729c0-.208-.062-.396-.187-.563a.833.833 0 0 0-.479-.292L5.833 4.167V2.5l4.583.75c.611.111 1.111.396 1.5.854.389.459.584.994.584 1.605v10.667L5.833 17.5ZM2.5 17.5v-1.667h1.667V4.167c0-.472.163-.868.49-1.187.319-.32.712-.48 1.17-.48h8.333c.472 0 .869.16 1.188.48.32.319.48.715.48 1.187v11.666H17.5V17.5H2.5Zm3.333-1.667h8.333V4.167H5.833v11.666Z"
-          fill="currentColor"
-        />
-      </svg>
-    ) : null}
-    {item.label}
-    {item.external ? (
-      <svg class="site-nav__icon site-nav__icon--external" viewBox="0 0 16 16" aria-hidden="true">
-        <path d="M4.267 12 3.333 11.067 9.733 4.667H4V3.333h8v8h-1.333V5.6L4.267 12Z" fill="currentColor" />
-      </svg>
-    ) : null}
-    {opensInNewTab && <span class="link__sr"> (opens in a new tab)</span>}
-  </a>
-  {item.children?.length ? (
-    <ul class="site-nav__children">
-      {item.children.map((child) => <Astro.self item={child} pathname={pathname} hash={hash} />)}
-    </ul>
-  ) : null}
+  {href ? (
+    <a
+      href={href}
+      class:list={['site-nav__pill', 'site-nav__pill--link', { 'is-active': active }]}
+      aria-current={active ? navAriaCurrent(pathname, href) : undefined}
+      data-umami-event="nav-click"
+      data-umami-event-destination={navDestination}
+      data-umami-event-menu={menu}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+    >
+      <span>{label}{isFolder && <span class="site-nav__slash" aria-hidden="true">/</span>}</span>
+      {note && <span class="site-nav__note">{note}</span>}
+      {external && (
+        <svg class="site-nav__icon--external" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M4.267 12 3.333 11.067 9.733 4.667H4V3.333h8v8h-1.333V5.6L4.267 12Z" fill="currentColor" />
+        </svg>
+      )}
+      {external && <span class="link__sr"> (opens in a new tab)</span>}
+    </a>
+  ) : (
+    <span class="site-nav__pill site-nav__pill--folder">
+      <span>{label}<span class="site-nav__slash" aria-hidden="true">/</span></span>
+    </span>
+  )}
+  {/* A closed folder keeps its list in the page, hidden from everyone, so Sidebar's script can
+      animate it shut after leaving the section. */}
+  {children.length > 0 && (
+    <div
+      class:list={['site-nav__folder', { 'is-closed': !isOpen }]}
+      data-nav-folder={item.open ? undefined : href}
+    >
+      <ul class="site-nav__children">
+        {children.map((child) => <Astro.self item={child} pathname={pathname} hash={hash} menu={menu} />)}
+      </ul>
+    </div>
+  )}
 </li>
 
 <style>
@@ -52,6 +70,12 @@ const opensInNewTab = Boolean(item.external && !item.href.startsWith('mailto:'))
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .site-nav__folder.is-closed {
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
   }
 
   .site-nav__children {
@@ -65,8 +89,8 @@ const opensInNewTab = Boolean(item.external && !item.href.startsWith('mailto:'))
   }
 
   /* Trunk and tick, both 1px in the tree line colour. */
-  .site-nav__children > .site-nav__node::before,
-  .site-nav__children > .site-nav__node::after {
+  .site-nav__node::before,
+  .site-nav__node::after {
     content: '';
     position: absolute;
     left: calc(-1 * var(--tree-tick));
@@ -75,29 +99,35 @@ const opensInNewTab = Boolean(item.external && !item.href.startsWith('mailto:'))
   }
 
   /* Trunk: from the gap above this child down through it, to the next sibling. */
-  .site-nav__children > .site-nav__node::before {
+  .site-nav__node::before {
     top: calc(-1 * var(--tree-gap));
     width: var(--border-width-1);
     height: calc(100% + var(--tree-gap));
   }
 
   /* The last child's trunk stops at its chip's centre: the └ shape. */
-  .site-nav__children > .site-nav__node:last-child::before {
+  .site-nav__node:last-child::before {
     height: calc(var(--tree-gap) + var(--chip-height) / 2);
     height: calc(var(--tree-gap) + round(var(--chip-height) / 2, 1px));
   }
 
+  /* The very first entry has nothing above it, so its trunk starts at its centre: the ┌ shape. */
+  :global(.site-nav__tree) > .site-nav__node:first-child::before {
+    top: calc(var(--chip-height) / 2);
+    top: round(var(--chip-height) / 2, 1px);
+    height: calc(100% - var(--chip-height) / 2);
+    height: calc(100% - round(var(--chip-height) / 2, 1px));
+  }
+
   /* Tick: from the trunk across to the chip, at its vertical centre. */
-  .site-nav__children > .site-nav__node::after {
+  .site-nav__node::after {
     top: calc(var(--chip-height) / 2);
     top: round(var(--chip-height) / 2, 1px);
     width: var(--tree-tick);
     height: var(--border-width-1);
   }
 
-  /* NavPill (design system): M 40px by default, S 32px in the mobile menu, L padding from
-     2560px. Text is fluid; icons are in em so they grow with it. No pressed state: pills are
-     toggles. Only links are pills: status and the version link are plain text. */
+  /* Entries are plain text; only the current page gets a pill, in the standard selected colours. */
   .site-nav__pill {
     box-sizing: border-box;
     display: inline-flex;
@@ -106,7 +136,7 @@ const opensInNewTab = Boolean(item.external && !item.href.startsWith('mailto:'))
     padding: var(--chip-pad-y) var(--chip-pad-x);
     border: 0;
     border-radius: var(--radius-medium);
-    background: var(--nav-pill-resting);
+    background: transparent;
     color: var(--text-primary);
     font-family: var(--font-family-mono);
     font-size: var(--chip-font);
@@ -118,7 +148,12 @@ const opensInNewTab = Boolean(item.external && !item.href.startsWith('mailto:'))
     transition: background-color 120ms ease;
   }
 
-  .site-nav__pill--link:hover { background: var(--nav-pill-hovered); }
+  .site-nav__pill--link:hover { background: var(--nav-pill-resting); }
+
+  .site-nav__pill--folder,
+  .site-nav__note { color: var(--text-tertiary); }
+  .site-nav__slash { color: var(--text-tertiary); }
+  .is-active :is(.site-nav__slash, .site-nav__note) { color: inherit; }
 
   /* Selected: the standard button's colours, with its 1px border drawn inside. */
   .site-nav__pill--link.is-active {
@@ -137,9 +172,7 @@ const opensInNewTab = Boolean(item.external && !item.href.startsWith('mailto:'))
     outline-offset: var(--border-width-2);
   }
 
-  .site-nav__icon { flex-shrink: 0; display: block; }
-  .site-nav__icon--door { width: var(--door-size); height: var(--door-size); }
-  .site-nav__icon--external { width: 1em; height: 1em; }
+  .site-nav__icon--external { flex-shrink: 0; display: block; width: 1em; height: 1em; }
 
   /* Tap target (mobile menu only, where --tap-target-min is set): an invisible 44px area. */
   .site-nav__pill--link { position: relative; }

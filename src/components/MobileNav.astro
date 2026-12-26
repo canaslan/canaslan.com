@@ -131,11 +131,12 @@ const { pathname } = Astro.props;
     pointer-events: auto;
   }
 
-  /* Full-viewport tint surface over blurred content */
+  /* Full-viewport surface over blurred content. Nearly solid: the menu's entries are plain
+     text, so nothing else keeps them readable over a bright or dark image. */
   .mobile-overlay__scrim {
     position: absolute;
     inset: 0;
-    background: color-mix(in srgb, var(--surface-default) 10%, transparent);
+    background: color-mix(in srgb, var(--surface-default) 92%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     opacity: 0;
@@ -148,7 +149,7 @@ const { pathname } = Astro.props;
   }
 
   /*
-   * Transparent nav stack, pills only, no panel surface. It sits on top of the menu
+   * Transparent nav stack, no panel surface. It sits on top of the menu
    * button so it opens from the button: the stack's own padding gives the gap above it.
    * Taller than the space (a phone in landscape), it is capped and scrolls from the top.
    */

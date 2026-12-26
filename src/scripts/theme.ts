@@ -30,8 +30,8 @@ function updateToggleButtons(theme: Theme) {
   const nextTheme: Theme = theme === 'dark' ? 'light' : 'dark';
 
   document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
+    // Contains the text on the button ("Dark mode"), so voice control finds it by what it says.
     button.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
-    button.setAttribute('aria-pressed', String(theme === 'dark'));
   });
 }
 
@@ -48,9 +48,24 @@ export function setTheme(theme: Theme, persist = true) {
   updateToggleButtons(theme);
 }
 
+/** Switching back to the device's own theme forgets the choice, so the site follows the device again. */
 export function toggleTheme() {
   const nextTheme: Theme = getTheme() === 'dark' ? 'light' : 'dark';
-  setTheme(nextTheme);
+  if (nextTheme === getSystemTheme()) {
+    followSystem();
+  } else {
+    setTheme(nextTheme);
+  }
+}
+
+function followSystem() {
+  manualTheme = null;
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Nothing was stored, so there is nothing to forget.
+  }
+  setTheme(getSystemTheme(), false);
 }
 
 export function initThemeToggle() {

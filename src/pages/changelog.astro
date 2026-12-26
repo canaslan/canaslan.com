@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Link from '../components/Link.astro';
+import { changelog } from '../data/changelog';
+---
+
+<Layout title="Changelog — Can Aslan" description="What changed on Can Aslan’s website, version by version.">
+  <article class="changelog-page editorial-page">
+    <Breadcrumb items={[
+      { label: 'Can Aslan', href: '/' },
+      { label: 'Changelog', current: true },
+    ]} />
+    <h1>Changelog</h1>
+    <p class="changelog-intro">What changed on this site, version by version. The same notes are on <Link href="https://github.com/canaslan/canaslan.com/releases" newTab>GitHub</Link>.</p>
+
+    <div class="changelog-list">
+      {changelog.map((release) => (
+        <section class="release" id={release.version} aria-labelledby={`${release.version}-title`}>
+          <p class="release__meta">
+            <span class="release__version">{release.version}</span>{' '}
+            <time datetime={release.date}>{release.dateLabel}</time>
+          </p>
+          <h2 id={`${release.version}-title`}>{release.title}</h2>
+          <div class="release__notes" set:html={release.html} />
+        </section>
+      ))}
+    </div>
+  </article>
+</Layout>
+
+<style>
+  h1 {
+    margin: var(--page-heading-gap) 0 var(--spacing-2);
+    font-size: var(--fluid-page-headline);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-display);
+    letter-spacing: var(--letter-spacing-page-headline);
+    font-optical-sizing: none;
+  }
+
+  .changelog-intro {
+    max-width: var(--content-reading-measure);
+    margin: 0;
+    font-size: var(--fluid-body);
+    line-height: var(--line-height-mono-regular);
+  }
+
+  .changelog-list { margin-top: var(--spacing-6); }
+
+  .release {
+    padding-block: var(--spacing-5);
+    border-top: var(--border-width-1) solid var(--border-default);
+    scroll-margin-top: var(--spacing-3);
+  }
+
+  .release__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-1) var(--spacing-3);
+    margin: 0 0 var(--spacing-2);
+    color: var(--text-tertiary);
+    font-family: var(--font-family-mono);
+    font-size: var(--fluid-ui-m);
+    line-height: 1.5;
+    letter-spacing: var(--letter-spacing-mono-regular);
+  }
+
+  .release__version { color: var(--text-primary); font-weight: var(--font-weight-ui); }
+
+  h2 {
+    margin: 0;
+    font-size: var(--fluid-h2);
+    line-height: calc(7 / 6);
+    letter-spacing: var(--letter-spacing-page-headline);
+    text-wrap: balance;
+  }
+
+  .release__notes {
+    max-width: var(--content-reading-measure);
+    margin-top: var(--spacing-3);
+    font-size: var(--fluid-body);
+    line-height: var(--line-height-mono-regular);
+  }
+
+  .release__notes :global(:is(p, ul)) { margin: 0; }
+  .release__notes :global(* + :is(p, ul)) { margin-top: var(--spacing-3); }
+  .release__notes :global(h3) {
+    margin: var(--spacing-4) 0 0;
+    font-size: var(--fluid-ui-l);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.5;
+    letter-spacing: var(--letter-spacing-body);
+  }
+  .release__notes :global(h3:first-child) { margin-top: 0; }
+  .release__notes :global(h3 + :is(p, ul)) { margin-top: var(--spacing-2); }
+  .release__notes :global(ul) { padding-left: var(--spacing-4); }
+  .release__notes :global(li + li),
+  .release__notes :global(li > ul) { margin-top: var(--spacing-2); }
+  .release__notes :global(li::marker) { color: var(--text-tertiary); }
+</style>

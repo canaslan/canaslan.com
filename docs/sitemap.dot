@@ -19,6 +19,7 @@ digraph CanAslanSitemap {
   readme [label="Readme\n/readme", URL="https://canaslan.com/readme/"];
   blog [label="Blog [external]\ncanaslan.substack.com", style="rounded,dashed", URL="https://canaslan.substack.com/"];
   contact [label="Contact\n/contact", URL="https://canaslan.com/contact/"];
+  changelog [label="Changelog [navigation footer]\n/changelog", URL="https://canaslan.com/changelog/"];
   colophon [label="Colophon [navigation footer]\n/colophon", URL="https://canaslan.com/colophon/"];
 
   unlisted [label="Routes outside main navigation\nInventory grouping", shape=box, style=dashed];
@@ -33,6 +34,7 @@ digraph CanAslanSitemap {
   home -> readme;
   home -> blog;
   home -> contact;
+  home -> changelog;
   home -> colophon;
   home -> principles;
 

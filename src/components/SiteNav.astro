@@ -1,6 +1,6 @@
 ---
 import SiteNavNode from './SiteNavNode.astro';
-import { siteNav, siteStatus, siteVersion, isNavActive } from '../data/navigation';
+import { siteNav, siteStatus } from '../data/navigation';
 
 interface Props {
   pathname: string;
@@ -10,12 +10,11 @@ interface Props {
 
 const { pathname, id = 'site-nav', size = 'M' } = Astro.props;
 const hash = Astro.url.hash;
-const colophonActive = isNavActive(pathname, '/colophon');
 ---
 
 <nav class:list={['site-nav', `site-nav--${size}`]} id={id} aria-label="Site">
   <ul class="site-nav__tree">
-    <SiteNavNode item={siteNav} pathname={pathname} hash={hash} />
+    {siteNav.map((item) => <SiteNavNode item={item} pathname={pathname} hash={hash} menu={size === 'S' ? 'mobile' : 'desktop'} />)}
   </ul>
 
   <div class="site-nav__meta">
@@ -32,20 +31,13 @@ const colophonActive = isNavActive(pathname, '/colophon');
         <span class="site-nav__clock-location">Cambridge, UK time: </span>
         <time class="site-nav__clock" datetime="" title="Cambridge, UK" data-nav-clock>--:--:-- UK</time>
       </li>
+      <li class="site-nav__status-line">
+        <button type="button" class="site-nav__mode-toggle" data-theme-toggle aria-label="Switch to dark mode">
+          <span class="site-nav__mode site-nav__mode--dark">Dark mode</span>
+          <span class="site-nav__mode site-nav__mode--light">Light mode</span>
+        </button>
+      </li>
     </ul>
-
-    <div class="site-nav__controls">
-      <button type="button" class="site-nav__mode-toggle" data-theme-toggle aria-label="Switch to dark mode">
-        <span class="site-nav__mode-icon site-nav__mode-icon--day" aria-hidden="true"></span>
-        <span class="site-nav__mode-icon site-nav__mode-icon--night" aria-hidden="true"></span>
-      </button>
-      <a
-        href="/colophon/"
-        class="site-nav__version"
-        aria-label={`${siteVersion} — Colophon`}
-        aria-current={colophonActive ? 'page' : undefined}
-      >{siteVersion}</a>
-    </div>
   </div>
 </nav>
 
@@ -107,23 +99,20 @@ const colophonActive = isNavActive(pathname, '/colophon');
   }
 
   /*
-   * Tree geometry, shared with SiteNavNode. The chip height decides where each connector
-   * meets its chip, so the lines stay centred as the fluid text grows. Indent and tick
-   * are spacing tokens: children sit 24px in and the tick is half that, so the trunk
-   * runs 12px in from the parent chip's left edge.
+   * Tree geometry, shared with SiteNavNode. The row height decides where each connector meets
+   * its entry, so the lines stay centred as the fluid text grows. Entries sit 24px in from
+   * their trunk's column and the tick is half that, so each trunk runs 12px in.
    */
   .site-nav {
-    --tree-gap: var(--spacing-2);
+    --tree-gap: 0px;
     --tree-indent: var(--spacing-4);
     --tree-tick: calc(var(--tree-indent) / 2);
     --tree-line: var(--border-default);
-    --chip-pad-y: var(--spacing-2);
+    --chip-pad-y: var(--spacing-1);
     --chip-pad-x: var(--spacing-2);
-    --chip-font: var(--fluid-ui-l);
+    --chip-font: var(--fluid-ui-m);
     --chip-letter-spacing: var(--letter-spacing-mono-regular);
     --chip-height: calc(1.5em + 2 * var(--chip-pad-y));
-    --door-size: 1.25em;
-    --icon-box: 1.5em;
     --meta-font: var(--fluid-ui-m);
     display: flex;
     flex-direction: column;
@@ -135,11 +124,15 @@ const colophonActive = isNavActive(pathname, '/colophon');
   .site-nav__tree {
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 0 0 0 var(--tree-indent);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--tree-gap);
     font-size: var(--chip-font);
   }
 
-  /* Below the tree, behind a hairline: status, then controls. */
+  /* Below the tree, behind a hairline: one quiet list (status, clock, theme). */
   .site-nav__meta {
     align-self: stretch;
     display: flex;
@@ -155,11 +148,12 @@ const colophonActive = isNavActive(pathname, '/colophon');
     letter-spacing: var(--chip-letter-spacing);
   }
 
-  /* Status: plain muted text, lined up with the chips' text inset. Not interactive. */
+  /* Icons are centred on the tree's trunk and text lines up with the entries' text. */
   .site-nav__status {
     list-style: none;
     margin: 0;
-    padding: 0 var(--chip-pad-x);
+    --icon-gap: calc(var(--tree-tick) + var(--chip-pad-x) - 0.5em);
+    padding: 0 0 0 calc(var(--tree-indent) - var(--tree-tick) - 0.5em);
     display: flex;
     flex-direction: column;
     gap: var(--spacing-1);
@@ -169,7 +163,7 @@ const colophonActive = isNavActive(pathname, '/colophon');
   .site-nav__status-line {
     display: flex;
     align-items: center;
-    gap: var(--spacing-2);
+    gap: var(--icon-gap);
     white-space: nowrap;
   }
 
@@ -187,73 +181,53 @@ const colophonActive = isNavActive(pathname, '/colophon');
 
   .site-nav__clock { font-variant-numeric: tabular-nums; }
 
-  .site-nav__controls {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-3);
-  }
-
-  /* ModeToggle: a ghost icon button, square and as tall as a chip. */
+  /*
+   * ModeToggle: a row like the ones above it that names the theme it switches to, and darkens
+   * on hover. Its padding (a 24px+ target) is pulled back so the rows stay
+   * evenly spaced and the icons share a column.
+   */
   .site-nav__mode-toggle {
     position: relative;
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-size: var(--chip-font);
-    width: calc(var(--icon-box) + 2 * var(--spacing-2));
-    height: calc(var(--icon-box) + 2 * var(--spacing-2));
-    padding: 0;
-    border: 0;
-    border-radius: var(--radius-medium);
-    background: transparent;
-    box-shadow: inset 0 0 0 var(--border-width-1) var(--border-default);
-    color: var(--text-primary);
-    cursor: pointer;
-    transition: background-color 150ms ease;
-  }
-
-  .site-nav__mode-toggle:hover { background: var(--surface-hovered); }
-
-  .site-nav__mode-icon {
-    display: block;
-    width: var(--icon-box);
-    height: var(--icon-box);
-    background: currentColor;
-    mask: url("/icons/theme-light.svg") center / contain no-repeat;
-  }
-
-  .site-nav__mode-icon--night {
-    display: none;
-    mask-image: url("/icons/theme-dark.svg");
-  }
-
-  :global([data-theme='dark']) .site-nav__mode-icon--day { display: none; }
-  :global([data-theme='dark']) .site-nav__mode-icon--night { display: block; }
-
-  /* Version: a plain text link to the colophon, muted and underlined. */
-  .site-nav__version {
-    position: relative;
+    margin: calc(-1 * var(--spacing-1));
     padding: var(--spacing-1);
+    border: 0;
     border-radius: var(--radius-xsmall);
+    background: transparent;
     color: var(--text-tertiary);
-    text-decoration-line: underline;
-    text-decoration-thickness: from-font;
-    /* No underline-offset token yet; 3px clears the mono descenders. */
-    text-underline-offset: 3px;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
     transition: color 120ms ease;
   }
 
-  .site-nav__version:visited { color: var(--text-tertiary); }
+  .site-nav__mode-toggle:hover { color: var(--text-primary); }
 
-  .site-nav__version:hover,
-  .site-nav__version[aria-current='page'] { color: var(--text-primary); }
+  .site-nav__mode {
+    display: flex;
+    align-items: center;
+    gap: var(--icon-gap);
+  }
 
-  .site-nav__mode-toggle:focus-visible,
-  .site-nav__version:focus-visible {
+  /* Drawn a little over 1em, to match the clock: these icons have more space around them. */
+  .site-nav__mode::before {
+    content: '';
+    flex-shrink: 0;
+    width: 1.25em;
+    height: 1.25em;
+    margin: -0.125em;
+    background: currentColor;
+    mask: url("/icons/theme-dark.svg") center / contain no-repeat;
+  }
+
+  .site-nav__mode--light { display: none; }
+  .site-nav__mode--light::before { mask-image: url("/icons/theme-light.svg"); }
+
+  :global([data-theme='dark']) .site-nav__mode--dark { display: none; }
+  :global([data-theme='dark']) .site-nav__mode--light { display: flex; }
+
+  .site-nav__mode-toggle:focus-visible {
     outline: var(--border-width-2) solid var(--border-focus);
-    outline-offset: var(--border-width-2);
+    outline-offset: 0; /* The rows are close together; any further out touches the clock. */
   }
 
   /*
@@ -266,15 +240,12 @@ const colophonActive = isNavActive(pathname, '/colophon');
     --chip-pad-y: calc(var(--spacing-2) - 1px);
     --chip-font: var(--fluid-ui-s);
     --chip-letter-spacing: var(--letter-spacing-mono-small);
-    --door-size: 1.3333em;
-    --icon-box: 1.3333em;
     --meta-font: var(--fluid-ui-s);
     --tree-gap: calc(var(--spacing-2) + var(--spacing-1));
     --tap-target-min: 44px;
   }
 
-  .site-nav--S .site-nav__mode-toggle::after,
-  .site-nav--S .site-nav__version::after {
+  .site-nav--S .site-nav__mode-toggle::after {
     content: '';
     position: absolute;
     top: 50%;
@@ -284,9 +255,14 @@ const colophonActive = isNavActive(pathname, '/colophon');
     transform: translate(-50%, -50%);
   }
 
+  /* The narrowest desktop columns: a tighter tree keeps the long product names clear of the
+     content. */
+  @media (64em <= width < 80em) {
+    .site-nav--M { --tree-indent: var(--spacing-3); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .site-nav__mode-toggle,
-    .site-nav__version { transition: none; }
+    .site-nav__mode-toggle { transition: none; }
   }
 
   /* L padding at viewport-xl (2560px) and wider; the text already grows fluidly. */
@@ -294,11 +270,6 @@ const colophonActive = isNavActive(pathname, '/colophon');
     .site-nav--M {
       --chip-pad-y: calc(var(--spacing-2) * 1.5);
       --chip-pad-x: var(--spacing-3);
-    }
-
-    .site-nav--M .site-nav__mode-toggle {
-      width: calc(var(--icon-box) + 3 * var(--spacing-2));
-      height: calc(var(--icon-box) + 3 * var(--spacing-2));
     }
   }
 </style>
