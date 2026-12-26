@@ -1,0 +1,71 @@
+---
+// Hashtags: a post's categories (or every category, on the Blog page) as links to their tag pages.
+// Each link takes taps across at least 24px of height (WCAG 2.2 target size).
+import { tagHref } from '../../data/blog';
+
+interface Props {
+  tags: string[];
+  /** The tag whose page this is, marked as the current page. */
+  current?: string;
+  /** Names the list for screen readers. */
+  label?: string;
+  class?: string;
+}
+
+const { tags, current, label = 'Tags', class: className } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <ul class:list={['hashtags', className]} aria-label={label}>
+    {tags.map((tag) => (
+      <li>
+        <a
+          class="hashtags__link"
+          href={tagHref(tag)}
+          aria-current={tag === current ? 'page' : undefined}
+        ><span aria-hidden="true">#</span>{tag}</a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .hashtags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--spacing-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-family-mono);
+    font-size: var(--fluid-ui-s);
+    line-height: 1.5;
+  }
+
+  .hashtags__link {
+    position: relative;
+    z-index: 1; /* Above a post row's stretched link, so the tag stays clickable. */
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    color: var(--link-active);
+    text-decoration: none;
+  }
+
+  .hashtags__link:hover {
+    color: var(--link-hovered);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .hashtags__link:focus-visible {
+    outline: var(--border-width-2) solid var(--border-focus);
+    outline-offset: 0;
+  }
+
+  .hashtags__link[aria-current='page'] {
+    color: var(--text-primary);
+    font-weight: var(--font-weight-bold);
+  }
+</style>

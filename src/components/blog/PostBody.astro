@@ -1,0 +1,161 @@
+---
+// PostBody: a post's Markdown with its footnotes turned into margin notes.
+// Write a standard Markdown footnote: a [^1] in the text, and "[^1]: The note" anywhere below.
+// From 64em each note sits in the right margin beside the line that cites it. Below that, the
+// number is a button that opens the note under its line (src/scripts/post.ts).
+// It also opens external links in a new tab, as everywhere else on the site.
+const html = await Astro.slots.render('default');
+const ownHost = (Astro.site ?? new URL('https://canaslan.com')).host;
+
+const attribute = (tag: string, name: string) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+
+// 1. Lift the notes out of the list Markdown puts at the end of the post.
+const notes = new Map<string, string>();
+const body = html.replace(/<section data-footnotes[\s\S]*?<\/section>/, (section) => {
+  for (const part of section.split(/(?=<li id="user-content-fn-)/).slice(1)) {
+    const id = attribute(part.slice(0, part.indexOf('>') + 1), 'id')!;
+    const content = part
+      .replace(/^<li[^>]*>/, '')
+      .replace(/<\/li>\s*(<\/ol>\s*<\/section>\s*)?$/, '')
+      .replace(/\s*<a [^>]*data-footnote-backref[\s\S]*?<\/a>/g, '')
+      // A note sits inside a paragraph, so its own blocks become spans.
+      .replace(/<(p|ul|ol|li|blockquote|pre)\b[^>]*>/g, '<span class="sidenote__block">')
+      .replace(/<\/(p|ul|ol|li|blockquote|pre)>/g, '</span>')
+      .trim();
+    notes.set(id, content);
+  }
+  return '';
+});
+
+// 2. Put each note straight after the number that cites it. The number stays on the same line
+// as the word before it and any punctuation after it.
+let count = 0;
+const withNotes = body.replace(
+  /([^\s<>]*)<sup>(<a [^>]*data-footnote-ref[^>]*>)([^<]*)<\/a><\/sup>([.,;:!?)”’"']*)/g,
+  (match, before: string, link: string, number: string, after: string) => {
+    const note = notes.get(attribute(link, 'href')?.slice(1) ?? '');
+    if (note === undefined) return match;
+    const id = `note-${++count}`;
+    return (
+      `<span class="sidenote-ref">${before}` +
+      `<sup class="sidenote-ref__number">${number}</sup>` +
+      `<button class="sidenote-ref__button" type="button" aria-expanded="false" aria-controls="${id}" aria-label="Note ${number}">${number}</button>` +
+      `${after}</span>` +
+      `<span class="sidenote" id="${id}" role="note"><sup class="sidenote__number">${number}</sup> ${note}</span>`
+    );
+  },
+);
+
+// 3. External links open in a new tab and say so.
+const output = withNotes.replace(/<a (href="(https?:\/\/[^"]+)"[^>]*)>([\s\S]*?)<\/a>/g, (match, attributes: string, href: string, label: string) =>
+  new URL(href.replace(/&amp;/g, '&')).host === ownHost
+    ? match
+    : `<a ${attributes} target="_blank" rel="noopener noreferrer">${label}<span class="link__sr"> (opens in a new tab)</span></a>`,
+);
+---
+
+<Fragment set:html={output} />
+
+<style is:global>
+  .sidenote-ref { white-space: nowrap; }
+
+  .sidenote-ref__number,
+  .sidenote-ref__button,
+  .sidenote__number {
+    font-family: var(--font-family-mono);
+    font-size: 0.75em;
+    line-height: 0;
+    vertical-align: super;
+  }
+
+  .sidenote {
+    color: var(--text-secondary);
+    font-size: var(--fluid-ui-s);
+    font-style: normal;
+    font-weight: var(--font-weight-regular);
+    line-height: 1.5;
+    white-space: normal;
+  }
+
+  /* Links in a note stay as quiet as the note; the underline marks them. */
+  .post-body .sidenote a:not(:hover, :active) { color: inherit; }
+
+  /* Selecting the text skips the notes. A note becomes selectable when the selection starts in
+     it (src/scripts/post.ts). */
+  @media (scripting: enabled) {
+    .sidenote:not([data-selectable]) {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+  }
+
+  .sidenote__block { display: block; }
+  .sidenote__block:first-of-type { display: inline; }
+  .sidenote__block + .sidenote__block { margin-top: var(--spacing-2); }
+
+  @media (width < 64em) {
+    .sidenote-ref__number { display: none; }
+
+    .sidenote-ref__button {
+      position: relative;
+      margin: 0;
+      padding: 0 1px;
+      border: 0;
+      background: none;
+      color: var(--link-active);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    /* A tap area larger than the number itself. */
+    .sidenote-ref__button::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 32px;
+      height: 32px;
+      transform: translate(-50%, -50%);
+    }
+
+    .sidenote-ref__button:focus-visible {
+      outline: var(--border-width-2) solid var(--border-focus);
+      outline-offset: 2px;
+    }
+
+    .sidenote { display: none; }
+
+    .sidenote[data-open] {
+      display: block;
+      margin-block: var(--spacing-2);
+      padding: var(--spacing-2) var(--spacing-3);
+      background: var(--surface-subtle);
+      border-radius: var(--radius-medium);
+    }
+  }
+
+  /* Without JavaScript the button can't work, so the notes stay open. */
+  @media (width < 64em) and (scripting: none) {
+    .sidenote-ref__number { display: inline; }
+    .sidenote-ref__button { display: none; }
+    .sidenote {
+      display: block;
+      margin-block: var(--spacing-2);
+      padding-left: var(--spacing-3);
+    }
+  }
+
+  /* Desktop: the note floats into the right margin, level with the line that cites it.
+     Its negative margin cancels its own width, so the text never wraps around it. */
+  @media (min-width: 64em) {
+    .sidenote-ref__button { display: none; }
+
+    .sidenote {
+      float: right;
+      clear: right;
+      width: var(--post-rail-width);
+      margin: 0 calc(-1 * (var(--post-rail-width) + var(--post-rail-gap))) var(--spacing-3) var(--post-rail-gap);
+    }
+  }
+</style>

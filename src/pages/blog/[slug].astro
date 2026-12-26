@@ -1,0 +1,228 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Link from '../../components/Link.astro';
+import { Image, getImage } from 'astro:assets';
+import PostBody from '../../components/blog/PostBody.astro';
+import PostOutline from '../../components/blog/PostOutline.astro';
+import Hashtags from '../../components/blog/Hashtags.astro';
+import { getPosts, formatPostDate, isoDate, type BlogPost } from '../../data/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: BlogPost };
+const { Content, headings } = await render(post);
+// The outline lists sections and sub-sections; a post with a single section doesn't need one.
+const outline = headings.filter(({ depth, slug }) => (depth === 2 || depth === 3) && slug !== 'footnote-label');
+const { title, description, date, kind, draft, image, imageAlt, tags } = post.data;
+const socialImage = image ? await getImage({ src: image, width: 1200, format: 'jpg' }) : undefined;
+---
+
+<Layout
+  title={`${title} — Can Aslan`}
+  description={description ?? `${kind === 'note' ? 'A note' : 'Writing'} by Can Aslan.`}
+  ogType="article"
+  ogImage={socialImage?.src}
+  ogImageAlt={imageAlt}
+  noindex={draft}
+>
+  <meta slot="head" property="article:published_time" content={isoDate(date)} />
+  {tags.map((tag) => <meta slot="head" property="article:tag" content={tag} />)}
+  <article class="post-page editorial-page" id="post-top" tabindex="-1">
+    <header class="post-header">
+      <Breadcrumb items={[
+        { label: 'Can Aslan', href: '/' },
+        { label: 'Blog', href: '/blog/' },
+        { label: title, current: true },
+      ]} />
+      <h1>{title}</h1>
+      <p class="post-meta">
+        <time datetime={isoDate(date)}>{formatPostDate(date)}</time>
+        {kind === 'note' && <span> · Note</span>}
+        {draft && <span> · Draft</span>}
+      </p>
+      <Hashtags tags={tags} class="post-tags" />
+    </header>
+
+    {image && (
+      <Image
+        class="post-image"
+        src={image}
+        alt={imageAlt ?? ''}
+        widths={[640, 960, 1280]}
+        sizes="(min-width: 64em) 40em, 100vw"
+        loading="eager"
+      />
+    )}
+
+    <div class="post-layout">
+      <div class="post-body">
+        <PostBody><Content /></PostBody>
+      </div>
+      {outline.length > 1 && <PostOutline headings={outline} />}
+    </div>
+
+    <footer class="post-footer">
+      <Link href="/blog/" type="back">All posts</Link>
+      <Link href="#post-top" type="anchor" direction="up">Back to top</Link>
+    </footer>
+  </article>
+</Layout>
+
+<script src="../../scripts/post.ts"></script>
+
+<style>
+  /* Registered as a length, so its em is worked out once, at body size, and smaller text in the
+     margin can still use it. */
+  @property --post-measure {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 1px;
+  }
+
+  .post-page:focus { outline: none; }
+
+  h1 {
+    margin: var(--page-heading-gap) 0 var(--spacing-2);
+    font-size: var(--fluid-page-headline);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-display);
+    letter-spacing: var(--letter-spacing-page-headline);
+    font-optical-sizing: none;
+  }
+
+  .post-meta {
+    margin: 0;
+    color: var(--text-tertiary);
+    font-family: var(--font-family-mono);
+    font-size: var(--fluid-ui-s);
+  }
+
+  .post-image {
+    display: block;
+    width: 100%;
+    max-width: var(--content-reading-measure);
+    height: auto;
+    margin-top: var(--spacing-6);
+    background: var(--surface-subtle);
+    border-radius: var(--radius-medium);
+  }
+
+  .post-header :global(.post-tags) { margin-top: var(--spacing-1); }
+
+  .post-layout {
+    position: relative;
+    display: flow-root; /* Holds a last note that runs past the end of the text. */
+    max-width: var(--content-reading-measure);
+    margin-top: var(--spacing-6);
+    font-size: var(--fluid-body);
+  }
+
+  /* The right margin, beside the text: one column shared by the outline and the notes, so they
+     line up and move together at every window width. The outline steps aside when a note passes
+     it. The space is what the main column's start (25vw) and the text leave free, less the gap
+     and 32px for the page edge and scrollbar. The gap grows with the window. */
+  @media (min-width: 64em) {
+    .post-layout {
+      --post-measure: min(var(--content-reading-measure), var(--content-main-width));
+      --post-rail-gap: clamp(var(--spacing-6), 5vw, var(--spacing-10));
+      --post-rail-width: min(16rem, calc(75vw - var(--post-measure) - var(--post-rail-gap) - 32px));
+    }
+  }
+
+  /* Post text comes from Markdown, so its elements are styled through :global. */
+  .post-body {
+    color: var(--text-primary);
+    font-size: var(--fluid-body);
+    line-height: var(--line-height-mono-regular);
+  }
+
+  /* Headings take focus when the outline jumps to them, but they aren't controls, so no ring. */
+  .post-body :global(:is(h2, h3)) {
+    scroll-margin-top: var(--spacing-4);
+    outline: none;
+  }
+
+  .post-body :global(> :first-child) { margin-top: 0; }
+
+  .post-body :global(:is(p, ul, ol, blockquote, pre, figure)) {
+    margin-block: 0 var(--spacing-3);
+  }
+
+  .post-body :global(h2) {
+    margin: var(--spacing-6) 0 var(--spacing-2);
+    font-size: var(--fluid-h2);
+    line-height: calc(7 / 6);
+    letter-spacing: var(--letter-spacing-page-headline);
+  }
+
+  .post-body :global(h3) {
+    margin: var(--spacing-4) 0 var(--spacing-2);
+    font-size: var(--fluid-h3);
+  }
+
+  .post-body :global(:is(ul, ol)) { padding-left: 1.25em; }
+  .post-body :global(li + li) { margin-top: var(--spacing-1); }
+
+  .post-body :global(a) {
+    color: var(--link-active);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .post-body :global(a:hover) { color: var(--link-hovered); text-decoration-thickness: 2px; }
+  .post-body :global(a:visited) { color: var(--link-visited); }
+  .post-body :global(a:focus-visible) {
+    outline: var(--border-width-2) solid var(--border-focus);
+    outline-offset: 0;
+  }
+
+  .post-body :global(blockquote) {
+    margin-inline: 0;
+    padding-left: var(--spacing-3);
+    border-left: var(--border-width-2) solid var(--border-default);
+    color: var(--text-secondary);
+  }
+
+  .post-body :global(code) {
+    font-family: var(--font-family-mono);
+    font-size: 0.9em;
+  }
+
+  .post-body :global(pre) {
+    padding: var(--spacing-3);
+    overflow-x: auto;
+    background: var(--surface-subtle);
+    border-radius: var(--radius-medium);
+  }
+
+  .post-body :global(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-medium);
+  }
+
+  .post-body :global(hr) {
+    margin: var(--spacing-6) 0;
+    border: 0;
+    border-top: 1px solid var(--border-default);
+  }
+
+  .post-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-3);
+    max-width: var(--content-reading-measure); /* Ends where the text does. */
+    margin-top: var(--spacing-8);
+    padding-top: var(--spacing-4);
+    border-top: 1px solid var(--border-default);
+  }
+
+  /* Pulling back the links' padding lines them up with the ends of the rule and the text. */
+  .post-footer :global(.link) { margin-inline: calc(-1 * var(--spacing-1)); }
+</style>

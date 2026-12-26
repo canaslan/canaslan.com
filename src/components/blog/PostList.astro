@@ -1,0 +1,165 @@
+---
+// PostList: the Blog's list of posts, used on the Blog page and on each tag page.
+// Each row is a block link (the title's link stretches over it); hashtags sit above that link.
+import { Image } from 'astro:assets';
+import Hashtags from './Hashtags.astro';
+import { formatPostDate, isoDate, type BlogPost } from '../../data/blog';
+
+interface Props {
+  posts: BlogPost[];
+  /** On a tag page, the tag being shown. */
+  currentTag?: string;
+}
+
+const { posts, currentTag } = Astro.props;
+---
+
+{posts.length > 0 ? (
+  <ol class="post-list">
+    {posts.map((post) => (
+      <li class:list={['post-item', { 'post-item--image': post.data.image }]}>
+        {post.data.image && (
+          <Image
+            class="post-item__image"
+            src={post.data.image}
+            alt=""
+            widths={[320, 640]}
+            sizes="(min-width: 64em) 12rem, 100vw"
+            loading="lazy"
+          />
+        )}
+        <div class="post-item__text">
+          <h2 class="post-item__title">
+            <a class="post-item__link" href={`/blog/${post.id}/`}>{post.data.title}</a>
+          </h2>
+          {post.data.description && <p class="post-item__description">{post.data.description}</p>}
+          <p class="post-item__meta">
+            <time datetime={isoDate(post.data.date)}>{formatPostDate(post.data.date)}</time>
+            {post.data.kind === 'note' && <span> · Note</span>}
+            {post.data.draft && <span> · Draft</span>}
+          </p>
+          <Hashtags
+            tags={post.data.tags}
+            current={currentTag}
+            label={`Tags for ${post.data.title}`}
+            class="post-item__tags"
+          />
+        </div>
+      </li>
+    ))}
+  </ol>
+) : (
+  <p class="blog-empty"><slot name="empty">The first posts are on their way.</slot></p>
+)}
+
+<style>
+  .blog-empty {
+    max-width: var(--content-reading-measure);
+    margin: var(--spacing-6) 0 0;
+    color: var(--text-secondary);
+    font-size: var(--fluid-body);
+  }
+
+  .post-list {
+    display: flex;
+    flex-direction: column;
+    margin: var(--spacing-6) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border-default);
+  }
+
+  /* Each post is a block link: the title's link stretches over the whole row. */
+  .post-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    padding: var(--spacing-4) 0;
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .post-item__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    min-width: 0;
+  }
+
+  /* The featured image is decorative here: the title link already names the post. */
+  .post-item__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--surface-subtle);
+    border-radius: var(--radius-medium);
+  }
+
+  /* Phones: the image sits above the text. Desktop: a thumbnail to the right of it. */
+  @media (min-width: 64em) {
+    .post-item--image {
+      flex-direction: row-reverse;
+      align-items: flex-start;
+      gap: var(--spacing-4);
+    }
+
+    .post-item--image .post-item__text { flex: 1; }
+
+    .post-item__image {
+      flex: none;
+      width: 12rem;
+    }
+  }
+
+  .post-item__title {
+    margin: 0;
+    font-family: var(--font-family-sans);
+    font-size: var(--fluid-ui-l);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-heading);
+    letter-spacing: normal;
+  }
+
+  .post-item__link {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .post-item__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .post-item:hover .post-item__link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .post-item__link:focus-visible {
+    outline: none;
+  }
+
+  .post-item:has(.post-item__link:focus-visible) {
+    outline: var(--border-width-2) solid var(--border-focus);
+    outline-offset: 4px;
+    border-radius: var(--radius-small);
+  }
+
+  .post-item__description {
+    max-width: var(--content-reading-measure);
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--fluid-ui-m);
+  }
+
+  .post-item__meta {
+    margin: var(--spacing-2) 0 0;
+    color: var(--text-tertiary);
+    font-family: var(--font-family-mono);
+    font-size: var(--fluid-ui-s);
+  }
+</style>

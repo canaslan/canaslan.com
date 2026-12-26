@@ -38,7 +38,7 @@ export const siteNav: SiteNavLink[] = [
   { label: 'principles', href: '/principles/' },
   { label: 'readme.md', href: '/readme/' },
   { label: 'playground', href: '/playground/' },
-  { label: 'blog', href: 'https://canaslan.substack.com/', external: true },
+  { label: 'blog', href: '/blog/' },
   { label: 'contact', href: '/contact/' },
   {
     label: 'site',
@@ -100,6 +100,7 @@ export function isNavActive(
   if (target === '/work' && current.startsWith('/work/')) {
     return !siteNavLinks.some((item) => normalizePath(item.href) === current);
   }
+  if (target === '/blog' && current.startsWith('/blog/')) return true;
 
   if (target === '/') {
     return current === '/' && !currentHash;

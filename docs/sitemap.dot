@@ -3,7 +3,7 @@
 // Import by dragging this file onto OmniGraffle's Dock icon.
 // Solid lines: navigation hierarchy (not URL nesting).
 // Dashed lines: inventory grouping; not navigation links.
-// Labels explicitly identify external destinations and placeholder content.
+// Labels explicitly identify placeholder content.
 digraph CanAslanSitemap {
   rankdir=TB;
   node [shape=box, fontname="Helvetica", fontsize=12, style="rounded", color="#555555", fontcolor="#222222", width=2.3];
@@ -17,7 +17,7 @@ digraph CanAslanSitemap {
   scheduling [label="Workforce scheduling\n/work/workforce-scheduling", URL="https://canaslan.com/work/workforce-scheduling/"];
   principles [label="Principles\n/principles", URL="https://canaslan.com/principles/"];
   readme [label="Readme\n/readme", URL="https://canaslan.com/readme/"];
-  blog [label="Blog [external]\ncanaslan.substack.com", style="rounded,dashed", URL="https://canaslan.substack.com/"];
+  blog [label="Blog\n/blog (posts at /blog/<post>)", URL="https://canaslan.com/blog/"];
   contact [label="Contact\n/contact", URL="https://canaslan.com/contact/"];
   changelog [label="Changelog [navigation footer]\n/changelog", URL="https://canaslan.com/changelog/"];
   colophon [label="Colophon [navigation footer]\n/colophon", URL="https://canaslan.com/colophon/"];

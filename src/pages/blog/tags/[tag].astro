@@ -1,0 +1,71 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import Link from '../../../components/Link.astro';
+import PostList from '../../../components/blog/PostList.astro';
+import Hashtags from '../../../components/blog/Hashtags.astro';
+import { getPosts, getTags, type BlogPost } from '../../../data/blog';
+
+// One page per tag, listing the posts that use it.
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const tags = getTags(posts).map(({ tag }) => tag);
+  return tags.map((tag) => ({
+    params: { tag },
+    props: { tag, tags, posts: posts.filter((post) => post.data.tags.includes(tag)) },
+  }));
+}
+
+const { tag, tags, posts } = Astro.props as { tag: string; tags: string[]; posts: BlogPost[] };
+const count = posts.length === 1 ? '1 post' : `${posts.length} posts`;
+const onlyDrafts = posts.every((post) => post.data.draft);
+---
+
+<Layout
+  title={`#${tag} — Blog — Can Aslan`}
+  description={`Posts by Can Aslan tagged #${tag}.`}
+  noindex={onlyDrafts}
+>
+  <div class="tag-page editorial-page">
+    <Breadcrumb items={[
+      { label: 'Can Aslan', href: '/' },
+      { label: 'Blog', href: '/blog/' },
+      { label: `#${tag}`, current: true },
+    ]} />
+    <h1><span class="tag-hash" aria-hidden="true">#</span>{tag}</h1>
+    <p class="tag-intro">{count} tagged #{tag}.</p>
+    <Hashtags tags={tags} current={tag} label="Browse by tag" class="tag-tags" />
+
+    <PostList posts={posts} currentTag={tag} />
+
+    <footer class="tag-footer">
+      <Link href="/blog/" type="back">All posts</Link>
+    </footer>
+  </div>
+</Layout>
+
+<style>
+  h1 {
+    margin: var(--page-heading-gap) 0 var(--spacing-2);
+    font-size: var(--fluid-page-headline);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-display);
+    letter-spacing: var(--letter-spacing-page-headline);
+    font-optical-sizing: none;
+    overflow-wrap: anywhere;
+  }
+
+  .tag-hash { color: var(--text-tertiary); }
+
+  .tag-intro {
+    max-width: var(--content-reading-measure);
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--fluid-body);
+  }
+
+  .tag-page :global(.tag-tags) { margin-top: var(--spacing-3); }
+
+  .tag-footer { margin-top: var(--spacing-6); }
+  .tag-footer :global(.link) { margin-inline: calc(-1 * var(--spacing-1)); }
+</style>

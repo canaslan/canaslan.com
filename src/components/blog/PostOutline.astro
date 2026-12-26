@@ -1,0 +1,109 @@
+---
+// PostOutline: a post's sections, kept in view on the right while reading. The current section is
+// marked with a dot that glides to it (src/scripts/post.ts). Desktop only.
+import type { MarkdownHeading } from 'astro';
+
+interface Props { headings: MarkdownHeading[] }
+
+const { headings } = Astro.props;
+---
+
+<div class="post-outline">
+  <nav class="post-outline__nav" aria-label="On this page" data-post-outline>
+    <ol>
+      {headings.map(({ depth, slug, text }) => (
+        <li class:list={{ 'post-outline__sub': depth === 3 }}>
+          <a href={`#${slug}`}>{text}</a>
+        </li>
+      ))}
+    </ol>
+    <span class="post-outline__dot" aria-hidden="true"></span>
+  </nav>
+</div>
+
+<style>
+  .post-outline { display: none; }
+
+  @media (min-width: 64em) {
+    /* A rail as tall as the post, for the outline to stick within. */
+    .post-outline {
+      display: block;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(100% + var(--post-rail-gap) - var(--spacing-3)); /* The dot hangs in the gap, so the text lines up with the notes. */
+      width: calc(var(--post-rail-width) + var(--spacing-3));
+      pointer-events: none;
+    }
+
+    .post-outline__nav {
+      position: sticky;
+      top: var(--page-top);
+      max-height: calc(100vh - var(--page-top) * 2);
+      overflow-y: auto;
+      scrollbar-width: none;
+      padding-left: var(--spacing-3);
+      font-family: var(--font-family-mono);
+      font-size: var(--fluid-ui-s);
+      line-height: 1.5;
+      pointer-events: auto;
+      transition: opacity 180ms ease, visibility 0s;
+    }
+
+    /* A margin note is passing through the same space. */
+    .post-outline__nav[data-yield]:not(:focus-within) {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 180ms ease, visibility 0s 180ms;
+    }
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .post-outline__sub { padding-left: var(--spacing-3); }
+
+  a {
+    display: block;
+    padding-block: var(--spacing-1);
+    color: var(--text-tertiary);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  a[aria-current] { color: var(--text-primary); }
+
+  a:focus-visible {
+    outline: var(--border-width-2) solid var(--border-focus);
+    outline-offset: calc(-1 * var(--border-width-2));
+  }
+
+  .post-outline__dot {
+    position: absolute;
+    top: 0;
+    left: var(--spacing-1);
+    width: 4px;
+    height: 4px;
+    margin-top: -2px;
+    border-radius: 50%;
+    background: var(--icon-accent);
+    opacity: 0;
+    transform: translateY(var(--dot-y, 0));
+    transition: transform 280ms cubic-bezier(0.23, 1, 0.32, 1), opacity 160ms ease;
+  }
+
+  .post-outline__nav[data-current] .post-outline__dot { opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-outline__dot { transition: none; }
+  }
+</style>
