@@ -33,7 +33,7 @@ export const siteNav: SiteNavItem[] = [
     ? [{ kind: 'link', label: 'Projects', href: '/work/projects', indent: true } satisfies SiteNavLink]
     : []),
   { kind: 'link', label: 'Readme', href: '/readme' },
-  { kind: 'link', label: 'Blog', href: 'https://canaslan.substack.com/', external: true },
+  { kind: 'link', label: 'Blog', href: '/blog' },
   { kind: 'link', label: 'Contact', href: '/contact' },
   { kind: 'status', label: 'Available for hire' },
   { kind: 'clock' },
@@ -71,6 +71,7 @@ export function isNavActive(
   const targetHash = normalizeHash(targetHashRaw);
 
   if (target === '/services' && current.startsWith('/services/')) return true;
+  if (target === '/blog' && current.startsWith('/blog/')) return true;
 
   if (target === '/') {
     return current === '/' && !currentHash;

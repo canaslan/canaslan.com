@@ -13,6 +13,11 @@ interface Props {
   centered?: boolean;
   /** Lets blocks marked .content-wide span content-wide-columns (agreed for the Work page). */
   wide?: boolean;
+  /** Open Graph type: 'article' for blog posts. */
+  ogType?: 'website' | 'article';
+  /** Social sharing image (a path or URL) and its description; defaults to the site card. */
+  ogImage?: string;
+  ogImageAlt?: string;
 }
 
 const {
@@ -21,11 +26,14 @@ const {
   noindex = false,
   centered = false,
   wide = false,
+  ogType = 'website',
+  ogImage,
+  ogImageAlt,
 } = Astro.props;
 const pathname = Astro.url.pathname;
 const siteOrigin = Astro.site ?? new URL('https://canaslan.com');
 const canonicalUrl = new URL(pathname, siteOrigin);
-const socialImageUrl = new URL('/social-card.png', siteOrigin);
+const socialImageUrl = new URL(ogImage ?? '/social-card.png', siteOrigin);
 const umamiWebsiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID ?? '089d048c-a81c-4e0b-8573-80696a869e39';
 const umamiScriptUrl = import.meta.env.PUBLIC_UMAMI_SCRIPT_URL ?? 'https://cloud.umami.is/script.js';
 const structuredData = {
@@ -59,24 +67,26 @@ const structuredData = {
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title="Can Aslan — Blog" href="/blog/rss.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Can Aslan" />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={socialImageUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Product Design and Design Strategy — Can Aslan" />
+    {!ogImage && <meta property="og:image:width" content="1200" />}
+    {!ogImage && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content={ogImage ? (ogImageAlt ?? title) : 'Product Design and Design Strategy — Can Aslan'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl} />
+    <slot name="head" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

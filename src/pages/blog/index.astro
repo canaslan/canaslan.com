@@ -1,0 +1,91 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Button from '../../components/Button.astro';
+import PostList from '../../components/blog/PostList.astro';
+import Hashtags from '../../components/blog/Hashtags.astro';
+import { getPosts, getTags } from '../../data/blog';
+
+const posts = await getPosts();
+const tags = getTags(posts);
+// Always the live address, so a copy made from a preview still works in a feed reader.
+const feedUrl = new URL('/blog/rss.xml', Astro.site).toString();
+---
+
+<Layout title="Blog — Can Aslan" description="Writing and notes by Can Aslan on design, systems, and practice.">
+  <div class="blog-page editorial-page">
+    <Breadcrumb items={[
+      { label: 'Can Aslan', href: '/' },
+      { label: 'Blog', current: true },
+    ]} />
+    <h1>Blog</h1>
+    <p class="blog-intro">Writing and notes on design, systems, and practice.</p>
+    <div class="blog-feed" data-feed hidden>
+      <Button variant="utility" icon="rss" data-feed-copy={feedUrl}>Copy RSS address</Button>
+      <p class="blog-feed__status" role="status" data-feed-status></p>
+    </div>
+    <Hashtags tags={tags.map(({ tag }) => tag)} label="Browse by tag" class="blog-tags" />
+
+    <PostList posts={posts} />
+  </div>
+</Layout>
+
+<script>
+  const feed = document.querySelector<HTMLElement>('[data-feed]');
+  const button = feed?.querySelector<HTMLButtonElement>('[data-feed-copy]');
+  const status = feed?.querySelector<HTMLElement>('[data-feed-status]');
+  if (feed && button && status) {
+    const url = button.dataset.feedCopy ?? '';
+    let timer: number | undefined;
+    feed.hidden = false;
+    button.addEventListener('click', async () => {
+      window.clearTimeout(timer);
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(url);
+        status.textContent = 'Copied. Paste it into your feed reader.';
+        timer = window.setTimeout(() => { status.textContent = ''; }, 6000);
+      } catch {
+        // Stays on screen, so the address can be copied by hand.
+        status.textContent = `Could not copy. The address is ${url}`;
+      }
+    });
+  }
+</script>
+
+<style>
+  h1 {
+    margin: var(--page-heading-gap) 0 var(--spacing-2);
+    font-size: var(--fluid-page-headline);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-display);
+    letter-spacing: var(--letter-spacing-page-headline);
+    font-optical-sizing: none;
+  }
+
+  .blog-intro {
+    max-width: var(--content-reading-measure);
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--fluid-body);
+  }
+
+  /* The message sits beside the button, or below it when there is no room. */
+  .blog-feed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-2) var(--spacing-3);
+    margin-top: var(--spacing-3);
+  }
+  .blog-feed[hidden] { display: none; }
+
+  .blog-feed__status {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--fluid-ui-m);
+    overflow-wrap: anywhere;
+  }
+
+  .blog-page :global(.blog-tags) { margin-top: var(--spacing-3); }
+</style>
