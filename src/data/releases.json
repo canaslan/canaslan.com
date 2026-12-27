@@ -1,5 +1,11 @@
 [
   {
+    "version": "v1.7",
+    "name": "v1.7 — The blog moves in",
+    "date": "2026-12-27",
+    "notes": "## v1.7 — The blog moves in\n\nMy writing now lives on this site instead of Substack, starting with a first post: [What does your brand stand for?](https://canaslan.com/blog/what-does-your-brand-stand-for/)\n\n- **Blog:** posts have hashtags, and each hashtag has a page listing everything filed under it.\n- **RSS:** copy the feed's address from the Blog page into your RSS reader to get new posts there.\n- **Changelog:** these notes now have their own page, linked in the menu next to the version number.\n- **A menu like a folder listing:** pages are listed like files and folders. Opening Work shows its four product pages, and the changelog and colophon sit together under `site/`.\n- **Light and dark mode:** the switch now names the mode it changes to. Switching back to your device's own mode makes the site follow your device again.\n- **Contact:** clearer ways to get in touch, with buttons to book a call or send an email, and links to LinkedIn, GitHub and X."
+  },
+  {
     "version": "v1.6",
     "name": "v1.6 — A page for each product",
     "date": "2026-12-24",
