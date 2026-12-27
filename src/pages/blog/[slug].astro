@@ -19,6 +19,14 @@ const { Content, headings } = await render(post);
 // The outline lists sections and sub-sections; a post with a single section doesn't need one.
 const outline = headings.filter(({ depth, slug }) => (depth === 2 || depth === 3) && slug !== 'footnote-label');
 const { title, description, date, kind, draft, image, imageAlt, tags } = post.data;
+// A featured image that the text also uses isn't repeated at the top of the post.
+const plainPath = (path: string) => decodeURI(path).replace(/^\.\//, '');
+const { frontmatter, localImagePaths = [] } = (post.rendered?.metadata ?? {}) as {
+  frontmatter?: { image?: string };
+  localImagePaths?: string[];
+};
+const imageInText = !!frontmatter?.image
+  && localImagePaths.map(plainPath).includes(plainPath(frontmatter.image));
 const socialImage = image ? await getImage({ src: image, width: 1200, format: 'jpg' }) : undefined;
 ---
 
@@ -48,7 +56,7 @@ const socialImage = image ? await getImage({ src: image, width: 1200, format: 'j
       <Hashtags tags={tags} class="post-tags" />
     </header>
 
-    {image && (
+    {image && !imageInText && (
       <Image
         class="post-image"
         src={image}
@@ -203,6 +211,17 @@ const socialImage = image ? await getImage({ src: image, width: 1200, format: 'j
     max-width: 100%;
     height: auto;
     border-radius: var(--radius-medium);
+  }
+
+  .post-body :global(figure) { margin-inline: 0; }
+
+  .post-body :global(figure img) { display: block; }
+
+  .post-body :global(figcaption) {
+    margin-top: var(--spacing-1);
+    color: var(--text-secondary);
+    font-size: var(--fluid-ui-s);
+    line-height: 1.5;
   }
 
   .post-body :global(hr) {

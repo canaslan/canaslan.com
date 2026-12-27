@@ -24,7 +24,9 @@ Use `kind: note` at the top for a short note instead of an essay.
 
 Add categories with `tags:`, written in lowercase with hyphens, like `tags: [design-systems, process]`. They show as hashtags, and each one gets its own page listing its posts.
 
-To add a featured image, put the image file next to the post (or in `src/assets/`) and set `image:` to its path and `imageAlt:` to a short description. It shows in the blog list, at the top of the post, and when the post is shared. Leave both out for a post without an image.
+To add a featured image, put the image file next to the post (or in `src/assets/`) and set `image:` to its path and `imageAlt:` to a short description. It shows in the blog list, at the top of the post, and when the post is shared. If the same image is also in the text, it isn't repeated at the top. Leave both out for a post without an image.
+
+To caption an image inside the text, write the caption in *italics* as its own paragraph, straight below the image.
 
 ## Footnotes and references
 

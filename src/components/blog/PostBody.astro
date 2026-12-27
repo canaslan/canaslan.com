@@ -3,7 +3,8 @@
 // Write a standard Markdown footnote: a [^1] in the text, and "[^1]: The note" anywhere below.
 // From 64em each note sits in the right margin beside the line that cites it. Below that, the
 // number is a button that opens the note under its line (src/scripts/post.ts).
-// It also opens external links in a new tab, as everywhere else on the site.
+// It also opens external links in a new tab, as everywhere else on the site, and turns an image
+// followed by a line in italics into a figure with a caption.
 const html = await Astro.slots.render('default');
 const ownHost = (Astro.site ?? new URL('https://canaslan.com')).host;
 
@@ -46,8 +47,14 @@ const withNotes = body.replace(
   },
 );
 
-// 3. External links open in a new tab and say so.
-const output = withNotes.replace(/<a (href="(https?:\/\/[^"]+)"[^>]*)>([\s\S]*?)<\/a>/g, (match, attributes: string, href: string, label: string) =>
+// 3. An image with a line in italics as the next paragraph becomes a figure with a caption.
+const withCaptions = withNotes.replace(
+  /<p>(<img [^>]*>)<\/p>\s*<p><em>((?:(?!<\/?em>|<\/p>)[\s\S])*)<\/em><\/p>/g,
+  '<figure>$1<figcaption>$2</figcaption></figure>',
+);
+
+// 4. External links open in a new tab and say so.
+const output = withCaptions.replace(/<a (href="(https?:\/\/[^"]+)"[^>]*)>([\s\S]*?)<\/a>/g, (match, attributes: string, href: string, label: string) =>
   new URL(href.replace(/&amp;/g, '&')).host === ownHost
     ? match
     : `<a ${attributes} target="_blank" rel="noopener noreferrer">${label}<span class="link__sr"> (opens in a new tab)</span></a>`,
