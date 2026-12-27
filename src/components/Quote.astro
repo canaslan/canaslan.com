@@ -1,0 +1,17 @@
+---
+// Quote: words from someone else, set apart from the text and more prominent than it.
+// Blog posts use it for every Markdown quote (lines starting with ">"), through PostBody.
+---
+
+<blockquote class="quote"><slot /></blockquote>
+
+<style>
+  .quote {
+    margin: var(--spacing-4) 0;
+    padding-left: var(--spacing-3);
+    border-left: var(--border-width-2) solid var(--icon-accent);
+    color: var(--text-primary);
+  }
+
+  .quote > :global(:last-child) { margin-bottom: 0; }
+</style>

@@ -157,7 +157,7 @@ const socialImage = image ? await getImage({ src: image, width: 1200, format: 'j
 
   .post-body :global(> :first-child) { margin-top: 0; }
 
-  .post-body :global(:is(p, ul, ol, blockquote, pre, figure)) {
+  .post-body :global(:is(p, ul, ol, pre, figure)) {
     margin-block: 0 var(--spacing-3);
   }
 
@@ -186,13 +186,6 @@ const socialImage = image ? await getImage({ src: image, width: 1200, format: 'j
   .post-body :global(a:focus-visible) {
     outline: var(--border-width-2) solid var(--border-focus);
     outline-offset: 0;
-  }
-
-  .post-body :global(blockquote) {
-    margin-inline: 0;
-    padding-left: var(--spacing-3);
-    border-left: var(--border-width-2) solid var(--border-default);
-    color: var(--text-secondary);
   }
 
   .post-body :global(code) {
