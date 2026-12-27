@@ -51,10 +51,12 @@
 .link--M .link__icon { width: 1.2857em; height: 1.2857em; }
 .link--S .link__icon { width: 1.3333em; height: 1.3333em; }
 .link__icon--outward { mask: url('/icons/arrow-outward.svg') center / contain no-repeat; }
-.link__icon--forward { mask: url('/icons/arrow-forward.svg') center / contain no-repeat; }
+.link__icon--forward,
+.link__icon--back { mask: url('/icons/arrow-forward.svg') center / contain no-repeat; }
 .link__icon--up,
 .link__icon--down { mask: url('/icons/arrow-upward.svg') center / contain no-repeat; }
-.link__icon--down { transform: rotate(180deg); }
+.link__icon--down,
+.link__icon--back { transform: rotate(180deg); }
 
 /* Inline: Inter Regular inside body text, always underlined, wraps across lines. */
 :is(.link--inline, .inline-link) {
@@ -76,9 +78,9 @@
 .link--inline.link--L { font-size: var(--fluid-body); line-height: inherit; }
 .inline-link { font-size: inherit; line-height: inherit; }
 
-/* Page anchors: one size (fluid-ui-m), 4px gap, 20px arrow. */
-.link--anchor { gap: var(--spacing-1); font-size: var(--fluid-ui-m); }
-.link--anchor .link__icon { width: 1.4286em; height: 1.4286em; }
+/* Page anchors and back links: one size (fluid-ui-m), 4px gap, 20px arrow. */
+:is(.link--anchor, .link--back) { gap: var(--spacing-1); font-size: var(--fluid-ui-m); }
+:is(.link--anchor, .link--back) .link__icon { width: 1.4286em; height: 1.4286em; }
 
 :is(.link, .inline-link):hover {
   background: var(--link-hovered-background);
@@ -88,6 +90,7 @@
 }
 .link--external:hover .link__icon { transform: translate(2px, -2px); }
 .link--internal:hover .link__icon { transform: translateX(3px); }
+.link--back:hover .link__icon { transform: rotate(180deg) translateX(3px); }
 .link--anchor:hover .link__icon--up { transform: translateY(-3px); }
 .link--anchor:hover .link__icon--down { transform: rotate(180deg) translateY(-3px); }
 
@@ -115,5 +118,6 @@
   .link--external:hover .link__icon,
   .link--internal:hover .link__icon,
   .link--anchor:hover .link__icon--up { transform: none; }
+  .link--back:hover .link__icon,
   .link--anchor:hover .link__icon--down { transform: rotate(180deg); }
 }

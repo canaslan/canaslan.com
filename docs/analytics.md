@@ -42,7 +42,7 @@ Umami automatically records production page views. Custom events use lowercase k
 | `contact-linkedin` | Open LinkedIn from Contact | `location=contact` |
 | `service-enquiry` | Start an email enquiry from a service page | `service=<slug>`, `duration=<minutes>` |
 | `home-see-work` | Open Work from the home hero's "See my work" link | `location=home` |
-| `nav-click` | Use a link in the site navigation (desktop sidebar or mobile menu), on any page | `destination=<link label, kebab-case; home for the door pill>`, `menu=desktop\|mobile` |
+| `nav-click` | Use a link in the site navigation (desktop sidebar or mobile menu), on any page | `destination=<link label without .md; home for can-aslan>`, `menu=desktop\|mobile` |
 
 To see how home visitors move on, filter the Events view by URL `/`: `home-see-work` plus `nav-click` broken down by `destination` (for example `work` or `contact`).
 

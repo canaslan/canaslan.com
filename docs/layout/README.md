@@ -64,8 +64,9 @@ Wider templates require a separately agreed column span and safe clearance from 
 - **Running text** (`p`, lists, blockquotes, captions) keeps to `content-reading-measure` (40em). Images, tables and headings can use the full column.
 - **Home** keeps its vertically centred hero. From 1024 px the navigation takes its own column and the hero is centred horizontally in the remaining space, not in columns 4–9. Below 1024 px the hero block is centred across the screen with its text left-aligned; on narrow phones the subtitle wraps, balanced, within the name's width (Can, December 2026).
 - **Wide content** (agreed with Can on 29 November 2026 for the Work page's project cards): a page with Layout's `wide` prop places its blocks on the page grid; blocks marked `.content-wide` span columns 4–11 (`content-wide-columns`, grid lines 4 / 12) and everything else stays in columns 4–9. Column 12 stays clear. At 1440 px the Work cards come out at 468 px each, the size their previews were designed at.
+- **Blog post margin** (requested by Can, December 2026): from 1024 px, a post's outline and margin notes sit to the right of the text, outside columns 4–9. They share one column at every width, 48–80 px from the text, and the outline fades out while a note passes it. Below 1024 px the outline is hidden and notes open under their line. The widths are worked out in `src/pages/blog/[slug].astro`.
 
-Every page uses this one placement, apart from the agreed wide content above. The former 1:2:1 sidebar grid, the 960 px content cap (`viewport.content-max`), the 1024 px wide-page cap, the `viewportGrid` page-start anchors and the 600 px InfoTable cap are retired.
+Every page uses this one placement, apart from the agreed wide content and blog post margin above. The former 1:2:1 sidebar grid, the 960 px content cap (`viewport.content-max`), the 1024 px wide-page cap, the `viewportGrid` page-start anchors and the 600 px InfoTable cap are retired.
 
 ## Tokens and implementation handoff
 

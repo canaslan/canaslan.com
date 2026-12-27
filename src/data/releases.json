@@ -1,0 +1,56 @@
+[
+  {
+    "version": "v1.7",
+    "name": "v1.7 — The blog moves in",
+    "date": "2026-12-27",
+    "notes": "## v1.7 — The blog moves in\n\nMy writing now lives on this site instead of Substack, starting with a first post: [What does your brand stand for?](https://canaslan.com/blog/what-does-your-brand-stand-for/)\n\n- **Blog:** posts have hashtags, and each hashtag has a page listing everything filed under it.\n- **RSS:** copy the feed's address from the Blog page into your RSS reader to get new posts there.\n- **Changelog:** these notes now have their own page, linked in the menu next to the version number.\n- **A menu like a folder listing:** pages are listed like files and folders. Opening Work shows its four product pages, and the changelog and colophon sit together under `site/`.\n- **Light and dark mode:** the switch now names the mode it changes to. Switching back to your device's own mode makes the site follow your device again.\n- **Contact:** clearer ways to get in touch, with buttons to book a call or send an email, and links to LinkedIn, GitHub and X."
+  },
+  {
+    "version": "v1.6",
+    "name": "v1.6 — A page for each product",
+    "date": "2026-12-24",
+    "notes": "## v1.6 — A page for each product\n\nThe Work page now has four cards, one per product, and each opens its own page.\n\n- **Four product pages:** Cambridge Insight, Cambridge OCR's insight platform, and the compensation review and workforce scheduling solutions for Kolay IK.\n- **More to see:** three compensation review screens, and three new animations for workforce scheduling: publishing a shift from desktop to phone, the mobile app, and how open shifts work.\n- **Easier keyboard use:** Tab now skips previews you can't interact with."
+  },
+  {
+    "version": "v1.5",
+    "name": "v1.5 — The decision path",
+    "date": "2026-12-20",
+    "notes": "## v1.5 — The decision path\n\nA new skyline of flowchart shapes runs along the bottom of the site. Grey outlines are options nobody has tested yet. Orange is a decision path being worked through: as it climbs, each decision (a diamond) fills solid orange, and the path ends in a filled outcome at the top. A short grey stub on every diamond marks the branch not taken.\n\n- **Home:** the full skyline sits behind the hero, kept clear of the navigation and text. A few paths climb at their own pace, and hovering near the skyline grows the nearby columns and runs their paths.\n- **Every other page:** ends with a quieter skyline, like a footer, that appears when you reach the bottom.\n- **Reduced motion:** with reduced motion switched on, the skyline is a still image with three decided paths.\n- Works in light and dark mode."
+  },
+  {
+    "version": "v1.4",
+    "name": "v1.4 — The Playground",
+    "date": "2026-12-16",
+    "notes": "## v1.4 — The Playground\n\n- **A new Playground page:** concepts, campaigns and visual experiments made for fun, away from client work. It sits in the menu after Readme, at canaslan.com/playground.\n- **Filter by kind:** All, Concepts, Campaigns and Visual pills show just the projects you want. Your choice stays in the address, so a filtered view can be shared.\n- **Every card is animated:**\n  - **Windows Ambience:** the volume flyout opens from the taskbar, a soundscape is browsed and played, and the headphones are turned down.\n  - **Windows 10 volume controls redesign:** the redesigned mixer opens, Spotify and then the speakers are turned down, and it closes.\n  - **#stayhome:** the people in the lit window take turns.\n  - **Apple MacBook campaign:** the headline comes into focus, the MacBook rises into place and the Apple logo signs off.\n  - **Acem takeaway tea cup:** the lid floats down towards the cups and back up.\n  - **Solar System gradients:** the planets orbit the Sun, starting where they really are today.\n- **Calm with reduced motion:** with reduced motion turned on, each card shows a still instead."
+  },
+  {
+    "version": "v1.3",
+    "name": "v1.3 — A mobile menu that opens from the button",
+    "date": "2026-12-01",
+    "notes": "## A mobile menu that opens from the button\n\n- **Mobile menu:** on phones and tablets the menu now stacks up from the bottom left, right above the button you tapped, instead of appearing at the top of the screen. It rises out of the button when it opens and settles back when it closes. With reduced motion it simply fades.\n- **Easier to tap:** every menu link and the theme toggle now responds to taps across at least 44px, with a little more space between rows.\n- **Menu button:** a lighter, orange menu icon with no box around it. The bottom of the page fades out behind it, so text never runs underneath.\n- **Home page:** on phones and tablets the name and subtitle sit in a centred block with their text aligned left, the subtitle wraps into even lines, and a new \"See my work\" link leads to the Work page.\n- **Readme:** the intro no longer fills the whole first screen and the \"Learn more\" link is gone. The story starts right below the headline, like the Work page."
+  },
+  {
+    "version": "v1.2",
+    "name": "v1.2 — The Work page, with project previews",
+    "date": "2026-12-01",
+    "notes": "## The Work page, with project previews\n\n- **Work samples:** nine project cards in a wider layout, two per row on large screens. Each has a live preview, a \"How might we…\" question, and the company, role and year.\n- **New previews:** an animated system design diagram that follows light and dark mode, hand-drawn salary approval sketches, an open shift walkthrough, and a sharp, redrawn before/after of the scheduling redesign you can drag.\n- **Clearer sections:** dividers between the work samples, Book a call and experience, with Book a call in its own panel.\n- **Book a call** button, opening cal.com in a new tab.\n- **Academic grounding:** the IT Product Design row links to the programme page.\n- **Accessibility:** every external link says it opens a new tab, the previews respect reduced motion, and the before/after sliders work with the keyboard.\n- **Selected text** uses a clearer orange.\n- **Readme:** a lighter sketch image and a refreshed mobile menu button."
+  },
+  {
+    "version": "v1.1.2",
+    "name": "v1.1.2 — Home page centring",
+    "date": "2026-11-28",
+    "notes": "The name and subtitle on the home page are now centred in the space beside the navigation, so the page looks balanced on desktop screens. Phones are unchanged."
+  },
+  {
+    "version": "v1.1.1",
+    "name": "v1.1.1 — Colophon wording and token cleanup",
+    "date": "2026-11-28",
+    "notes": "A small follow-up to v1.1.\n\n## Fixes\n\n- The Colophon now says the site is designed with the Can Aslan design system, not Figma.\n- The Readme headings' spacing and the menu icon's corners now come from design tokens. Nothing changes visually."
+  },
+  {
+    "version": "v1.1",
+    "name": "v1.1 — The Can Aslan design system",
+    "date": "2026-11-28",
+    "notes": "canaslan.com now follows the Can Aslan design system, which replaces Figma as the source of design. Every colour, type size, spacing and layout value comes from the [brand repo](https://github.com/canaslan/brand); the site no longer keeps its own copies.\n\n## New layout\n\n- On computers, content sits in the middle of a 12-column page grid: half the screen width, up to 1280px on very large screens. The menu stays at the top left and never covers the content.\n- Phones and tablets (below 1024px) use a single column with the menu behind the menu button.\n- Paragraphs keep to a comfortable reading width; images and tables use the full column.\n- If you enlarge your browser's text size, the site switches to the single-column layout instead of letting the menu overlap the page.\n\n## Refreshed components\n\n- **Buttons** in primary, secondary and utility styles, with a subtle press-down effect (off if you've asked your device for reduced motion).\n- **Links** give clearer hover feedback: a soft tint, a thicker underline, and arrows that nudge towards where they lead. Screen readers now hear when a link opens a new tab.\n- **Menu**: the current page uses the pale orange button style, corners are a little rounder, and the phone menu uses smaller items.\n- **Tables** are real tables for screen readers. On Contact, the whole row is clickable, not just the words. On phones, label-and-value tables stack the label above the value.\n- **Type**: headings and body text scale smoothly with the window, and grow a little on very large screens.\n- Link, focus and accent colours move to the corrected brand values, all checked against WCAG 2.2 AA contrast.\n\n## Fixes\n\n- \"Send email\" no longer opens an empty browser tab.\n- The Work page's education table no longer squeezes its labels on phones.\n- Page headlines are slightly larger on small screens so text can still be resized to 200%."
+  }
+]

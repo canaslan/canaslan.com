@@ -1,9 +1,11 @@
+import { getPosts, getTags, tagHref } from '../data/blog';
 import { products, productHref } from '../data/work';
 
 export const prerender = true;
 
 const indexableRoutes = [
   '/',
+  '/changelog/',
   '/colophon/',
   '/contact/',
   '/principles/',
@@ -12,11 +14,14 @@ const indexableRoutes = [
   '/readme/',
   '/playground/',
   '/research/',
+  '/blog/',
 ];
 
-export function GET({ site }: { site: URL | undefined }) {
+export async function GET({ site }: { site: URL | undefined }) {
   const origin = site ?? new URL('https://canaslan.com');
-  const urls = indexableRoutes
+  const posts = (await getPosts()).filter((post) => !post.data.draft);
+  const tagRoutes = getTags(posts).map(({ tag }) => tagHref(tag));
+  const urls = [...indexableRoutes, ...posts.map((post) => `/blog/${post.id}/`), ...tagRoutes]
     .map((route) => `  <url><loc>${new URL(route, origin)}</loc></url>`)
     .join('\n');
   const body = [

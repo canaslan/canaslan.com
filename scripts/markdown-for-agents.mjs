@@ -11,7 +11,7 @@ import TurndownService from 'turndown';
 const REMOVE = [
   'script', 'style', 'noscript', 'template', 'svg', 'iframe', 'button', 'canvas',
   'video', 'audio', 'form', 'dialog', 'source',
-  '[aria-hidden="true"]', '[hidden]', '.link__sr', 'nav[aria-label="Breadcrumb"]',
+  '[aria-hidden="true"]', '[hidden]', '.link__sr', 'nav[aria-label="Breadcrumb"]', '.post-outline',
 ];
 
 async function htmlFiles(dir) {
@@ -79,6 +79,23 @@ function makeTurndown(site) {
     replacement: () => ' ',
   });
 
+  // Blog side notes sit inside the sentence that cites them: turn each back into a Markdown
+  // footnote, with the notes listed at the end of the page (see writeMarkdownCopies).
+  const hasClass = (node, name) => node.nodeType === 1 && node.classList.contains(name);
+  td.addRule('sidenoteNumbers', {
+    filter: (node) => hasClass(node, 'sidenote-ref__number'),
+    replacement: (content) => `[^${content.trim()}]`,
+  });
+  td.addRule('sidenotes', {
+    filter: (node) => hasClass(node, 'sidenote'),
+    replacement: (content, node) => {
+      const number = node.querySelector('.sidenote__number')?.textContent.trim();
+      const text = content.replace(/\s+/g, ' ').trim().replace(new RegExp(`^${number}\\s*`), '');
+      td.sidenotes.push(`[^${number}]: ${text}`);
+      return '';
+    },
+  });
+
   // InfoTable: a heading row then label/value rows. Reads best as a list.
   td.addRule('infoTable', {
     filter: 'table',
@@ -118,7 +135,10 @@ export async function writeMarkdownCopies(distDir, site) {
     const url = new URL(route === '/' ? '/' : `${route}/`, site).href;
     const title = attr(html, /<title>([^<]*)<\/title>/);
     const description = attr(html, /<meta name="description" content="([^"]*)"/);
-    const body = td.turndown(content)
+    td.sidenotes = [];
+    const text = td.turndown(content);
+    const body = [text, ...new Set(td.sidenotes)].join('\n\n')
+      .replace(/(\[\^\d+\])  +/g, '$1 ')
       .replace(/\n{3,}/g, '\n\n')
       .trim();
     const frontMatter = [

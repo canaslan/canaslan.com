@@ -13,3 +13,65 @@ const { pathname, id = 'site-nav', size = 'M' } = Astro.props;
 <div data-nosnippet>
   <SiteNav pathname={pathname} id={id} size={size} />
 </div>
+
+{size === 'M' && (
+  <script is:inline>
+    /*
+     * Opens and closes the tree's folders with motion. Every click loads a new page, already
+     * drawn in its final state, so this compares the open folder with the previous page's and
+     * plays only the difference: nothing moves on a first visit, a reload, or between two pages
+     * of the same folder. Inline, so it starts before the first paint and nothing jumps.
+     */
+    (function () {
+      var key = 'nav-open-folder';
+      var folders = Array.from(document.querySelectorAll('.sidebar [data-nav-folder]'));
+      var current = folders.find(function (folder) { return !folder.classList.contains('is-closed'); });
+      var open = current ? current.dataset.navFolder : '';
+      var previous = null;
+
+      function remember() {
+        try { sessionStorage.setItem(key, open); } catch { /* No storage: no motion. */ }
+      }
+      try { previous = sessionStorage.getItem(key); } catch { /* No storage: no motion. */ }
+      remember();
+      // Back and forward can restore a page without running this again.
+      window.addEventListener('pageshow', function (event) { if (event.persisted) remember(); });
+
+      if (previous === null || previous === open) return;
+
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var ease = 'cubic-bezier(0.23, 1, 0.32, 1)'; // The mobile menu's curve.
+      var stagger = [0, 35, 65, 90];
+
+      folders.forEach(function (folder) {
+        var opening = folder.dataset.navFolder === open;
+        var closing = folder.dataset.navFolder === previous;
+        // The sidebar isn't displayed below 64em.
+        if ((!opening && !closing) || !folder.getClientRects().length) return;
+
+        if (!reduced) {
+          var full = folder.scrollHeight + 'px';
+          folder.style.overflow = 'hidden';
+          folder.animate(
+            { height: opening ? ['0px', full] : [full, '0px'], visibility: ['visible', 'visible'] },
+            { duration: opening ? 240 : 180, easing: ease },
+          ).onfinish = function () { folder.style.overflow = ''; };
+        }
+
+        // The names step out from the line one after another; they leave together.
+        folder.querySelectorAll('.site-nav__pill').forEach(function (pill, index) {
+          if (opening) {
+            pill.animate(
+              reduced
+                ? { opacity: [0, 1] }
+                : { opacity: [0, 1], transform: ['translateX(-6px)', 'none'] },
+              { duration: 180, delay: reduced ? 0 : stagger[Math.min(index, 3)], easing: ease, fill: 'backwards' },
+            );
+          } else if (!reduced) {
+            pill.animate({ opacity: [1, 0] }, { duration: 120, easing: ease, fill: 'forwards' });
+          }
+        });
+      });
+    })();
+  </script>
+)}

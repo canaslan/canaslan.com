@@ -1,43 +1,63 @@
+import type { ProductSlug } from './work';
+
 export type SiteNavLink = {
   label: string;
-  href: string;
-  icon?: 'door';
+  /** Left out for a folder that only groups pages and is not a page itself ("site/"). */
+  href?: string;
   external?: boolean;
+  /** Muted text after the label, inside the link. */
+  note?: string;
+  /** Always show the children. Otherwise they show only while the visitor is in the section. */
+  open?: boolean;
   /** A further level of the tree. Rendered as a nested list with the same connectors. */
   children?: SiteNavLink[];
 };
 
-export const siteVersion = 'v1.6';
+export const siteVersion = 'v1.7';
 
 export const siteStatus = 'Available for hire';
 
-/** The sidebar tree: one root, "Can Aslan", with the sections as its children. */
-export const siteNav: SiteNavLink = {
-  label: 'Can Aslan',
-  href: '/',
-  icon: 'door',
-  children: [
-    {
-      label: 'Work',
-      href: '/work/',
-      ...(import.meta.env.DEV
-        ? { children: [{ label: 'Projects', href: '/work/projects/' }] }
-        : {}),
-    },
-    { label: 'Principles', href: '/principles/' },
-    { label: 'Readme', href: '/readme/' },
-    { label: 'Playground', href: '/playground/' },
-    { label: 'Blog', href: 'https://canaslan.substack.com/', external: true },
-    { label: 'Contact', href: '/contact/' },
-  ],
-};
+const productPages: ProductSlug[] = [
+  'cambridge-insight',
+  'ocr-insight-platform',
+  'compensation-review',
+  'workforce-scheduling',
+];
+
+/** The sidebar, as a directory listing with no root: the home page is its first entry. */
+export const siteNav: SiteNavLink[] = [
+  { label: 'can-aslan', href: '/' },
+  {
+    label: 'work',
+    href: '/work/',
+    children: [
+      ...productPages.map((slug) => ({ label: slug, href: `/work/${slug}/` })),
+      ...(import.meta.env.DEV ? [{ label: 'projects', href: '/work/projects/' }] : []),
+    ],
+  },
+  { label: 'principles', href: '/principles/' },
+  { label: 'readme.md', href: '/readme/' },
+  { label: 'playground', href: '/playground/' },
+  { label: 'blog', href: '/blog/' },
+  { label: 'contact', href: '/contact/' },
+  {
+    label: 'site',
+    open: true,
+    children: [
+      { label: 'changelog', href: '/changelog/', note: siteVersion },
+      { label: 'colophon', href: '/colophon/' },
+    ],
+  },
+];
 
 function flatten(link: SiteNavLink): SiteNavLink[] {
   return [link, ...(link.children ?? []).flatMap(flatten)];
 }
 
 /** Every link in the tree, in tree order. */
-export const siteNavLinks: SiteNavLink[] = flatten(siteNav);
+export const siteNavLinks = siteNav
+  .flatMap(flatten)
+  .filter((link): link is SiteNavLink & { href: string } => Boolean(link.href));
 
 export function normalizePath(pathname: string) {
   return pathname.endsWith('/') && pathname.length > 1
@@ -80,6 +100,7 @@ export function isNavActive(
   if (target === '/work' && current.startsWith('/work/')) {
     return !siteNavLinks.some((item) => normalizePath(item.href) === current);
   }
+  if (target === '/blog' && current.startsWith('/blog/')) return true;
 
   if (target === '/') {
     return current === '/' && !currentHash;

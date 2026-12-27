@@ -1,12 +1,13 @@
 ---
-// Link: external (outward arrow, new tab), internal (forward arrow), inline (underlined, in body
+// Link: external (outward arrow, new tab), internal (forward arrow), back (arrow first, to a parent
+// page), inline (underlined, in body
 // text) and anchor (Back to top, Scroll down). Styles live in links.css so prose and Markdown
 // anchors (.inline-link) share them. Follows the design system's Link guidelines.
 import '../styles/links.css';
 
 interface Props {
   href?: string;
-  type?: 'external' | 'internal' | 'inline' | 'anchor';
+  type?: 'external' | 'internal' | 'back' | 'inline' | 'anchor';
   size?: 'L' | 'M' | 'S';
   direction?: 'up' | 'down';
   newTab?: boolean;
@@ -25,7 +26,7 @@ const {
 } = Astro.props;
 
 const newTab = Boolean(href) && (newTabProp ?? type === 'external');
-const icon = type === 'external' ? 'outward' : type === 'internal' ? 'forward' : type === 'anchor' ? direction : null;
+const icon = type === 'external' ? 'outward' : type === 'internal' ? 'forward' : type === 'back' ? 'back' : type === 'anchor' ? direction : null;
 const Element = href ? 'a' : 'button';
 ---
 
@@ -37,6 +38,7 @@ const Element = href ? 'a' : 'button';
   rel={newTab ? 'noopener noreferrer' : undefined}
   {...attributes}
 >
+  {icon === 'back' && <span class="link__icon link__icon--back" aria-hidden="true"></span>}
   <span class="link__label"><slot /></span>{newTab && <span class="link__sr"> (opens in a new tab)</span>}
-  {icon && <span class:list={['link__icon', `link__icon--${icon}`]} aria-hidden="true"></span>}
+  {icon && icon !== 'back' && <span class:list={['link__icon', `link__icon--${icon}`]} aria-hidden="true"></span>}
 </Element>
