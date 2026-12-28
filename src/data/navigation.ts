@@ -13,7 +13,7 @@ export type SiteNavLink = {
   children?: SiteNavLink[];
 };
 
-export const siteVersion = 'v1.7';
+export const siteVersion = 'v1.8';
 
 export const siteStatus = 'Available for hire';
 
