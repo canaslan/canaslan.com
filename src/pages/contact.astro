@@ -30,16 +30,16 @@ const contactLinks = [
     analyticsLocation: 'contact',
   },
 ];
+
+const trail = [
+  { label: 'Can Aslan', href: '/' },
+  { label: 'Contact', current: true },
+];
 ---
 
-<Layout title="Contact — Can Aslan" description="Book a 15-minute call or email Can Aslan about product design, futures thinking, ambitious product ideas and collaborations.">
+<Layout trail={trail} title="Contact — Can Aslan" description="Book a 15-minute call or email Can Aslan about product design, futures thinking, ambitious product ideas and collaborations.">
   <div class="contact-page editorial-page">
-    <Breadcrumb
-      items={[
-        { label: 'Can Aslan', href: '/' },
-        { label: 'Contact', current: true },
-      ]}
-    />
+    <Breadcrumb items={trail} />
 
     <section class="contact-intro" aria-labelledby="contact-heading">
       <header class="contact-intro__header">

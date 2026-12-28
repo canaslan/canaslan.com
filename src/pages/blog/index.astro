@@ -10,14 +10,16 @@ const posts = await getPosts();
 const tags = getTags(posts);
 // Always the live address, so a copy made from a preview still works in a feed reader.
 const feedUrl = new URL('/blog/rss.xml', Astro.site).toString();
+
+const trail = [
+  { label: 'Can Aslan', href: '/' },
+  { label: 'Blog', current: true },
+];
 ---
 
-<Layout title="Blog — Can Aslan" description="Writing and notes by Can Aslan on design, systems, and practice.">
+<Layout trail={trail} title="Blog — Can Aslan" description="Writing and notes by Can Aslan on design, systems, and practice.">
   <div class="blog-page editorial-page">
-    <Breadcrumb items={[
-      { label: 'Can Aslan', href: '/' },
-      { label: 'Blog', current: true },
-    ]} />
+    <Breadcrumb items={trail} />
     <h1>Blog</h1>
     <p class="blog-intro">Writing and notes on design, systems, and practice.</p>
     <div class="blog-feed" data-feed hidden>

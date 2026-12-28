@@ -129,7 +129,9 @@ function initMobileNav() {
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const drawer = document.querySelector<HTMLElement>('[data-menu-drawer]');
 
-  if (!toggle || !drawer) return;
+  const modal = document.querySelector<HTMLElement>('[data-menu-modal]');
+
+  if (!toggle || !drawer || !modal) return;
 
   toggle.addEventListener('click', () => {
     if (!isMobileViewport()) return;
@@ -152,8 +154,9 @@ function initMobileNav() {
       event.preventDefault();
       setMenuOpen(false);
     } else if (event.key === 'Tab') {
-      // Include the visible close toggle, which is part of the dialog wrapper.
-      const controls = [toggle, ...drawer.querySelectorAll<HTMLElement>('a[href], button:not(:disabled)')];
+      // The whole dialog wrapper: the bar's trail and close button, then the menu.
+      const controls = [...modal.querySelectorAll<HTMLElement>('a[href], button:not(:disabled)')]
+        .filter((control) => control.getClientRects().length > 0);
       const index = controls.indexOf(document.activeElement as HTMLElement);
       if (event.shiftKey && index <= 0) {
         event.preventDefault();
@@ -176,8 +179,17 @@ function initMobileNav() {
   }
 }
 
+// The top bar gets a line under it once the page has scrolled beneath it.
+function initMobileBar() {
+  const bar = document.querySelector<HTMLElement>('[data-mobile-bar]');
+  const update = () => bar?.toggleAttribute('data-scrolled', window.scrollY > 0);
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+}
+
 initThemeToggle();
 updateNavClocks();
 setInterval(updateNavClocks, 1000);
 initMobileNav();
+initMobileBar();
 initNavActiveStates();

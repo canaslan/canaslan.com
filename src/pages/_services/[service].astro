@@ -11,10 +11,17 @@ export function getStaticPaths() {
 }
 const { service } = Astro.props;
 const title = service.slug === 'second-opinion' ? 'Second opinion' : service.title;
+
+const trail = [
+  { label: 'Can Aslan', href: '/' },
+  { label: 'Work', href: '/work/' },
+  { label: 'Services', href: '/services/' },
+  { label: title, current: true },
+];
 ---
-<Layout title={`${title} — Can Aslan`} description={service.tagline}>
+<Layout trail={trail} title={`${title} — Can Aslan`} description={service.tagline}>
   <article class="services-page service-detail" id="top">
-    <Breadcrumb items={[{ label: 'Can Aslan', href: '/' }, { label: 'Work', href: '/work/' }, { label: 'Services', href: '/services/' }, { label: title, current: true }]} />
+    <Breadcrumb items={trail} />
     <h1>{title}</h1>
     <section class="service-copy" aria-labelledby="audience-heading">
       <h2 id="audience-heading">Who it is for</h2>

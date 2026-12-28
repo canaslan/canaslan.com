@@ -16,18 +16,21 @@ function element() {
     removeAttribute(name) { delete this.attrs[name]; },
     addEventListener(name, fn) { this[name] = fn; },
     focus() { document.activeElement = this; },
+    getClientRects() { return this.unrendered ? [] : [{}]; },
   };
 }
 const toggle = element(), drawer = element(), modal = element(), label = element();
 const shell = element(), skip = element(), desktopLink = element();
+const trailHidden = element(), trailLink = element();
 const first = element(), last = element();
+trailHidden.unrendered = true;
 drawer.hidden = true;
 drawer.querySelector = () => first;
-drawer.querySelectorAll = () => [first, last];
+modal.querySelectorAll = () => [trailHidden, trailLink, toggle, first, last];
 document.querySelector = (selector) => ({
   '[data-menu-toggle]': toggle, '[data-menu-drawer]': drawer,
   '[data-menu-modal]': modal, '[data-menu-toggle-label]': label,
-  '.sidebar a[aria-current="page"], .sidebar a[href]': desktopLink,
+  '.sidebar a[aria-current], .sidebar a[href]': desktopLink,
 })[selector];
 document.querySelectorAll = () => [shell, skip];
 document.body = { toggleAttribute() {} };
@@ -37,7 +40,7 @@ const window = {
 };
 let source = readFileSync(new URL('../src/scripts/nav.ts', import.meta.url), 'utf8');
 source = source.replace(/^import .*;\n/gm, '').split('\ninitThemeToggle();')[0];
-const context = vm.createContext({ document, window, viewport: { viewport: { 'mobile-max': { $value: 768 } } } });
+const context = vm.createContext({ document, window, layout: { viewport: { 'mobile-max': { $value: 768 } } } });
 vm.runInContext(stripTypeScriptTypes(source), context);
 vm.runInContext('initMobileNav()', context);
 const key = (value, shiftKey = false) => {
@@ -53,7 +56,7 @@ assert.ok(shell.inert && skip.inert);
 assert.equal(document.activeElement, first);
 last.focus();
 assert.ok(key('Tab').prevented);
-assert.equal(document.activeElement, toggle);
+assert.equal(document.activeElement, trailLink);
 assert.ok(key('Tab', true).prevented);
 assert.equal(document.activeElement, last);
 key('Escape');

@@ -35,18 +35,18 @@ const gear = [
   { label: 'Bag', value: 'Urth Arkose Camera Backpack Set' },
 ];
 const interests = ['The Moon', 'Any shade of orange', 'The 80s and 90s'];
+
+const trail = [
+  { label: 'Can Aslan', href: '/' },
+  { label: 'Readme', current: true },
+];
 ---
 
-<Layout title="Readme — Can Aslan" description="The origin story, side quests, tools, and interests of Can Aslan.">
+<Layout trail={trail} title="Readme — Can Aslan" description="The origin story, side quests, tools, and interests of Can Aslan.">
   <div class="readme-page" id="readme-top">
     <section class="readme-intro" aria-labelledby="readme-heading">
       <header class="readme-intro__header">
-        <Breadcrumb
-          items={[
-            { label: 'Can Aslan', href: '/' },
-            { label: 'Readme', current: true },
-          ]}
-        />
+        <Breadcrumb items={trail} />
         <h1 id="readme-heading">
           <span>Can Aslan is a 90s kid,</span>
           <span>product designer</span>

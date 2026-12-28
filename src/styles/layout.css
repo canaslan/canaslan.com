@@ -2,7 +2,8 @@
  * Page layout, per the layout contract (docs/layout/README.md and the brand book).
  *
  * Below 1024px (viewport-m): the mobile shell. One column, 16px margins
- * (page-margin-mobile), navigation in the overlay menu.
+ * (page-margin-mobile), a fixed top bar with the page trail and the menu button, and
+ * navigation in the overlay menu.
  *
  * From 1024px: a 12-column grid across the whole page, with no margins or gutters.
  * Main content sits in columns 4-9 (content-main-columns): half the viewport,
@@ -25,6 +26,7 @@
 :root {
   --page-top: var(--spacing-3);
   --page-heading-gap: var(--spacing-3);
+  --mobile-bar-height: var(--spacing-7);
 }
 
 .app-shell {
@@ -64,6 +66,14 @@
 
 /* Mobile shell: overlay navigation blurs the page in place. */
 @media (width < 64em) {
+  /* Pages start below the top bar, and jumps and keyboard focus stop clear of it. Home's
+     hero is centred on the whole screen, so it keeps its own padding. */
+  html { scroll-padding-top: var(--mobile-bar-height); }
+
+  .app-shell:not(.app-shell--home) .content-area {
+    padding-top: var(--mobile-bar-height);
+  }
+
   body[data-menu-open] {
     overflow: hidden;
   }

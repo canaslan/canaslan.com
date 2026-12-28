@@ -1,14 +1,18 @@
 ---
+import Breadcrumb, { type BreadcrumbItem } from './Breadcrumb.astro';
 import Sidebar from './Sidebar.astro';
 
 interface Props {
   pathname: string;
+  trail?: BreadcrumbItem[];
 }
 
-const { pathname } = Astro.props;
+const { pathname, trail } = Astro.props;
 ---
 
 <div data-menu-modal>
+<div class="mobile-bar" data-mobile-bar>
+{trail && <Breadcrumb items={trail} bar />}
 <button
   type="button"
   class="mobile-menu-toggle"
@@ -19,6 +23,7 @@ const { pathname } = Astro.props;
   <span class="mobile-menu-toggle__icon" aria-hidden="true"></span>
   <span class="sr-only" data-menu-toggle-label>Open menu</span>
 </button>
+</div>
 
 <div class="mobile-overlay" id="mobile-nav-overlay" hidden data-menu-drawer>
   <div class="mobile-overlay__scrim" data-menu-close aria-hidden="true"></div>
@@ -31,28 +36,50 @@ const { pathname } = Astro.props;
 
 <style>
   /*
-   * Menu button: the accent icon on a small solid chip in the page colour, edged with a
-   * 1px border, so it reads the same over any content scrolling past. The 48px chip is
-   * the tap area (above the 44px minimum).
+   * Top bar: the page trail on the left, the menu icon on the right. Solid page colour, with
+   * a line under it once the page has scrolled. It stays above the open menu, so the icon
+   * can close it.
    */
-  .mobile-menu-toggle {
-    display: none;
+  .mobile-bar {
     position: fixed;
-    left: var(--spacing-3);
-    bottom: var(--spacing-3);
+    inset: 0 0 auto;
     z-index: 120;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    height: var(--mobile-bar-height);
+    /* The trail's 4px padding and the space around the icon are pulled back, so both line up
+       with the page margins. */
+    padding-inline:
+      calc(var(--page-margin-mobile) - var(--spacing-1))
+      calc(var(--page-margin-mobile) - (var(--icon-size-mobile-menu-button) - var(--icon-size-l)) / 2);
+    background: var(--surface-default);
+  }
+
+  .mobile-bar[data-scrolled] {
+    box-shadow: 0 var(--border-width-1) 0 var(--border-default);
+  }
+
+  .mobile-bar :global(.breadcrumb) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Menu button: the plain three-line icon in a 48px tap area (above the 44px minimum). */
+  .mobile-menu-toggle {
+    display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
     width: var(--icon-size-mobile-menu-button);
     height: var(--icon-size-mobile-menu-button);
+    margin-inline-start: auto;
     padding: 0;
     border: 0;
     border-radius: var(--radius-medium);
-    background: var(--surface-default);
-    box-shadow: inset 0 0 0 var(--border-width-1) var(--border-default);
-    color: var(--icon-accent);
+    background: transparent;
+    color: var(--text-primary);
     cursor: pointer;
-    filter: none;
     -webkit-tap-highlight-color: transparent;
     transition:
       background-color 120ms ease,
@@ -72,7 +99,7 @@ const { pathname } = Astro.props;
 
   .mobile-menu-toggle:focus-visible {
     outline: var(--border-width-2) solid var(--border-focus);
-    outline-offset: var(--border-width-2);
+    outline-offset: calc(-1 * var(--border-width-2));
   }
 
   /* 24px icon: three 2px lines with rounded ends, 7px apart; they cross into an ✕. */
@@ -149,28 +176,26 @@ const { pathname } = Astro.props;
   }
 
   /*
-   * Transparent nav stack, no panel surface. It sits on top of the menu
-   * button so it opens from the button: the stack's own padding gives the gap above it.
-   * Taller than the space (a phone in landscape), it is capped and scrolls from the top.
+   * Transparent nav stack, no panel surface. It hangs from the top bar: the stack's own
+   * padding gives the gap below it. Taller than the space, it is capped and scrolls.
    */
   .mobile-overlay__nav {
-    --menu-nav-bottom: calc(var(--spacing-3) + var(--icon-size-mobile-menu-button));
     position: absolute;
     left: 0;
-    bottom: var(--menu-nav-bottom);
+    top: var(--mobile-bar-height);
     z-index: 1;
     width: fit-content;
     max-width: min(var(--viewport-mobile-drawer-width), var(--viewport-mobile-drawer-max), 88vw);
     height: auto;
-    max-height: calc(100% - var(--menu-nav-bottom));
+    max-height: calc(100% - var(--mobile-bar-height));
     overflow: auto;
     overscroll-behavior: contain;
     background: transparent;
     pointer-events: auto;
     filter: none;
-    /* Grows out of the button's corner. */
-    transform-origin: bottom left;
-    transform: translateY(var(--spacing-2)) scale(0.97);
+    /* Drops out of the bar. */
+    transform-origin: top;
+    transform: translateY(calc(-1 * var(--spacing-2))) scale(0.97);
     opacity: 0;
     transition:
       transform var(--menu-exit) var(--menu-ease),
@@ -190,7 +215,7 @@ const { pathname } = Astro.props;
     }
 
     .mobile-overlay:not([hidden]) .mobile-overlay__nav {
-      transform: translateY(var(--spacing-2)) scale(0.97);
+      transform: translateY(calc(-1 * var(--spacing-2))) scale(0.97);
       opacity: 0;
     }
   }
@@ -234,7 +259,7 @@ const { pathname } = Astro.props;
 
   /* Desktop navigation from viewport-m (1024px). */
   @media (min-width: 64em) {
-    .mobile-menu-toggle,
+    .mobile-bar,
     .mobile-overlay {
       display: none !important;
     }
@@ -254,10 +279,6 @@ const { pathname } = Astro.props;
     :global(body[data-menu-open]) .mobile-menu-toggle__icon::after {
       top: 0;
       transform: rotate(-45deg);
-    }
-
-    .mobile-menu-toggle {
-      display: inline-flex;
     }
   }
 </style>

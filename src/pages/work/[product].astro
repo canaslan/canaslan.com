@@ -22,15 +22,17 @@ const screenImage = (file: string) => {
   return image;
 };
 const others = products.filter(({ slug }) => slug !== product.slug);
+
+const trail = [
+  { label: 'Can Aslan', href: '/' },
+  { label: 'Work', href: '/work/' },
+  { label: product.name, current: true },
+];
 ---
-<Layout title={`${product.name} — Can Aslan`} description={product.intro}>
+<Layout trail={trail} title={`${product.name} — Can Aslan`} description={product.intro}>
   <div class="product-page" id="top" tabindex="-1">
     <header class="product-intro">
-      <Breadcrumb items={[
-        { label: 'Can Aslan', href: '/' },
-        { label: 'Work', href: '/work/' },
-        { label: product.name, current: true },
-      ]} />
+      <Breadcrumb items={trail} />
       <h1>{product.name}</h1>
       <p class="product-summary">{product.intro}</p>
       <p class="product-meta">{meta.map((part, i) => <><span>{part}{i < meta.length - 1 && ' ·'}</span>{i < meta.length - 1 && ' '}</>)}</p>

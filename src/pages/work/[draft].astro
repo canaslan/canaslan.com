@@ -14,15 +14,17 @@ import chartRedesign from '../../assets/projects/chart-redesign.html?raw';
 export function getStaticPaths() {
   return import.meta.env.DEV ? [{ params: { draft: 'projects' } }] : [];
 }
+
+const trail = [
+  { label: 'Can Aslan', href: '/' },
+  { label: 'Work', href: '/work/' },
+  { label: 'Projects', current: true },
+];
 ---
-<Layout title="Projects — Can Aslan" description="Projects by Can Aslan." noindex>
+<Layout trail={trail} title="Projects — Can Aslan" description="Projects by Can Aslan." noindex>
   <div class="projects-page editorial-page" id="projects-top" tabindex="-1">
     <header>
-      <Breadcrumb items={[
-        { label: 'Can Aslan', href: '/' },
-        { label: 'Work', href: '/work/' },
-        { label: 'Projects', current: true },
-      ]} />
+      <Breadcrumb items={trail} />
       <h1>Projects</h1>
     </header>
 

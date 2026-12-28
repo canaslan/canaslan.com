@@ -15,11 +15,16 @@ const inlinePreviews: Record<string, string> = {};
 for (const [path, load] of Object.entries(rawPreviews)) inlinePreviews[path] = await load();
 const categoryLabel = Object.fromEntries(playgroundCategories.map(({ id, label }) => [id, label]));
 const filterOptions = [{ value: 'all', label: 'All' }, ...playgroundCategories.map(({ id, label }) => ({ value: id, label }))];
+
+const trail = [
+  { label: 'Can Aslan', href: '/' },
+  { label: 'Playground', current: true },
+];
 ---
-<Layout title="Playground — Can Aslan" description="Interfaces, campaigns and graphic design by Can Aslan, made away from client work." wide>
+<Layout trail={trail} title="Playground — Can Aslan" description="Interfaces, campaigns and graphic design by Can Aslan, made away from client work." wide>
   <div class="playground-page" id="top">
     <header class="playground-intro">
-      <Breadcrumb items={[{ label: 'Can Aslan', href: '/' }, { label: 'Playground', current: true }]} />
+      <Breadcrumb items={trail} />
       <h1>Playground</h1>
       <p class="playground-summary">{playgroundIntro}</p>
     </header>
