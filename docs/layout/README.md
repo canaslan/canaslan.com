@@ -58,7 +58,7 @@ Wider templates require a separately agreed column span and safe clearance from 
 
 [src/styles/layout.css](../../src/styles/layout.css) implements the contract with brand tokens from `src/tokens/brand/layout.tokens.json`:
 
-- **Below 1024 px** (`viewport-m`, written as `64em` in media queries): the mobile shell. One column, `page-margin-mobile` (16 px) on both sides, desktop navigation hidden and the overlay menu shown. [nav.ts](../../src/scripts/nav.ts) switches the overlay at the same width (`viewport.mobile-max`).
+- **Below 1024 px** (`viewport-m`, written as `64em` in media queries): the mobile shell. One column, `page-margin-mobile` (16 px) on both sides, desktop navigation hidden, and a fixed 56 px top bar (`--mobile-bar-height`) with the page trail and the overlay menu's button. Content starts below the bar, except Home's centred hero. [nav.ts](../../src/scripts/nav.ts) switches the overlay at the same width (`viewport.mobile-max`).
 - **From 1024 px:** `.content-area` is a 12-track grid (`columns-desktop`) with zero margins and gutters (`page-margin-desktop`). `.content-main` spans `content-main-columns` (grid lines 4 / 10), so it is half the viewport. The grid's width is capped at twice `content-max-width`, so above 2560 px the main column stays at 1280 px and the grid centres.
 - **Navigation** is fixed at the top left with its own 16 px inset, outside the grid. Its width does not move the grid; the first three columns keep it clear of the content.
 - **Running text** (`p`, lists, blockquotes, captions) keeps to `content-reading-measure` (40em). Images, tables and headings can use the full column.

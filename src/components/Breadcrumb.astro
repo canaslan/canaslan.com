@@ -11,12 +11,14 @@ interface Props {
   items: BreadcrumbItem[];
   size?: 'M' | 'S';
   label?: string;
+  /** In the mobile top bar: one line, the last two levels on phones, long titles cut with an ellipsis. */
+  bar?: boolean;
 }
 
-const { items, size = 'M', label = 'Breadcrumb' } = Astro.props;
+const { items, size = 'M', label = 'Breadcrumb', bar = false } = Astro.props;
 ---
 
-<nav class:list={['breadcrumb', `breadcrumb--${size}`]} aria-label={label}>
+<nav class:list={['breadcrumb', `breadcrumb--${size}`, bar ? 'breadcrumb--bar' : 'breadcrumb--page']} aria-label={label}>
   <ol>
     {
       items.map((item, index) => {
@@ -111,4 +113,47 @@ const { items, size = 'M', label = 'Breadcrumb' } = Astro.props;
 
   .breadcrumb__current { color: var(--text-primary); }
   .breadcrumb__separator { color: var(--text-tertiary); }
+
+  /* Below 1024px the trail shows in the top bar instead. This one takes no height but stays
+     in the layout, so every page keeps the same gap above its heading. */
+  @media (width < 64em) {
+    .breadcrumb--page {
+      visibility: hidden;
+      height: 0;
+      overflow: hidden;
+    }
+  }
+
+  .breadcrumb--bar ol { flex-wrap: nowrap; }
+  .breadcrumb--bar li { flex-shrink: 0; }
+
+  .breadcrumb--bar li:last-child {
+    flex-shrink: 1;
+  }
+
+  .breadcrumb--bar .breadcrumb__current {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Taps count across at least 44px of height, like the menu's links. */
+  .breadcrumb--bar .breadcrumb__link {
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .breadcrumb--bar .breadcrumb__link::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+
+  @media (width < 48em) {
+    .breadcrumb--bar li:nth-last-child(n + 3) { display: none; }
+  }
 </style>

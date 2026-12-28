@@ -5,13 +5,15 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import PrincipleHeader from '../components/PrincipleHeader.astro';
 
 import principles from '../data/principles.json';
+
+const trail = [
+  { label: 'Can Aslan', href: '/' },
+  { label: 'Principles', current: true },
+];
 ---
-<Layout title="Principles — Can Aslan" description="The principles behind Can Aslan's work.">
+<Layout trail={trail} title="Principles — Can Aslan" description="The principles behind Can Aslan's work.">
   <div class="principles-page editorial-page">
-    <Breadcrumb items={[
-      { label: 'Can Aslan', href: '/' },
-      { label: 'Principles', current: true },
-    ]} />
+    <Breadcrumb items={trail} />
     <h1 class="sr-only">Principles</h1>
     <ul class="principles-list" aria-label="Principles">
       {principles.map((principle) => <li><PrincipleHeader {...principle} /></li>)}

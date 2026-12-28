@@ -3,14 +3,16 @@ import Layout from '../layouts/Layout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import Link from '../components/Link.astro';
 import { changelog } from '../data/changelog';
+
+const trail = [
+  { label: 'Can Aslan', href: '/' },
+  { label: 'Changelog', current: true },
+];
 ---
 
-<Layout title="Changelog — Can Aslan" description="What changed on Can Aslan’s website, version by version.">
+<Layout trail={trail} title="Changelog — Can Aslan" description="What changed on Can Aslan’s website, version by version.">
   <article class="changelog-page editorial-page">
-    <Breadcrumb items={[
-      { label: 'Can Aslan', href: '/' },
-      { label: 'Changelog', current: true },
-    ]} />
+    <Breadcrumb items={trail} />
     <h1>Changelog</h1>
     <p class="changelog-intro">What changed on this site, version by version. The same notes are on <Link href="https://github.com/canaslan/canaslan.com/releases" newTab>GitHub</Link>.</p>
 

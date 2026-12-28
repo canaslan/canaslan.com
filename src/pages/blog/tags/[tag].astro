@@ -19,19 +19,21 @@ export async function getStaticPaths() {
 const { tag, tags, posts } = Astro.props as { tag: string; tags: string[]; posts: BlogPost[] };
 const count = posts.length === 1 ? '1 post' : `${posts.length} posts`;
 const onlyDrafts = posts.every((post) => post.data.draft);
+
+const trail = [
+  { label: 'Can Aslan', href: '/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: `#${tag}`, current: true },
+];
 ---
 
-<Layout
+<Layout trail={trail}
   title={`#${tag} — Blog — Can Aslan`}
   description={`Posts by Can Aslan tagged #${tag}.`}
   noindex={onlyDrafts}
 >
   <div class="tag-page editorial-page">
-    <Breadcrumb items={[
-      { label: 'Can Aslan', href: '/' },
-      { label: 'Blog', href: '/blog/' },
-      { label: `#${tag}`, current: true },
-    ]} />
+    <Breadcrumb items={trail} />
     <h1><span class="tag-hash" aria-hidden="true">#</span>{tag}</h1>
     <p class="tag-intro">{count} tagged #{tag}.</p>
     <Hashtags tags={tags} current={tag} label="Browse by tag" class="tag-tags" />

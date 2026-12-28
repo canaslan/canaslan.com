@@ -2,14 +2,16 @@
 import Layout from '../layouts/Layout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import Link from '../components/Link.astro';
+
+const trail = [
+  { label: 'Can Aslan', href: '/' },
+  { label: 'Colophon', current: true },
+];
 ---
 
-<Layout title="Colophon — Can Aslan" description="The design, typography, and technology behind Can Aslan’s website.">
+<Layout trail={trail} title="Colophon — Can Aslan" description="The design, typography, and technology behind Can Aslan’s website.">
   <article class="colophon-page editorial-page">
-    <Breadcrumb items={[
-      { label: 'Can Aslan', href: '/' },
-      { label: 'Colophon', current: true },
-    ]} />
+    <Breadcrumb items={trail} />
     <h1>Colophon</h1>
     <div class="colophon-copy">
       <p>I designed and built this site as a home for my work, ideas, and independent design practice.</p>

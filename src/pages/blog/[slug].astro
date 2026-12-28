@@ -28,9 +28,15 @@ const { frontmatter, localImagePaths = [] } = (post.rendered?.metadata ?? {}) as
 const imageInText = !!frontmatter?.image
   && localImagePaths.map(plainPath).includes(plainPath(frontmatter.image));
 const socialImage = image ? await getImage({ src: image, width: 1200, format: 'jpg' }) : undefined;
+
+const trail = [
+  { label: 'Can Aslan', href: '/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: title, current: true },
+];
 ---
 
-<Layout
+<Layout trail={trail}
   title={`${title} — Can Aslan`}
   description={description ?? `${kind === 'note' ? 'A note' : 'Writing'} by Can Aslan.`}
   ogType="article"
@@ -42,11 +48,7 @@ const socialImage = image ? await getImage({ src: image, width: 1200, format: 'j
   {tags.map((tag) => <meta slot="head" property="article:tag" content={tag} />)}
   <article class="post-page editorial-page" id="post-top" tabindex="-1">
     <header class="post-header">
-      <Breadcrumb items={[
-        { label: 'Can Aslan', href: '/' },
-        { label: 'Blog', href: '/blog/' },
-        { label: title, current: true },
-      ]} />
+      <Breadcrumb items={trail} />
       <h1>{title}</h1>
       <p class="post-meta">
         <time datetime={isoDate(date)}>{formatPostDate(date)}</time>

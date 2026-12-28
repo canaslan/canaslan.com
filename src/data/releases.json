@@ -1,5 +1,11 @@
 [
   {
+    "version": "v1.8",
+    "name": "v1.8 — The menu moves to the top",
+    "date": "2026-12-28",
+    "notes": "## v1.8 — The menu moves to the top\n\nOn phones and tablets, the menu button used to sit at the bottom left, where it was hard to see against the skyline. It now has its own bar at the top of the page.\n\n- **Top bar:** the page trail is on the left and the menu icon on the right. The bar stays in place as you scroll.\n- **Page trail:** on phones it shows the last two levels, and long titles are shortened to fit.\n- **Menu:** it now drops down from the bar, with the same pages in the same order."
+  },
+  {
     "version": "v1.7",
     "name": "v1.7 — The blog moves in",
     "date": "2026-12-27",
