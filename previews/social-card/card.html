@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Social card</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,700&family=JetBrains+Mono:wght@500&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      /* export.mjs puts src/styles/tokens.css here. */
+      /*TOKENS*/
+    </style>
+    <style>
+      /* The home page's hero and skyline, laid out for a 1200 × 630 card. */
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--surface-default);
+        color: var(--text-primary);
+      }
+      .flow-skyline { position: absolute; inset: 0; width: 100%; height: 100%; }
+      /* skyline.ts keeps the shapes clear of these two class names. */
+      .home-hero { position: absolute; left: 72px; top: 56px; width: max-content; }
+      .home-hero__title {
+        margin: 0 0 0 -0.04em;
+        font: var(--font-weight-bold) 168px / var(--line-height-display) var(--font-family-sans);
+        letter-spacing: var(--letter-spacing-display);
+      }
+      .home-hero__subtitle {
+        margin: 8px 0 0;
+        font: var(--font-weight-medium) 36px / 1.4 var(--font-family-mono);
+      }
+    </style>
+  </head>
+  <body>
+    <canvas class="flow-skyline"></canvas>
+    <div class="home-hero">
+      <h1 class="home-hero__title">Can Aslan</h1>
+      <p class="home-hero__subtitle">Product design &amp; design strategy</p>
+    </div>
+    <script type="module">
+      /*SKYLINE*/
+      initSkyline(document.querySelector('.flow-skyline'));
+    </script>
+  </body>
+</html>
