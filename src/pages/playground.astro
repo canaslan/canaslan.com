@@ -6,6 +6,7 @@ import ProjectFigure from '../components/ProjectFigure.astro';
 import Link from '../components/Link.astro';
 import { Picture } from 'astro:assets';
 import { playgroundIntro, playgroundCategories, playgroundCategoryAliases, playgroundProjects } from '../data/playground';
+import { previewUrl } from '../data/preview-url';
 
 const previews = import.meta.glob<string>('../assets/playground/*.html', { eager: true, query: '?url', import: 'default' });
 // The dev server doesn't serve these pages as files, so in development the preview
@@ -41,7 +42,7 @@ const trail = [
         <div class="playground-card" data-category={project.category}>
           <ProjectFigure title={project.title} description={project.description} meta={[categoryLabel[project.category], project.year]}>
             {project.preview
-              ? <iframe loading="lazy" src={import.meta.env.DEV ? undefined : previews[`../assets/playground/${project.preview}.html`]} srcdoc={inlinePreviews[`../assets/playground/${project.preview}.html`]} title={project.title}></iframe>
+              ? <iframe loading="lazy" src={import.meta.env.DEV ? undefined : previewUrl(previews[`../assets/playground/${project.preview}.html`])} srcdoc={inlinePreviews[`../assets/playground/${project.preview}.html`]} title={project.title}></iframe>
               : <Picture src={project.cover} formats={['avif']} fallbackFormat="webp" widths={[480, 720, 1080, project.cover.width]}
               sizes="(min-width: 1440px) 30vw, (min-width: 64em) 62vw, 100vw" quality={78} alt={project.alt} loading="lazy" decoding="async" draggable="false" />}
           </ProjectFigure>
