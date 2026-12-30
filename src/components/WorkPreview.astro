@@ -5,6 +5,7 @@
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import type { WorkSample } from '../data/work';
+import { previewUrl } from '../data/preview-url';
 
 interface Props {
   sample: Pick<WorkSample, 'title' | 'preview' | 'sketches' | 'interactive'>;
@@ -22,7 +23,7 @@ const sketchLabels: Record<string, string> = {
 };
 ---
 {sample.preview
-  ? <iframe class="preview" loading="lazy" tabindex={sample.interactive ? undefined : -1} src={previews[`../assets/projects/${sample.preview}.html`]} title={sample.title} style={ratio && `aspect-ratio: ${ratio}`}></iframe>
+  ? <iframe class="preview" loading="lazy" tabindex={sample.interactive ? undefined : -1} src={previewUrl(previews[`../assets/projects/${sample.preview}.html`])} title={sample.title} style={ratio && `aspect-ratio: ${ratio}`}></iframe>
   : sample.sketches
     ? <div class="sketches" role="img" aria-label={sketchLabels[sample.sketches]}>
         {sketches(sample.sketches).map(image => (
